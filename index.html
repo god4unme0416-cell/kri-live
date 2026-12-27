@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1419"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v15.1</title>
+<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v16.0</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:#0f1419;color:#eef2f5}
 header{padding:10px 14px 4px}h1{font-size:19px;margin:0}.sub{display:none}
@@ -2904,6 +2904,40 @@ label.chip input[type=checkbox],#app input[type=checkbox]{width:26px;height:26px
 /* KRI v15.1 · 긴 제보 제목·내용이 카드 밖으로 밀리지 않게 */
 .card,.card *{overflow-wrap:anywhere}
 
+/* KRI v15.2 · 중복 등록·파일 안내 문구 */
+.v152-note{margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff7ed;color:#9a3412;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+
+/* KRI v15.3 · .v149note 스타일은 v149_add.css 그대로 사용 */
+
+/* KRI v15.4 · 제보 지우기 버튼 */
+.v154-delrow{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.v154-del,.v154-yes,.v154-no{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #d6d3d1;background:#fff;font-size:14px;cursor:pointer}
+.v154-del{color:#b91c1c}
+.v154-yes{background:#b91c1c;color:#fff;border-color:#b91c1c}
+.v154-confirm{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.v154-empty{padding:14px 4px;font-size:15px}
+
+/* KRI v15.7 · 구 클릭 패널(사는 사람 vs 유동·밀집도·배수) */
+#v157panel{display:none;position:fixed;left:10px;right:10px;bottom:10px;z-index:9999;
+ background:rgba(16,34,46,.96);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:14px;
+ padding:12px 14px;font-size:14px;line-height:1.55;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+#v157close{float:right;background:none;border:none;color:#fff;font-size:16px;cursor:pointer;padding:2px 6px}
+@media(min-width:700px){#v157panel{left:auto;width:420px}}
+
+/* KRI v16.0 · 순위 링크 터치 높이, 도시계획 검색, 제보 고치기 */
+#app .card a.rank-link{min-height:44px}
+.v160-plansearch{margin:10px 0}
+.v160-plansearch input{width:100%;min-height:48px;padding:10px 14px;border:1px solid #d6d3d1;border-radius:12px;font-size:16px;box-sizing:border-box}
+.v160-plancount{margin-top:6px;font-size:14px;color:#57534e}
+.v160-editrow{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.v160-edit,.v160-save,.v160-cancel{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #d6d3d1;background:#fff;font-size:14px;cursor:pointer}
+.v160-save{background:#14532d;color:#fff;border-color:#14532d}
+.v160-form{margin-top:10px;display:grid;gap:8px}
+.v160-form input,.v160-form textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid #d6d3d1;border-radius:10px;font-size:16px;box-sizing:border-box}
+.v160-form textarea{min-height:96px}
+.v160-err{color:#b91c1c;font-size:14px}
+.v160-hide{display:none!important}
+
 </style></head><body>
 <header><h1>지도만 봐도, 어디가 살아있나</h1><div class="sub">구를 눌러봐. 또 누르면 동네로 들어가. 사람 모양=추정(세대·성별 구성도 추정), 🚌🚇=승하차 실측.</div></header>
 <div id="topbar"><span class="ttl">🗺 어디가 살아있나</span><button id="topToggle" onclick="toggleTop(this)">🔎 동네·모드</button><button id="layerToggle" onclick="toggleLayers(this)">🧩 레이어</button><button id="opModeBtn" onclick="toggleOpinionMode()" aria-pressed="false">💬 의견</button></div><div id="topPanel" class="collapsed"><div class="bar" id="modes"></div>
@@ -4439,6 +4473,10 @@ function v2SegDist(q,rt){ let bd=1e18,bp=null;
 //       서면처럼 도로명이 촘촘한 곳에서 큰길·같은 이름 여러 조각이 상위 6칸을 독점해 골목 몫이 0%가 되던 결함을 고친다.
 //       이름 없는 골목은 자기 조각의 거리·등급 가중으로만 배분하고, 상권·배경(이름 기반) 층은 적용하지 않는다.
 const V92_L1_R=250, V92_L1_SIGMA=180;
+// v15.9: 차도가 넓다고 걷는 사람이 많은 게 아니다. primary/secondary/tertiary 큰길 가중(2.0/1.7/1.4)을
+// 없애고, 실제로 걷는 길(pedestrian/footway/path/steps)만 가중을 남긴다.
+const V159_CLS_F={primary:1,secondary:1,tertiary:1,residential:1,unclassified:1,living_street:1.1,service:.7,pedestrian:2.6,footway:2.2,path:1.8,cycleway:1.2,steps:1.6};
+const v159ClsF=c=>V159_CLS_F[c]||1;
 const _v92StopNear=new Map();
 function v92StopNearNames(p){
   const key=p.x.toFixed(2)+'|'+p.y.toFixed(2);
@@ -4466,12 +4504,15 @@ function roadFlowAt(rt,tapPt){
     const d=v2SegDist([p.x,p.y],rt); if(d[0]>V92_L1_R)return;
     const v=kind==='bus'?p.bands[band]/bh:p.hourly[hour]; if(!(v>0))return;
     const nearAll=v92StopNearNames(p);
-    let S=0; nearAll.forEach(n=>{S+=(CLS_F[n.cls]||1)*Math.exp(-n.d/V92_L1_SIGMA)});
+    let S=0; nearAll.forEach(n=>{S+=v159ClsF(n.cls)*Math.exp(-n.d/V92_L1_SIGMA)});
     let w=0;
-    if(nm){ const me=nearAll.get(nm); if(!me)return; w=(CLS_F[me.cls]||1)*Math.exp(-me.d/V92_L1_SIGMA); }
-    else { w=(CLS_F[rt.cls]||1)*Math.exp(-d[0]/V92_L1_SIGMA); }
+    if(nm){ const me=nearAll.get(nm); if(!me)return; w=v159ClsF(me.cls)*Math.exp(-me.d/V92_L1_SIGMA); }
+    else { w=v159ClsF(rt.cls)*Math.exp(-d[0]/V92_L1_SIGMA); }
     const denom=nm?S:(S+w);
     const share=denom>0?w/denom:0; if(share<=0.0001)return;
+    // v15.9: 긴 구간 전체에 붙은 역·정류장을 다 더하면 한 지점 숫자가 구간 길이만큼 부풀려진다.
+    // 고른 지점 400m 안 기여만 센다(역 안으로 빨려 들어가는 사람은 길 위 사람이 아니다).
+    const dm0=Math.hypot(d[1]-tp[0],d[2]-tp[1])/m2; if(dm0>400)return;
     const val=v*share; if(val<0.01)return;
     flow+=val; if(kind==='bus')bus+=val; else metro+=val;
     contrib.push({kind:kind,name:p.name,v:Math.round(val*10)/10,share:share,dist:Math.round(d[0]),stopV:Math.round(v)});
@@ -5872,7 +5913,9 @@ document.addEventListener('pointerup',function(e){
       }
     }
     var T=Math.round((info.bus||0)+(info.metro||0));
-    var total=T+d+B+g;
+    // v15.9: 목적지(L2)는 같은 승하차 인원을 상권으로 다시 배분한 값이고 배경(L4)도 같은 생활인구와 겹친다.
+    // 직접(L1)에 더하면 같은 사람을 두 번 세어 길 숫자가 부풀려진다. 합계는 직접+해변만, L2·L4는 참고로만 보여준다.
+    var total=T+B;
     var out={}; for(var k in info){ out[k]=info[k]; }
     out.direct=T; out.dest=d; out.beach=B; out.bg=g; out.flow=total; out.beachInfo=bd; out.date=curDate();
     // v9.2: 정직 표기 · 직접 실측(승하차 기여점 1곳 이상)이 0곳이면 수치를 단정하지 않고 '직접 실측 없음'을 앞세운다
@@ -9292,7 +9335,7 @@ document.addEventListener('pointerup',function(e){
 })();
 
 
-/* ---- KRI v15.1 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
+/* ---- KRI v16.0 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
 /* ===== KRI Domain · util.js (순수 유틸 · I/O 없음) =====
    v97~v103 여러 파일에 흩어져 있던 문자열 정규화 · 숫자 포맷 · pad2 · UTF-8 base64url · 키드 메모이제이션을
    한 곳에 모은 순수 함수 모음. DOM · fetch · 저장소 · 브리지 접근 없음. */
@@ -14793,7 +14836,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
 });
 
 
-/* ---- KRI v15.1 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
+/* ---- KRI v16.0 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
 /* ===== KRI Services · storage_service.js =====
    브라우저 저장소 어댑터 · localStorage(kri-*) + IndexedDB(kri-v93-sync) 읽기/쓰기 추상화.
    도메인 규칙은 담지 않고 저장/읽기만 한다. window.KRIServices.storage 로 노출. */
@@ -43528,11 +43571,39 @@ function fixGhost(){
   var place=placeName();
   document.querySelectorAll('.ghostlabel text,[data-ghost] text').forEach(function(tx){
     var old=tx.textContent||'';
-    if(old.indexOf('여기')<0)return;
-    var next=old.replace(/여기/,place+' 일대');
-    if(next===old)return;
-    tx.textContent=next;
-    tx.setAttribute('data-v131-place',place);
+    var hadHere=old.indexOf('여기')>=0;
+    if(hadHere){
+      var next=old.replace(/여기/,place+' 일대');
+      if(next===old)return;
+      tx.textContent=next;
+      tx.setAttribute('data-v131-place',place);
+    }else{
+      // 돌쇠 2026-12-28: 이미 지명으로 바뀐 배너는 #stage가 펼펴여 가리면 그 아래로 내려놓기만 한다
+      // (폰트·박스 계산을 다시 돌리면 정렬이 틀어져서 위치만 옮긴다)
+      try{
+        var svg0=tx.ownerSVGElement,vb0=svg0&&svg0.viewBox&&svg0.viewBox.baseVal?svg0.viewBox.baseVal:null;
+        var gg0=tx.parentNode,rc0=gg0?gg0.querySelector('rect'):null;
+        if(vb0&&rc0&&vb0.width){
+          var st0=document.getElementById('stage'),sr0=svg0.getBoundingClientRect();
+          if(st0&&sr0.width>0){
+            var up0=vb0.width/sr0.width;
+            var ry0=parseFloat(rc0.getAttribute('y'))||vb0.y,rh0=parseFloat(rc0.getAttribute('height'))||0;
+            var topScr=sr0.top+(ry0-vb0.y)/up0,botScr=topScr+rh0/up0;
+            var stb=st0.getBoundingClientRect();
+            if(stb.width>0&&stb.height>0&&topScr<stb.bottom+6&&botScr>stb.top){
+              var dy=(stb.bottom+6-topScr)*up0;
+              if(vb0.height&&ry0+rh0+dy>vb0.y+vb0.height)dy=(vb0.y+vb0.height)-(ry0+rh0);
+              if(dy>0){
+                rc0.setAttribute('y',ry0+dy);
+                var ty0=parseFloat(tx.getAttribute('y'));
+                if(isFinite(ty0))tx.setAttribute('y',ty0+dy);
+              }
+            }
+          }
+        }
+      }catch(e5){}
+      return;
+    }
     var g=tx.parentNode,rect=g?g.querySelector('rect'):null;
     if(rect){
       try{
@@ -43543,6 +43614,8 @@ function fixGhost(){
         var cx=(parseFloat(rect.getAttribute('x'))||vbx)+(parseFloat(rect.getAttribute('width'))||0)/2;
         var by=parseFloat(rect.getAttribute('y'))||vby;
         var bb=null,bw=0,bh=0,padX=0,padY=0;
+        // 돌쇠 2026-12-28: maxRight·maxW를 #stage 검사보다 먼저 정한다(아래에서 선언하면 위에서 NaN → #stage 펼첤 시 재배치가 항상 건너뛴다)
+        var maxW=vbw?vbw*.96:0,maxRight=vbw?vbx+vbw:0;
         /* v14.4: 왼쪽 위 지역 버튼(#stage) 자리를 비운다. 배너가 #stage와
            겹치면 stage.bottom+6px 아래로 내린다(화면 px→사용자 단위 환산). */
         try{
@@ -43557,7 +43630,6 @@ function fixGhost(){
         }catch(e3){}
         /* v13.9: 우측 .zoomctl 자리를 비운다. 화면 px를 사용자 단위로 환산해
            배너 오른쪽 끝이 줌 버튼 왼쪽보다 화면 기준 8px 이상 왼쪽에 오게 한다. */
-        var maxW=vbw?vbw*.96:0,maxRight=vbw?vbx+vbw:0;
         try{
           var zc=document.querySelector('.zoomctl'),sr=svg.getBoundingClientRect();
           if(zc&&vbw&&sr.width>0){
@@ -44432,12 +44504,31 @@ window.kriLocalV138={version:'13.8.0'};
   if(lat)lat.placeholder='위치 숫자·위아래 (몰라도 됩니다)';
   if(lng)lng.placeholder='위치 숫자·좌우 (몰라도 됩니다)';
   // 비교: 반올림으로 둘 다 100으로 보일 수 있음을 표 아래 한 번만 안내
-  var table=document.querySelector('#app table, table');
-  if(table&&/상대값/.test(table.textContent)&&!document.querySelector('.v149note')){
-   var note=document.createElement('p');
-   note.className='v149note';
-   note.textContent='상대값은 반올림한 값이라, 실제 값이 조금 달라도 둘 다 100으로 보일 수 있어요.';
-   table.parentNode.insertBefore(note,table.nextSibling);
+  // 폰 HTML 비교 탭은 '막대·상대값 = …' 안내가 표 밖 .cmpsan에 있어
+  // table.textContent만 보면 안 붙는다. 패널(.cmpsan) 텍스트 기준으로 찾는다.
+  if(!document.querySelector('.v149note')){
+   var anchor=null;
+   var sans=document.querySelectorAll('.cmpsan');
+   for(var si=0;si<sans.length&&!anchor;si++){
+    if(!/상대값/.test(sans[si].textContent))continue;
+    var host=sans[si];
+    for(var up=0;up<6&&host;up++){
+     var tb=host.querySelector?host.querySelector('table'):null;
+     if(tb){anchor=tb;break;}
+     host=host.parentElement;
+    }
+    if(!anchor)anchor=sans[si];
+   }
+   if(!anchor){
+    var table=document.querySelector('#app table, table');
+    if(table&&/상대값/.test(table.textContent))anchor=table;
+   }
+   if(anchor&&anchor.parentNode){
+    var note=document.createElement('p');
+    note.className='v149note';
+    note.textContent='상대값은 반올림한 값이라, 실제 값이 조금 달라도 둘 다 100으로 보일 수 있어요.';
+    anchor.parentNode.insertBefore(note,anchor.nextSibling);
+   }
   }
  }
  function run(){try{fix()}catch(e){}}
@@ -44616,13 +44707,13 @@ window.kriLocalV138={version:'13.8.0'};
   }
   // 단계 배지 옆 중복 "미확정 계획" 배지 숨기기 (계획 발표·관련 행정절차 자체가 미확정 단계)
   [].forEach.call(document.querySelectorAll('span,small,em,b,div'),function(el){
-   if(el.children.length===0&&(el.textContent||'').trim()==='미확정 계획')el.style.display='none';
+   if(el.children.length===0&&(el.textContent||'').trim()==='미확정 계획'&&el.style.display!=='none')el.style.display='none';
   });
   // 지도 실패 안내가 두 번 뜨면 하나만
   var seen={},notices=[].filter.call(document.querySelectorAll('div,p,section'),function(el){
    return (el.textContent||'').trim()==='지도를 불러오지 못했습니다. 아래 순위와 지역 목록에서 골라보세요.'&&el.children.length===0;
   });
-  notices.forEach(function(el,i){el.style.display=i===0?'':'none'});
+  notices.forEach(function(el,i){var v=i===0?'':'none';if(el.style.display!==v)el.style.display=v});
   // 입력 길이 상한 (긴 제목이 목록을 밀어내지 않게)
   [['t',80],['body',1000],['pn',80],['pt',40]].forEach(function(pair){
    var el=document.getElementById(pair[0]);
@@ -44631,8 +44722,13 @@ window.kriLocalV138={version:'13.8.0'};
   // 비교 표: 머리칸 방향·표 이름, 체크 이름표 짧게
   [].forEach.call(document.querySelectorAll('table'),function(tb){
    if(!tb.getAttribute('aria-label'))tb.setAttribute('aria-label','지역별 수치 비교표');
-   [].forEach.call(tb.querySelectorAll('thead th,tr:first-child th'),function(th){th.scope='col'});
-   [].forEach.call(tb.querySelectorAll('tbody th'),function(th){th.scope='row'});
+   var heads=tb.querySelectorAll('thead th');
+   if(!heads.length&&tb.rows.length)heads=tb.rows[0].querySelectorAll('th');
+   [].forEach.call(heads,function(th){if(th.getAttribute('scope')!=='col')th.scope='col'});
+   [].forEach.call(tb.querySelectorAll('tbody th'),function(th){
+    if([].indexOf.call(heads,th)>=0)return;
+    if(th.getAttribute('scope')!=='row')th.scope='row';
+   });
   });
   [].forEach.call(document.querySelectorAll('input[type=checkbox]'),function(c){
    var a=c.getAttribute('aria-label');
@@ -44658,6 +44754,479 @@ window.kriLocalV138={version:'13.8.0'};
  var mo=new MutationObserver(schedule);
  if(document.body)mo.observe(document.body,{childList:true,subtree:true});
  window.kriLocalV151={version:'15.1.0'};
+})();
+
+
+/* ---- KRI v15.2 등록 중복·파일 안내·없는 화면 ---- */
+
+/* KRI v15.2 · 등록 두 번 눌림 중복 차단, 잘못된 제보 파일 안내, 없는 화면 안내. 멱등.
+   05:12 점검: 제보 등록을 빠르게 두 번 누르면 같은 제보가 2건 저장됐다.
+   제보 파일이 아닌 파일을 가져오면 화면 안내 없이 오류만 나고 아무 일도 안 일어났다.
+   없는 주소(#/nope)는 "404 없는 화면"만 떠서 어디로 가야 할지 알 수 없었다.
+   폰 HTML 공통 텍스트·id 기준. 해당 요소가 없는 화면에서는 무동작. */
+(function(){
+ if(window.kriLocalV152)return;
+ window.kriLocalV152={version:'15.2.0'};
+ // 1) 등록 중복 차단: 같은 내용으로 5초 안에 다시 누르면 막는다.
+ //    내용을 고쳐 다시 누르는 경우(빈 제목 채우기 등)는 서명이 달라 막지 않는다.
+ var lastSig='',lastAt=0;
+ function sig(){
+  var parts=[];
+  [].forEach.call(document.querySelectorAll('input,select,textarea'),function(el){
+   if(el.type!=='file'&&el.offsetParent)parts.push((el.id||el.name||'')+'='+el.value);
+  });
+  return parts.join('|');
+ }
+ document.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('button'):null;
+  if(!b||(b.textContent||'').trim()!=='등록')return;
+  var s=sig(),now=Date.now();
+  if(s&&s===lastSig&&now-lastAt<5000){
+   e.preventDefault();e.stopImmediatePropagation();
+   note(b,'이미 등록했어요. 같은 내용은 한 번만 저장됩니다.');
+   return;
+  }
+  lastSig=s;lastAt=now;
+ },true);
+ function note(anchor,msg){
+  var host=anchor.closest('.card')||anchor.parentElement;
+  if(!host)return;
+  var el=host.querySelector('.v152-note');
+  if(!el){el=document.createElement('div');el.className='v152-note';el.setAttribute('role','status');host.appendChild(el);}
+  el.textContent=msg;
+ }
+ // 2) 제보 파일 가져오기 전 검사: 제보 목록 파일이 아니면 안내하고 기존 제보를 지키다.
+ //    원래 처리(importReports)는 배열이 아니면 조용히 무시하고, 깨진 파일은 오류만 낸다.
+ var bypass=false;
+ document.addEventListener('change',function(e){
+  var inp=e.target;
+  if(bypass||!inp||inp.type!=='file')return;
+  // 돌쇠 2026-12-28 검수: 제보 목록 가져오기(PC index.html의 onchange=importReports)만 검사한다.
+  // 폰 HTML의 커뮤니티 JSON 가져오기(#opImportFile)·내 기록 백업(#v106BackupFile)·사진 입력을 가로채지 않는다.
+  if((inp.getAttribute('onchange')||'').indexOf('importReports')<0||inp.id==='opImportFile'||inp.id==='v106BackupFile'||inp.id==='photo')return;
+  var f=inp.files&&inp.files[0];
+  if(!f)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  f.text().then(function(t){
+   var arr=null;
+   try{arr=JSON.parse(t);}catch(err){arr=null;}
+   var ok=Array.isArray(arr)&&arr.every(function(r){
+    return r&&typeof r==='object'&&typeof r.title==='string'&&typeof r.body==='string';
+   });
+   if(!ok){
+    inp.value='';
+    note(inp,'제보 파일이 아니에요. 이 앱에서 내려받은 제보 파일만 가져올 수 있습니다. 기존 제보는 그대로입니다.');
+    return;
+   }
+   bypass=true;
+   try{inp.dispatchEvent(new Event('change',{bubbles:true}));}finally{bypass=false;}
+  }).catch(function(){
+   inp.value='';
+   note(inp,'파일을 읽지 못했어요. 다른 파일로 다시 해 보세요. 기존 제보는 그대로입니다.');
+  });
+ },true);
+ // 3) 없는 화면 안내 + 지도 불러오는 중 말줄임표 즉시 정리
+ function fix(){
+  if(!document.body)return;
+  [].forEach.call(document.querySelectorAll('.card,div,p'),function(el){
+   if(el.children.length===0&&(el.textContent||'').trim()==='404 없는 화면'){
+    el.innerHTML='찾는 화면이 없어요.<br><a href="#/">지도 화면으로 가기</a>';
+   }
+  });
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+  while(n=w.nextNode()){
+   if(n.nodeValue.indexOf('지도를 불러오는 중입니다...')>=0)
+    n.nodeValue=n.nodeValue.replace('지도를 불러오는 중입니다...','지도를 불러오는 중입니다…');
+  }
+ }
+ var timer=null,firstAt=0;
+ function run(){timer=null;firstAt=0;try{fix()}catch(e){}}
+ function schedule(){
+  var now=Date.now();
+  if(!firstAt)firstAt=now;
+  if(now-firstAt>=300){if(timer)clearTimeout(timer);run();return;}
+  if(timer)clearTimeout(timer);
+  timer=setTimeout(run,80);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+ addEventListener('hashchange',function(){setTimeout(run,200);setTimeout(run,900)});
+ var mo=new MutationObserver(schedule);
+ if(document.body)mo.observe(document.body,{childList:true,subtree:true});
+})();
+
+
+/* ---- KRI v15.3 비교 반올림 안내 폰 DOM(.cmpsan) 기준 ---- */
+
+/* KRI v15.3 · 비교 반올림 안내(.v149note)를 폰 HTML 실제 DOM(.cmpsan 패널) 기준으로
+   붙이도록 v149/v149_add.js 셀렉터를 고친 판. 이 파일은 버전 표시만 한다. */
+(function(){window.kriLocalV153={version:'15.3.0'};})();
+
+
+/* ---- KRI v15.4 내 제보 지우기·지도 안내 겹침 ---- */
+
+/* KRI v15.4 · 내 제보 지우기, 지도 안내 겹침(지표 변경 뒤) 제거. 멱등.
+   05:42 점검: 등록한 제보를 지우는 버튼이 없어 잘못 적어도(개인정보 포함) 지울 수 없었다.
+   지도 지표를 바꾸면 "불러오는 중"과 "불러오지 못했습니다"가 함께 떴다.
+   폰 HTML 공통 .card.report·kri_reports 기준. 해당 요소가 없으면 무동작. */
+(function(){
+ if(window.kriLocalV154)return;
+ window.kriLocalV154={version:'15.4.0'};
+ function reportId(card){
+  var sel=card.querySelector('select[onchange]');
+  var m=sel&&(sel.getAttribute('onchange')||'').match(/setStatus\('([^']+)'/);
+  return m?m[1]:null;
+ }
+ function addDelete(card){
+  if(card.querySelector('.v154-del'))return;
+  var row=document.createElement('div');row.className='v154-delrow';
+  var btn=document.createElement('button');btn.type='button';btn.className='v154-del';
+  btn.textContent='이 제보 지우기';
+  btn.setAttribute('aria-label','이 제보 지우기');
+  btn.addEventListener('click',function(){
+   if(row.querySelector('.v154-confirm'))return;
+   var box=document.createElement('span');box.className='v154-confirm';
+   box.innerHTML='정말 지울까요? 되돌릴 수 없습니다. ';
+   var yes=document.createElement('button');yes.type='button';yes.className='v154-yes';yes.textContent='지우기';
+   var no=document.createElement('button');no.type='button';no.className='v154-no';no.textContent='그만두기';
+   yes.addEventListener('click',function(){
+    var id=reportId(card),title=(card.querySelector('.card-title')||{}).textContent||'';
+    try{
+     var arr=JSON.parse(localStorage.getItem('kri_reports')||'[]');
+     if(Array.isArray(arr)){
+      var idx=-1;
+      for(var i=0;i<arr.length;i++){if(id&&String(arr[i].id)===String(id)){idx=i;break;}}
+      if(idx<0)for(var j=0;j<arr.length;j++){if(arr[j].title===title){idx=j;break;}}
+      if(idx>=0){arr.splice(idx,1);localStorage.setItem('kri_reports',JSON.stringify(arr));}
+     }
+    }catch(e){}
+    var host=card.parentElement;
+    card.remove();
+    if(host&&!host.querySelector('.card.report')){
+     var empty=document.createElement('div');empty.className='v154-empty';
+     empty.textContent='아직 제보가 없습니다. 제보하기 탭에서 첫 제보를 남겨 보세요.';
+     host.appendChild(empty);
+    }
+   });
+   no.addEventListener('click',function(){box.remove();btn.focus();});
+   box.appendChild(yes);box.appendChild(no);row.appendChild(box);yes.focus();
+  });
+  row.appendChild(btn);card.appendChild(row);
+ }
+ function fix(){
+  if(!document.body)return;
+  [].forEach.call(document.querySelectorAll('.card.report'),addDelete);
+  // 지도 실패 안내가 있으면 불러오는 중 안내는 지운다(지표 변경 재렌더 뒤에도)
+  var txt=document.body.innerText||'';
+  if(txt.indexOf('지도를 불러오지 못했습니다')>=0){
+   [].forEach.call(document.querySelectorAll('.v142-map-note'),function(n){
+    if((n.textContent||'').indexOf('불러오는 중')>=0)n.style.display='none'; // 지우면 v142가 다시 만든다
+   });
+  }
+ }
+ var timer=null,firstAt=0;
+ function run(){timer=null;firstAt=0;try{fix()}catch(e){}}
+ function schedule(){
+  var now=Date.now();
+  if(!firstAt)firstAt=now;
+  if(now-firstAt>=300){if(timer)clearTimeout(timer);run();return;}
+  if(timer)clearTimeout(timer);
+  timer=setTimeout(run,80);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+ addEventListener('hashchange',function(){setTimeout(run,200);setTimeout(run,900)});
+ document.addEventListener('change',function(){setTimeout(run,300);setTimeout(run,1000)},true);
+ var mo=new MutationObserver(schedule);
+ if(document.body)mo.observe(document.body,{childList:true,subtree:true});
+})();
+
+
+/* ---- KRI v15.6 지도 구 라벨 숫자 정리(자기 구 리듬 말로, 밀집 표현 제거) ---- */
+
+/* KRI v15.8 길 흐름 문구 정정 + v15.7 · 지도 붐빔: 체감 밀집도 + 사는 사람 vs 유동 + 시간대 배수 (광훈님 2026-12-28)
+   라벨: 구 이름 + 붐빔 단계 말만(색 진하기로 단계 구분). 자세한 숫자는 구를 누르면 아래 패널.
+   밀집도 = 추정 체류인구 ÷ 구 면적(명/km²). 추정 체류인구 = 상주인구×상주잔류율 + 종사자×종사자체류율
+   (기존 v2 모델 CURVE 계수 재사용, 실측 아님). 면적은 경계 폴리곤 근사(index 비교 데이터 area_km2).
+   구별 [상주인구, 종사자, 면적km²]를 폰 지도 패치에 실어 라벨·패널에서 쓴다(SGIS 수집 2026-12-16).
+   폰 HTML 실제 DOM: <svg id="map"> 안 구 이름 text + "N시 …% · 약 N만" text 기준. 멱등, 유휴 변이 0. */
+(function(){
+ if(window.kriLocalV157)return;
+ window.kriLocalV157={version:'15.7.0'};
+ var GU={"중구": [39599, 67500, 3.11], "서구": [103413, 45113, 14.14], "동구": [85665, 76143, 10.14], "영도구": [106825, 46082, 14.74], "부산진구": [356874, 171082, 29.84], "동래구": [265089, 94165, 16.67], "남구": [260090, 86278, 27.58], "북구": [265364, 62662, 39.65], "해운대구": [365974, 153999, 52.09], "사하구": [293036, 109648, 46.74], "금정구": [215539, 92954, 65.6], "강서구": [145762, 150115, 186.16], "연제구": [207871, 94462, 12.13], "수영구": [167787, 64591, 10.34], "사상구": [205140, 117970, 36.18], "기장군": [173228, 83684, 218.71]};
+ var CURVE={0:[.97,.02],3:[.98,.01],6:[.9,.08],8:[.68,.55],10:[.6,.95],12:[.58,1],15:[.6,.95],18:[.82,.42],20:[.93,.14],22:[.97,.05],23:[.97,.03]};
+ function coef(h){var ks=Object.keys(CURVE).map(Number).sort(function(a,b){return a-b}),a=ks[0],b=ks[ks.length-1];
+  for(var i=0;i<ks.length-1;i++)if(h>=ks[i]&&h<=ks[i+1]){a=ks[i];b=ks[i+1];break}
+  var t=b==a?0:(h-a)/(b-a);return [CURVE[a][0]+(CURVE[b][0]-CURVE[a][0])*t,CURVE[a][1]+(CURVE[b][1]-CURVE[a][1])*t]}
+ function calc(name,hour){var g=GU[name];if(!g)return null;var c=coef(hour);
+  var stay=g[0]*c[0]+g[1]*c[1];
+  return {pop:g[0],workers:g[1],area:g[2],stay:stay,density:stay/g[2],ratio:stay/g[0],diff:stay-g[0]}}
+ function grade(d){return d<1500?['한산','#9fd8c9']:d<4000?['보통','#ffe9a8']:d<9000?['붐빔','#ffb35c']:d<16000?['많이 붐빔','#ff7a45']:['아주 붐빔','#ff4d3d']}
+ function fmt(n){return Math.round(n).toLocaleString('ko-KR')}
+ function man(n){return n<500?fmt(n):(n/10000).toFixed(1)+'만'}
+ var RE=/^\s*(\d{1,2})시\s.*?(\d{1,3})%.*?([\d.]+)만\s*$/;
+ var curHour=12,openGu=null;
+ function panel(){
+  var p=document.getElementById('v157panel');
+  if(!p){p=document.createElement('div');p.id='v157panel';p.setAttribute('role','region');
+   p.innerHTML='<button id="v157close" aria-label="닫기">✕</button><div id="v157body"></div>';
+   document.body.appendChild(p);
+   p.querySelector('#v157close').addEventListener('click',function(){openGu=null;p.style.display='none'});}
+  return p;
+ }
+ function showPanel(name){
+  var v=calc(name,curHour);if(!v)return;openGu=name;
+  var g=grade(v.density),p=panel();
+  var diffTxt=v.diff>=0?'사는 사람보다 약 '+man(v.diff)+'명 더 있어요 (낮에 들어오는 유동)'
+                        :'사는 사람보다 약 '+man(-v.diff)+'명 적어요 (밖으로 나간 상태)';
+  p.querySelector('#v157body').innerHTML=
+   '<b style="font-size:17px">'+name+'</b> <span style="color:'+g[1]+';font-weight:700">'+g[0]+'</span>'+
+   ' <span style="opacity:.75">'+curHour+'시 기준 · 추정</span><br>'+
+   '사는 사람 <b>'+fmt(v.pop)+'명</b> → 지금 있는 사람 <b>약 '+fmt(v.stay)+'명</b> (사는 사람의 <b>'+v.ratio.toFixed(2)+'배</b>)<br>'+
+   diffTxt+'<br>'+
+   '밀집도 약 <b>'+fmt(v.density)+'명/km²</b> (면적 '+v.area+'km²로 나눈 값)<br>'+
+   '<small style="opacity:.7">추정값이에요: 상주인구·종사자에 시간대 계수를 곱한 모델 계산이고, 면적은 경계 근사예요. 실측이 아니에요.</small>';
+  p.style.display='block';
+ }
+ /* v15.8 길 흐름 문구: "중앙대로 · 시간당 약 3,415명"은 차량 교통량이 아니다.
+    버스·지하철 승하차 실측을 가까운 길에 배분하고 상권 목적지·해변·생활인구 배경을 더한
+    주변 사람 흐름 모델 추정이다(v2 roadFlowAt + v6 enrichRoadFlow). 그런데 큰길 이름 옆에
+    "시간당 N명"만 붙으면 그 도로를 사람이 그만큼 지나가는 실측처럼 읽힌다.
+    지도 라벨·아래 패널·카드 모두 "주변 사람 흐름 추정 약 N명/시"로 같은 말을 쓴다. */
+ function flowGrade(n){return n<100?'한산':n<400?'보통':n<1200?'활발':'매우 활발'}
+ function fixRoadText(s,inMap){
+  if(!s)return s;
+  // v15.9: 역·정류장 승하차를 길에 배분한 숫자는 길 위에 있는 사람 수가 아니다.
+  // 대부분 역·정류장 안으로 들어가 버린다. 지도 라벨에서는 숫자를 빼고 단계만,
+  // 패널에서는 "주변 역·정류장 이용 추정"으로 뜻을 분명히 한다.
+  if(inMap){
+   s=s.replace(/(🛣\s*[가-힣0-9]+(?:대로|로|길))(?:\s*주변)?\s*·\s*(?:시간당 약|사람 흐름 추정 약)\s*([\d,]+)명(?:\/시)?/g,
+     function(m,name,num){return name+' 주변 · 사람 흐름 '+flowGrade(parseInt(num.replace(/,/g,''),10))});
+   s=s.replace(/([가-힣0-9]+(?:대로|로|길))\s*·\s*시간당 약\s*([\d,]+)명/g,
+     function(m,name,num){return name+' · 사람 흐름 '+flowGrade(parseInt(num.replace(/,/g,''),10))});
+   s=s.replace(/(일대\s*·\s*)시간당 약\s*([\d,]+)명/g,
+     function(m,pre,num){return pre+'사람 흐름 '+flowGrade(parseInt(num.replace(/,/g,''),10))});
+   return s;
+  }
+  s=s.replace(/(🛣\s*[가-힣0-9]+(?:대로|로|길))(?:\s*주변)?\s*·\s*(?:시간당 약|사람 흐름 추정 약|주변 사람 흐름 추정 약)\s*([\d,]+)명(?:\/시)?/g,
+    '$1 주변 · 역·정류장 이용 추정 약 $2명/시 (길 위 사람 수 아님)');
+  s=s.replace(/시간당 약\s*([\d,]+)명/g,'주변 역·정류장 이용 추정 약 $1명/시 (길 위 사람 수 아님)');
+  s=s.replace(/주변 사람 흐름 추정 약\s*([\d,]+)명\/시/g,'주변 역·정류장 이용 추정 약 $1명/시 (길 위 사람 수 아님)');
+  s=s.replace(/시간당\s*~([\d,]+)명/g,'주변 역·정류장 이용 추정 약 $1명/시 (길 위 사람 수 아님)');
+  return s;
+ }
+ function fixRoadLabels(){
+  // 지도 라벨 + 아래 패널·카드의 같은 숫자 문구를 한 번에 바로잡는다
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+   var p=n.parentNode;if(!p)return NodeFilter.FILTER_REJECT;
+   var tag=(p.tagName||'').toLowerCase();
+   if(tag==='script'||tag==='style'||tag==='title')return NodeFilter.FILTER_REJECT;
+   if(p.closest&&p.closest('#v157panel'))return NodeFilter.FILTER_REJECT;
+   return n.nodeValue&&(n.nodeValue.indexOf('시간당')>=0||n.nodeValue.indexOf('사람 흐름 추정')>=0)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  var nodes=[],n;while((n=walker.nextNode()))nodes.push(n);
+  nodes.forEach(function(t){var inMap=!!(t.parentNode.closest&&t.parentNode.closest('#map'));var v=fixRoadText(t.nodeValue,inMap);if(v!==t.nodeValue)t.nodeValue=v;});
+  // 길 라벨 잘림·겹침: 화면(viewBox) 밖으로 나간 라벨은 안쪽으로 당기고,
+  // 서로 겹치는 길 이름 라벨은 선택 길(흐름 추정) 라벨을 남기고 다른 쪽을 숨긴다
+  var map=document.getElementById('map');
+  if(!map||!map.querySelectorAll||!map.viewBox||!map.viewBox.baseVal)return;
+  var vb=map.viewBox.baseVal;
+  var labs=[].slice.call(map.querySelectorAll('text')).filter(function(t){
+   var s=(t.textContent||'').trim();
+   // 돌쇠 2026-12-28 검수: ghost 배너(🌫 … 일대)는 길 라벨이 아니다 · 이름에 '길 '이 있어도 잘림 보정 대상에서 뺀다(중앙 정렬이 어긋나던 결함)
+   return /(대로|로|길)(\s|·|$)/.test(s)&&t.getAttribute('visibility')!=='hidden'&&!(t.closest&&t.closest('.ghostlabel,[data-ghost]'));});
+  var boxes=[];
+  labs.forEach(function(t){
+   var b;try{b=t.getBBox();}catch(e){return;}
+   if(!b||!b.width)return;
+   var dx=0;
+   if(b.x+b.width>vb.x+vb.width-4)dx=(vb.x+vb.width-4)-(b.x+b.width);
+   if(b.x+dx<vb.x+4)dx=(vb.x+4)-b.x;
+   if(dx&&t.getAttribute('x')!=null){
+    var nx=parseFloat(t.getAttribute('x'))+dx;
+    if(isFinite(nx)){t.setAttribute('x',nx);b={x:b.x+dx,y:b.y,width:b.width,height:b.height};}}
+   boxes.push({t:t,b:b,keep:(t.textContent||'').indexOf('사람 흐름')>=0});
+  });
+  for(var i=0;i<boxes.length;i++)for(var j=i+1;j<boxes.length;j++){
+   var A=boxes[i],B=boxes[j];
+   if(A.t.getAttribute('visibility')==='hidden'||B.t.getAttribute('visibility')==='hidden')continue;
+   var ox=Math.min(A.b.x+A.b.width,B.b.x+B.b.width)-Math.max(A.b.x,B.b.x);
+   var oy=Math.min(A.b.y+A.b.height,B.b.y+B.b.height)-Math.max(A.b.y,B.b.y);
+   if(ox<=0||oy<=0)continue;
+   var small=Math.min(A.b.width*A.b.height,B.b.width*B.b.height);
+   if(ox*oy<small*0.3)continue;
+   var hide=(A.keep&&!B.keep)?B:(B.keep&&!A.keep)?A:(A.b.width<B.b.width?A:B);
+   hide.t.setAttribute('visibility','hidden');hide.t.setAttribute('data-v158hide','1');
+  }
+ }
+ function fix(){
+  fixRoadLabels();
+  var map=document.getElementById('map');
+  if(!map||!map.querySelectorAll)return;
+  var texts=[].slice.call(map.querySelectorAll('text'));
+  texts.forEach(function(t,i){
+   var m=RE.exec((t.childNodes[0]&&t.childNodes[0].textContent)||t.textContent||'');
+   if(!m)return;
+   var name=null;
+   for(var j=i-1;j>=0&&j>=i-3;j--){var s=(texts[j].childNodes[0]&&texts[j].childNodes[0].textContent||'').trim();if(GU[s]){name=s;break}}
+   if(!name)return;
+   curHour=+m[1];
+   var v=calc(name,curHour),g=grade(v.density);
+   var label=g[0]+' · '+v.ratio.toFixed(1)+'배';
+   if(t.childNodes[0]){if(t.childNodes[0].textContent!==label)t.childNodes[0].textContent=label;}else t.textContent=label;
+   t.setAttribute('fill',g[1]);t.style.fill=g[1];
+   t.setAttribute('data-v157',name);
+   t.style.cursor='pointer';
+   if(!t.querySelector('title')){
+    var ti=document.createElementNS('http://www.w3.org/2000/svg','title');t.appendChild(ti);}
+   var tt=name+' '+curHour+'시 '+g[0]+' · 밀집도 약 '+fmt(v.density)+'명/km²(추정), 사는 사람의 '+v.ratio.toFixed(2)+'배. 누르면 사는 사람과 유동이 보여요';
+   if(t.querySelector('title').textContent!==tt)t.querySelector('title').textContent=tt;
+   if(!t.__v157click){t.__v157click=1;t.addEventListener('click',function(){showPanel(name)});}
+   // 구 이름 텍스트도 눌리게
+   var nt=texts[i-1];
+   if(nt&&!nt.__v157click){nt.__v157click=1;nt.style.cursor='pointer';
+    (function(nm){nt.addEventListener('click',function(){showPanel(nm)})})(name);}
+  });
+  if(openGu)showPanel(openGu);
+  // 축척 "5km · 가로 18km" → "5km"
+  [].forEach.call(document.querySelectorAll('div,span'),function(e){
+   if(e.children.length||e.id==='v157body')return;
+   var mm=/^(\d+(?:\.\d+)?km)\s*·\s*가로\s*[\d.]+km$/.exec((e.textContent||'').trim());
+   if(mm)e.textContent=mm[1];
+  });
+ }
+ var timer=null;
+ function schedule(){if(timer)return;timer=setTimeout(function(){timer=null;fix()},120);}
+ function start(){
+  fix();
+  var map=document.getElementById('map');
+  if(window.MutationObserver){
+   new MutationObserver(function(muts){
+    for(var i=0;i<muts.length;i++){
+     var n=muts[i].target;
+     if(n&&n.nodeType===3)n=n.parentNode;
+     if(!n)continue;
+     if(n.tagName==='title')continue;
+     if(n.closest&&n.closest('#v157panel'))continue;
+     if(n.getAttribute&&n.getAttribute('data-v158hide'))continue;
+     var txt=n.textContent||'';
+     // 우리 수정 결과(흐름 추정·붐빔 단계)만 있는 변이는 다시 돌리지 않는다(유휴 변이 0 유지)
+     if(muts[i].type==='characterData'&&txt.indexOf('시간당')<0&&txt.indexOf('사람 흐름 추정')<0&&!RE.test(txt))continue;
+     if(n.getAttribute&&n.getAttribute('data-v157')&&!RE.test((n.childNodes[0]&&n.childNodes[0].textContent)||''))continue;
+     schedule();return;
+    }
+   }).observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
+ else start();
+ setTimeout(fix,800);setTimeout(fix,2000);
+ window.kriV157Calc=calc;
+})();
+
+
+/* ---- KRI v16.0 순위 링크 44px·도시계획 검색·제보 고치기 ---- */
+
+/* KRI v16.0 · 순위 링크 44px(CSS), 도시계획 검색, 내 제보 고치기. 멱등.
+   06:05 점검: 지도 순위 링크가 v142 카드 링크 규칙(36px)에 눌려 36px였다(미해결 항목).
+   도시계획 14건은 검색이 없어 끝까지 내려봐야 했다. 제보는 지우기만 있고 고치기가 없어
+   오타 하나에도 지우고 다시 적어야 했다(상태·날짜 잃음).
+   폰 HTML에 도시계획 탭·순위 링크가 없으면 그 부분은 무동작, 제보 카드는 공통 .card.report 기준. */
+(function(){
+ if(window.kriLocalV160)return;
+ window.kriLocalV160={version:'16.0.0'};
+ var planQuery='';
+ function planSearch(){
+  var app=document.querySelector('#app'); if(!app)return;
+  var h2=null;
+  [].forEach.call(app.querySelectorAll('h2'),function(h){if(!h2&&/도시계획/.test(h.textContent))h2=h;});
+  if(!h2||app.querySelector('.v160-plansearch'))return;
+  var box=document.createElement('div');box.className='v160-plansearch';
+  var input=document.createElement('input');input.type='search';
+  input.placeholder='계획 이름·동네로 찾기 (예: 해운대)';
+  input.setAttribute('aria-label','도시계획 찾기');
+  input.value=planQuery;
+  var count=document.createElement('div');count.className='v160-plancount';
+  box.appendChild(input);box.appendChild(count);
+  h2.parentNode.insertBefore(box,h2.nextSibling);
+  function apply(){
+   planQuery=input.value.trim();
+   var cards=[].filter.call(app.querySelectorAll('.card'),function(c){return !c.classList.contains('small');});
+   var shown=0;
+   cards.forEach(function(c){
+    var hit=!planQuery||c.textContent.indexOf(planQuery)>=0;
+    c.classList.toggle('v160-hide',!hit); if(hit)shown++;
+   });
+   [].forEach.call(app.querySelectorAll('h3'),function(h){
+    var n=h.nextElementSibling,any=false;
+    while(n&&n.tagName!=='H3'){if(n.classList&&n.classList.contains('card')&&!n.classList.contains('v160-hide'))any=true;n=n.nextElementSibling;}
+    h.classList.toggle('v160-hide',!any);
+   });
+   count.textContent=planQuery?(shown?shown+'건 찾았습니다.':'찾는 계획이 없어요. 다른 이름으로 찾아보세요.'):'';
+  }
+  input.addEventListener('input',apply);
+  if(planQuery)apply();
+ }
+ function reportId(card){
+  var sel=card.querySelector('select[onchange]');
+  var m=sel&&(sel.getAttribute('onchange')||'').match(/setStatus\('([^']+)'/);
+  return m?m[1]:null;
+ }
+ function addEdit(card){
+  if(card.querySelector('.v160-edit'))return;
+  var row=document.createElement('div');row.className='v160-editrow';
+  var btn=document.createElement('button');btn.type='button';btn.className='v160-edit';
+  btn.textContent='이 제보 고치기';btn.setAttribute('aria-label','이 제보 고치기');
+  btn.addEventListener('click',function(){
+   if(card.querySelector('.v160-form'))return;
+   var titleEl=card.querySelector('.card-title'),bodyEl=card.querySelector('p');
+   var form=document.createElement('div');form.className='v160-form';
+   var ti=document.createElement('input');ti.type='text';ti.maxLength=80;
+   ti.value=titleEl?titleEl.textContent:'';ti.setAttribute('aria-label','제보 제목 고치기');
+   var bo=document.createElement('textarea');bo.maxLength=1000;
+   bo.value=bodyEl?bodyEl.textContent:'';bo.setAttribute('aria-label','제보 내용 고치기');
+   var err=document.createElement('div');err.className='v160-err';
+   var save=document.createElement('button');save.type='button';save.className='v160-save';save.textContent='고친 내용 저장';
+   var cancel=document.createElement('button');cancel.type='button';cancel.className='v160-cancel';cancel.textContent='그만두기';
+   save.addEventListener('click',function(){
+    var t=ti.value.trim().replace(/[<>]/g,''),b=bo.value.trim().replace(/[<>]/g,'');
+    if(!t||!b){err.textContent='제목과 내용을 모두 적어 주세요.';return;}
+    var id=reportId(card),old=titleEl?titleEl.textContent:'';
+    try{
+     var arr=JSON.parse(localStorage.getItem('kri_reports')||'[]');
+     if(Array.isArray(arr)){
+      for(var i=0;i<arr.length;i++){
+       if((id&&String(arr[i].id)===String(id))||(!id&&arr[i].title===old)){arr[i].title=t;arr[i].body=b;break;}
+      }
+      localStorage.setItem('kri_reports',JSON.stringify(arr));
+     }
+    }catch(e){}
+    if(titleEl)titleEl.textContent=t;
+    if(bodyEl)bodyEl.textContent=b;
+    form.remove();btn.focus();
+   });
+   cancel.addEventListener('click',function(){form.remove();btn.focus();});
+   form.appendChild(ti);form.appendChild(bo);form.appendChild(err);
+   form.appendChild(save);form.appendChild(cancel);
+   row.appendChild(form);ti.focus();
+  });
+  row.appendChild(btn);card.appendChild(row);
+ }
+ function fix(){
+  if(!document.body)return;
+  planSearch();
+  [].forEach.call(document.querySelectorAll('.card.report'),addEdit);
+ }
+ var timer=null,firstAt=0;
+ function run(){timer=null;firstAt=0;try{fix()}catch(e){}}
+ function schedule(){
+  var now=Date.now();
+  if(!firstAt)firstAt=now;
+  if(now-firstAt>=300){if(timer)clearTimeout(timer);run();return;}
+  if(timer)clearTimeout(timer);
+  timer=setTimeout(run,80);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+ addEventListener('hashchange',function(){setTimeout(run,200);setTimeout(run,900);});
+ var mo=new MutationObserver(schedule);
+ if(document.body)mo.observe(document.body,{childList:true,subtree:true});
 })();
 
 
