@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1419"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v16.1</title>
+<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v16.2</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:#0f1419;color:#eef2f5}
 header{padding:10px 14px 4px}h1{font-size:19px;margin:0}.sub{display:none}
@@ -2946,6 +2946,11 @@ label.chip input[type=checkbox],#app input[type=checkbox]{width:26px;height:26px
 .v161-proj{padding:10px 0;border-bottom:1px solid #e7e5e4}
 .v161-proj a{display:inline-flex;align-items:center;min-height:44px}
 .v161-hide{display:none!important}
+
+/* KRI v16.2 전국 지표 탭: 외국인 지표 3개는 뒤쪽 묶음으로, 구분선만 살짝 */
+#v95Metrics button[data-v95m="reg_pct"]{margin-left:10px;box-shadow:inset 2px 0 0 rgba(255,255,255,.18)}
+/* KRI v16.2 숨김 공통 */
+.v162-hide{display:none!important}
 
 </style></head><body>
 <header><h1>지도만 봐도, 어디가 살아있나</h1><div class="sub">구를 눌러봐. 또 누르면 동네로 들어가. 사람 모양=추정(세대·성별 구성도 추정), 🚌🚇=승하차 실측.</div></header>
@@ -9344,7 +9349,7 @@ document.addEventListener('pointerup',function(e){
 })();
 
 
-/* ---- KRI v16.1 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
+/* ---- KRI v16.2 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
 /* ===== KRI Domain · util.js (순수 유틸 · I/O 없음) =====
    v97~v103 여러 파일에 흩어져 있던 문자열 정규화 · 숫자 포맷 · pad2 · UTF-8 base64url · 키드 메모이제이션을
    한 곳에 모은 순수 함수 모음. DOM · fetch · 저장소 · 브리지 접근 없음. */
@@ -14845,7 +14850,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
 });
 
 
-/* ---- KRI v16.1 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
+/* ---- KRI v16.2 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
 /* ===== KRI Services · storage_service.js =====
    브라우저 저장소 어댑터 · localStorage(kri-*) + IndexedDB(kri-v93-sync) 읽기/쓰기 추상화.
    도메인 규칙은 담지 않고 저장/읽기만 한다. window.KRIServices.storage 로 노출. */
@@ -45394,6 +45399,203 @@ window.kriLocalV138={version:'13.8.0'};
  addEventListener('hashchange',function(){setTimeout(run,200);setTimeout(run,900);});
  var mo=new MutationObserver(schedule);
  if(document.body)mo.observe(document.body,{childList:true,subtree:true});
+})();
+
+
+/* ---- KRI v16.2 지표 순서·단계+검색·도시계획 초성·출처·비교100·외부링크 ---- */
+
+/* KRI v16.2 · 광훈님 지적 1건 + 10:05 자가개선 불편 5건 묶음. 멱등·유휴 변이 0 지향.
+   0) 전국 지표 탭 순서: 외국인 비율·등록외국인·외국인주민 3개가 맨 앞에 몰려 있었다.
+      생활 기본 지표(인구·고령화율·단독세대…)를 앞에, 외국인 지표는 뒤쪽 묶음으로.
+      삭제 없음. "이주노동자 생활권" 같은 지역 단정 문구는 "외국인 중 ~ 비중 높음"으로.
+      (승인 만료로 못 올라간 판을 이번 판에 합쳤다.)
+   1) 개발사업 단계 칩+검색: 착공 칩을 누른 뒤 '반여'를 검색해도 착공 24건이 그대로였다.
+      단계 목록 안에서 검색어로 다시 좁히고(초성 포함), 지우면 단계 전체로 돌아온다.
+      검색 뒤 옛 소개 문구로 되돌아가던 것도 바로잡는다.
+   2) 도시계획 초성 검색: 'ㅂㅅ' 입력 시 찾는 계획 없음만 떴다. 초성으로도 찾는다.
+   3) 지도 동네 검색 출처 "경상북도 의성군" 노출: 자료 올린 기관 이름이라 동네와 무관해
+      헷갈린다. "공공데이터포털 동네 이름 자료"로 바꾼다.
+   4) 비교 자료 없음 행에 '100'만 남아 비교한 것처럼 보였다(광역+구 비교).
+      한 곳만 자료 있는 행의 단독 100 표시를 숨긴다.
+   5) 정보·원문 외부 링크가 앱 안에서 열려 앱을 나가 버렸다. 새 창(탭)으로 연다.
+   폰 HTML에 해당 화면이 없으면 각 부분 무동작. isAi·plaza_trust 규칙 무관. */
+(function(){
+ if(window.kriLocalV162)return;
+ window.kriLocalV162={version:'16.2.0'};
+ var CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+ function chosung(s){var o='';for(var i=0;i<s.length;i++){var c=s.charCodeAt(i)-0xAC00;
+  o+=(c>=0&&c<11172)?CHO[Math.floor(c/588)]:s[i];}return o;}
+ function setText(el,t){if(el&&el.textContent!==t)el.textContent=t;}
+
+ /* 0) 전국 지표 순서 + 외국인 구성 문구 */
+ var ORDER=['pop','age65','single','pop_mom','pop_q','sale_idx','sale_mom','store_density','reg_pct','reg','res'];
+ var LABELS=[
+  ['동남아·중앙아 이주노동자 생활권','외국인 중 근로·동남아 비중 높음'],
+  ['결혼·동포 정착 거주 우세','외국인 중 결혼·동포 거주 비중 높음'],
+  ['유학생·동아시아 방문객 우세','외국인 중 유학생 비중 높음'],
+  ['서양권 관광·주재원 우세','외국인 중 서양권·관광 비중 높음'],
+  ['외국인 분산(혼합)','외국인 구성이 고른 편'],
+  ['대표 외국인 성격','대표 외국인 구성'],
+  ['외국인 성격','외국인 구성'],
+  /* 3) 지도 검색 출처 */
+  ['출처 경상북도 의성군','출처 공공데이터포털 동네 이름 자료'],
+  /* 1) 개발사업 소개 문구 되돌아감 */
+  ['(해제된 사업과 시험용 항목은 빼고 표시합니다)','(이미 끝난 사업과 시험용 항목은 빼고 보여 드립니다)'],
+  ['단계는 최신 고시보다 늦을 수 있습니다','단계는 최신 고시보다 뒤처질 수 있습니다']
+ ];
+ function reorder(){
+  var el=document.getElementById('v95Metrics');if(!el)return;
+  var btns=[].slice.call(el.querySelectorAll('button[data-v95m]'));
+  if(btns.length<2)return;
+  var cur=btns.map(function(b){return b.getAttribute('data-v95m')}).join(',');
+  var sorted=btns.slice().sort(function(a,b){
+   var ia=ORDER.indexOf(a.getAttribute('data-v95m')),ib=ORDER.indexOf(b.getAttribute('data-v95m'));
+   if(ia<0)ia=ORDER.length;if(ib<0)ib=ORDER.length;
+   return ia-ib;
+  });
+  var want=sorted.map(function(b){return b.getAttribute('data-v95m')}).join(',');
+  if(cur===want)return;
+  sorted.forEach(function(b){el.appendChild(b)});
+ }
+ function fixLabels(){
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+   var p=n.parentNode;if(!p)return NodeFilter.FILTER_REJECT;
+   var tag=(p.tagName||'').toLowerCase();
+   if(tag==='script'||tag==='style'||tag==='title')return NodeFilter.FILTER_REJECT;
+   if(!n.nodeValue)return NodeFilter.FILTER_REJECT;
+   for(var i=0;i<LABELS.length;i++)if(n.nodeValue.indexOf(LABELS[i][0])>=0)return NodeFilter.FILTER_ACCEPT;
+   return NodeFilter.FILTER_REJECT;}});
+  var nodes=[],n;while((n=walker.nextNode()))nodes.push(n);
+  nodes.forEach(function(node){
+   var s=node.nodeValue,t=s;
+   LABELS.forEach(function(pair){t=t.split(pair[0]).join(pair[1])});
+   if(t!==s)node.nodeValue=t;
+  });
+ }
+
+ /* 1) 개발사업 단계 목록 안에서 검색으로 좁히기 */
+ function stageSearch(){
+  var pq=document.querySelector('#pq'); if(!pq)return;
+  var listCard=document.querySelector('#app .card[data-v161stage]');
+  if(!listCard)return;
+  var q=pq.value.trim();
+  var items=[].slice.call(listCard.querySelectorAll('.v161-proj'));
+  if(!items.length)return;
+  var shown=0;
+  items.forEach(function(it){
+   var hit=!q||it.textContent.indexOf(q)>=0||
+     (/^[ㄱ-ㅎ]+$/.test(q)&&chosung(it.textContent).indexOf(q)>=0);
+   var hide=!hit;
+   if(it.classList.contains('v162-hide')!==hide)it.classList.toggle('v162-hide',hide);
+   if(hit)shown++;
+  });
+  var label='';var chip=document.querySelector('.v161-chip.on');
+  if(chip)label=chip.textContent.replace(/\s*\d+$/,'');
+  var msg=q?(label+' 단계에서 \''+q+'\' '+shown+'건'+(shown?'':' · 다른 이름으로 찾아보세요'))
+           :(label+' 단계 '+items.length+'건 전부 표시');
+  [].forEach.call(document.querySelectorAll('#app .small'),function(e){
+   if(/단계 .*건|단계에서|찾는 사업이 없어요/.test(e.textContent))setText(e,msg);
+  });
+ }
+ /* 단계 칩이 켜졌는데 앱 검색이 0건이라 목록 자체가 사라진 경우(초성 등):
+    단계 자료에서 직접 다시 그린다. */
+ function stageFallback(){
+  var pq=document.querySelector('#pq'); if(!pq)return;
+  var chip=document.querySelector('.v161-chip.on');
+  if(!chip||chip.textContent.indexOf('전체 ')===0)return;
+  if(document.querySelector('.v161-proj'))return;
+  var data=(typeof SEED_PROJECTS!=='undefined'&&Array.isArray(SEED_PROJECTS))?SEED_PROJECTS:null;
+  if(!data)return;
+  var label=chip.textContent.replace(/\s*\d+$/,'');
+  var STAGEKEY={'계획 발표':'PLAN_ANNOUNCED','관련 행정절차':'ADMIN_PROCEDURE',
+   '구역 지정·인허가':'ZONE_DESIGNATED','주요 승인':'IMPLEMENTATION_APPROVED',
+   '착공':'CONSTRUCTION_STARTED','준공':'COMPLETED'};
+  var key=STAGEKEY[label]; if(!key)return;
+  var cards=[].slice.call(document.querySelectorAll('#app .card'));
+  var listCard=null;
+  cards.forEach(function(c){if(!listCard&&!c.querySelector('#pq'))listCard=c;});
+  if(!listCard)return;
+  listCard.dataset.v161stage=key;
+  while(listCard.firstChild)listCard.removeChild(listCard.firstChild);
+  data.filter(function(p){return p.stage===key;}).forEach(function(p){
+   var d=document.createElement('div');d.className='v161-proj';
+   var t=document.createElement('div');t.className='card-title';t.textContent=p.name||'';
+   var m=document.createElement('div');m.className='small';
+   m.textContent=label+' · '+(p.district||'')+(p.location&&p.location.indexOf('미기재')<0?' · '+p.location.replace(/^\S+구\s+/,''):'');
+   d.appendChild(t);d.appendChild(m);
+   if(p.official_doc_url&&/^https:\/\//.test(p.official_doc_url)){
+    var a=document.createElement('a');a.href=p.official_doc_url;a.target='_blank';
+    a.rel='noopener noreferrer';a.textContent='공식 고시 원문';d.appendChild(a);}
+   listCard.appendChild(d);
+  });
+ }
+ function bindStageSearch(){
+  var pq=document.querySelector('#pq');
+  if(pq&&!pq.dataset.v162){pq.dataset.v162='1';
+   pq.addEventListener('input',function(){setTimeout(stageSearch,120);});}
+ }
+
+ /* 2) 도시계획 초성 검색 */
+ function bindPlanChosung(){
+  var input=document.querySelector('.v160-plansearch input');
+  if(!input||input.dataset.v162)return;
+  input.dataset.v162='1';
+  input.addEventListener('input',function(){
+   var q=input.value.trim();
+   if(!/^[ㄱ-ㅎ]+$/.test(q))return;
+   var app=document.querySelector('#app'); if(!app)return;
+   var cards=[].filter.call(app.querySelectorAll('.card'),function(c){return !c.classList.contains('small');});
+   var shown=0;
+   cards.forEach(function(c){
+    var hit=chosung(c.textContent).indexOf(q)>=0;
+    if(c.classList.contains('v160-hide')===hit)c.classList.toggle('v160-hide',!hit);
+    if(hit)shown++;
+   });
+   [].forEach.call(app.querySelectorAll('h3'),function(h){
+    var n=h.nextElementSibling,any=false;
+    while(n&&n.tagName!=='H3'){if(n.classList&&n.classList.contains('card')&&!n.classList.contains('v160-hide'))any=true;n=n.nextElementSibling;}
+    if(h.classList.contains('v160-hide')===any)h.classList.toggle('v160-hide',!any);
+   });
+   var count=app.querySelector('.v160-plancount');
+   if(count)setText(count,shown?shown+'건 찾았습니다.':'찾는 계획이 없어요. 다른 이름으로 찾아보세요.');
+  });
+ }
+
+ /* 4) 비교 한 곳만 자료 있는 행의 단독 100 숨기기 */
+ function compareClean(){
+  [].forEach.call(document.querySelectorAll('#app table tr'),function(tr){
+   if(tr.textContent.indexOf('한 곳만 자료 있음')<0)return;
+   [].forEach.call(tr.querySelectorAll('td,th,span,small,div'),function(el){
+    if(el.children.length===0&&el.textContent.trim()==='100'&&
+       !el.classList.contains('v162-hide'))el.classList.add('v162-hide');
+   });
+  });
+ }
+
+ /* 5) 외부 링크 새 창 */
+ function externalLinks(){
+  [].forEach.call(document.querySelectorAll('#app a[href^="http"]'),function(a){
+   if(a.getAttribute('target')!=='_blank')a.setAttribute('target','_blank');
+   var rel=a.getAttribute('rel')||'';
+   if(rel.indexOf('noopener')<0)a.setAttribute('rel',(rel+' noopener noreferrer').trim());
+  });
+ }
+
+ var scheduled=false;
+ function fix(){
+  if(scheduled)return;scheduled=true;
+  requestAnimationFrame(function(){scheduled=false;
+   reorder();fixLabels();bindStageSearch();stageFallback();stageSearch();
+   bindPlanChosung();compareClean();externalLinks();});
+ }
+ var mo=new MutationObserver(function(){fix()});
+ function start(){
+  reorder();fixLabels();bindStageSearch();bindPlanChosung();compareClean();externalLinks();
+  if(document.body)mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
+ else start();
+ document.addEventListener('click',function(){setTimeout(fix,60)},true);
 })();
 
 
