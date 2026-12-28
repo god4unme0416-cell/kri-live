@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1419"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v16.3</title>
+<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v16.4</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:#0f1419;color:#eef2f5}
 header{padding:10px 14px 4px}h1{font-size:19px;margin:0}.sub{display:none}
@@ -2955,6 +2955,10 @@ label.chip input[type=checkbox],#app input[type=checkbox]{width:26px;height:26px
 /* KRI v16.3 숨김 공통 + 한 글자 초성 안내 */
 .v163-hide{display:none!important}
 .v163-hint{margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff7e0;color:#5b4a12;font-size:13px;line-height:1.45}
+
+/* KRI v16.4 빈 상자 숨김 + 제보 내용 안내 */
+.v164-hide{display:none!important}
+.v164-note{margin-top:8px;padding:8px 10px;border-radius:10px;background:#fdecec;color:#7a1f1f;font-size:13px;line-height:1.45}
 
 </style></head><body>
 <header><h1>지도만 봐도, 어디가 살아있나</h1><div class="sub">구를 눌러봐. 또 누르면 동네로 들어가. 사람 모양=추정(세대·성별 구성도 추정), 🚌🚇=승하차 실측.</div></header>
@@ -9353,7 +9357,7 @@ document.addEventListener('pointerup',function(e){
 })();
 
 
-/* ---- KRI v16.3 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
+/* ---- KRI v16.4 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
 /* ===== KRI Domain · util.js (순수 유틸 · I/O 없음) =====
    v97~v103 여러 파일에 흩어져 있던 문자열 정규화 · 숫자 포맷 · pad2 · UTF-8 base64url · 키드 메모이제이션을
    한 곳에 모은 순수 함수 모음. DOM · fetch · 저장소 · 브리지 접근 없음. */
@@ -14854,7 +14858,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
 });
 
 
-/* ---- KRI v16.3 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
+/* ---- KRI v16.4 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
 /* ===== KRI Services · storage_service.js =====
    브라우저 저장소 어댑터 · localStorage(kri-*) + IndexedDB(kri-v93-sync) 읽기/쓰기 추상화.
    도메인 규칙은 담지 않고 저장/읽기만 한다. window.KRIServices.storage 로 노출. */
@@ -45718,6 +45722,125 @@ window.kriLocalV138={version:'13.8.0'};
  var mo=new MutationObserver(function(){fix()});
  function start(){
   fixLabels();choHint();compareNote();plansTitle();
+  if(document.body)mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
+ else start();
+ document.addEventListener('input',function(){setTimeout(fix,150)},true);
+})();
+
+
+/* ---- KRI v16.4 0건 빈상자·전체복귀·옛소개·지역용어·제보내용·정보숫자 ---- */
+
+/* KRI v16.4 · 14:05 자가개선 불편 6건 묶음. 멱등·유휴 변이 0 지향(같은 값 재대입 금지).
+   1) 개발사업 0건: 소개 칸이 빈 흰 상자로 남고, 검색 직후 "결과 0건 중 앞 80건 표시 ·
+      나머지는 검색으로 좁혀 보세요" 같은 모순 문구가 잠깐 되살아났다.
+      빈 상자는 숨기고 옛 문구는 바로 사람 말로 바꾼다.
+   2) 개발사업 전체 칩: 검색어가 남아 있으면 전체를 눌러도 전체 목록이 안 나왔다.
+      전체를 누르면 검색어를 지우고 전체로 돌아온다.
+   3) 도시계획 검색 직후 옛 소개("실선=확정·고시, 점선=수립 중·공약(미확정)…")가
+      잠깐 되살아났다. 다시 그려지는 즉시 사람 말로 바꾼다.
+   4) 지역 상세 어려운 말: "면적(경계 폴리곤 근사)"·"공간 단위 시·군·구"·"공식 단계"를
+      사람 말로 바꾼다.
+   5) 제보: 제목만 적어도 내용 없이 등록됐고 날짜는 비어 있었다.
+      내용이 비면 안내하고 막고, 날짜는 오늘로 미리 채운다(고칠 수 있음).
+   6) 정보 탭 내부 수집 숫자: "원본 431건 중 427건…37건과 확인 못 한 4건…
+      사업마다 근거 주소가 필요합니다"를 사람 말로 줄인다.
+   폰 HTML에 해당 화면이 없으면 각 부분 무동작. isAi·plaza_trust 규칙 무관. */
+(function(){
+ if(window.kriLocalV164)return;
+ window.kriLocalV164={version:'16.4.0'};
+
+ /* 2) 전체 칩을 누르면 검색어를 지운다 */
+ document.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('.v161-chip'):null;
+  if(!b||b.textContent.indexOf('전체 ')!==0)return;
+  var pq=document.querySelector('#pq');
+  if(pq&&pq.value){
+   pq.value='';
+   /* 검색어는 주소(#/projects?검색어)에도 남아 있어, 지운 뒤 검색을 다시 눌러야 전체가 나온다 */
+   setTimeout(function(){
+    var pq2=document.querySelector('#pq'); if(pq2)pq2.value='';
+    var sb=[].slice.call(document.querySelectorAll('#app button'))
+     .filter(function(x){return x.textContent.trim()==='검색';})[0];
+    if(sb)sb.click();
+   },350);
+  }
+ },true);
+
+ /* 5) 제보 내용이 비면 등록을 막는다 */
+ document.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('button'):null;
+  if(!b||b.textContent.trim()!=='등록'||!document.getElementById('t'))return;
+  var body=document.getElementById('body');
+  if(!body||body.value.trim())return;
+  e.preventDefault();e.stopPropagation();
+  var note=document.getElementById('v164-msg');
+  if(!note){note=document.createElement('p');note.id='v164-msg';note.className='v164-note';
+   note.setAttribute('role','alert');b.parentNode.insertBefore(note,b.nextSibling);}
+  var msg='내용을 적어 주세요. 제목만으로는 등록할 수 없습니다.';
+  if(note.textContent!==msg)note.textContent=msg;
+  body.focus();
+ },true);
+
+ var RULES=[
+  [/결과 0건 중 앞 80건 표시 · 나머지는 검색으로 좁혀 보세요/g,'찾는 사업이 없어요. 다른 이름으로 찾아보세요'],
+  [/결과가 없습니다\. 다른 이름으로 찾아보세요 · 나머지는 검색으로 좁혀 보세요/g,'찾는 사업이 없어요. 다른 이름으로 찾아보세요'],
+  [/실선=확정·고시, 점선=수립 중·공약\(미확정\)\. 정권·지방정부 교체 때 계획이 바뀌므로 공약은 법정계획과 분리 표시\. 고시·심의 목록 포함\./g,
+   '확정된 계획과 아직 정해지지 않은 계획(공약 포함)을 나눠 표시합니다. 정부가 바뀌면 계획이 바뀔 수 있어, 공약은 확정 계획과 따로 봅니다.'],
+  [/면적\(경계 폴리곤 근사\)/g,'면적(지도 경계로 계산)'],
+  [/ · 공간 단위 시·군·구/g,''],
+  [/ · 공식 단계 /g,' · 단계 '],
+  [/단계 예정구역지정/g,'단계 예정 구역 지정'],
+  [/통합홈페이지 원본 431건 중 427건을 모았고, 단계가 있는 385건을 표시합니다\. 이미 끝났거나 조합이 없어진 사업 37건과 확인 못 한 4건은 뺐습니다\. 목록 단계가 최신 고시보다 뒤처질 수 있음\. 사업마다 근거 주소가 필요합니다/g,
+   '단계가 확인된 385건을 보여 드립니다. 이미 끝난 사업은 뺐고, 단계는 최신 고시보다 뒤처질 수 있습니다']
+ ];
+ function fixLabels(){
+  var app=document.querySelector('#app'); if(!app)return;
+  var walker=document.createTreeWalker(app,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+   var p=n.parentNode;if(!p)return NodeFilter.FILTER_REJECT;
+   var tag=(p.tagName||'').toLowerCase();
+   if(tag==='script'||tag==='style')return NodeFilter.FILTER_REJECT;
+   return n.nodeValue?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  var nodes=[],n;while((n=walker.nextNode()))nodes.push(n);
+  nodes.forEach(function(node){
+   var t=node.nodeValue;
+   RULES.forEach(function(r){t=t.replace(r[0],r[1]);});
+   if(t!==node.nodeValue)node.nodeValue=t;
+  });
+ }
+
+ /* 1) 빈 흰 상자 숨기기 (입력·버튼이 든 칸은 건드리지 않는다) */
+ function hideEmptyCards(){
+  var app=document.querySelector('#app'); if(!app)return;
+  [].forEach.call(app.querySelectorAll('.card'),function(c){
+   /* 글자가 있어도 전부 숨겨진 칸(단계 목록 0건 등)은 빈 상자로 보인다.
+      innerText는 숨겨진 글자를 빼고 세므로 보이는 글자만으로 판정한다 */
+   var empty=!(c.innerText||'').trim()
+    &&!c.querySelector('input,button,select,textarea,img,canvas,svg');
+   if(c.classList.contains('v164-hide')!==empty)c.classList.toggle('v164-hide',empty);
+  });
+ }
+
+ /* 5) 제보 날짜 오늘로 미리 채우기 (한 번만, 사용자가 지우면 다시 채우지 않는다) */
+ function fillToday(){
+  var date=document.getElementById('date');
+  if(!date||date.dataset.v164)return;
+  date.dataset.v164='1';
+  if(date.value)return;
+  var t=new Date();
+  date.value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+ }
+
+ var scheduled=false;
+ function fix(){
+  if(scheduled)return;scheduled=true;
+  requestAnimationFrame(function(){scheduled=false;
+   fixLabels();hideEmptyCards();fillToday();});
+ }
+ var mo=new MutationObserver(function(){fix()});
+ function start(){
+  fixLabels();hideEmptyCards();fillToday();
   if(document.body)mo.observe(document.body,{childList:true,subtree:true,characterData:true});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
