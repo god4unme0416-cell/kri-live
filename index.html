@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1419"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v16.0</title>
+<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v16.1</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:#0f1419;color:#eef2f5}
 header{padding:10px 14px 4px}h1{font-size:19px;margin:0}.sub{display:none}
@@ -2937,6 +2937,15 @@ label.chip input[type=checkbox],#app input[type=checkbox]{width:26px;height:26px
 .v160-form textarea{min-height:96px}
 .v160-err{color:#b91c1c;font-size:14px}
 .v160-hide{display:none!important}
+
+/* KRI v16.1 · 단계 칩·초성 후보·터치 높이 */
+#app a.row-link{min-height:44px;display:flex;align-items:center}
+.v161-stages,.v161-cho{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.v161-chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #d6d3d1;background:#fff;font-size:14px;cursor:pointer}
+.v161-chip.on{background:#14532d;color:#fff;border-color:#14532d}
+.v161-proj{padding:10px 0;border-bottom:1px solid #e7e5e4}
+.v161-proj a{display:inline-flex;align-items:center;min-height:44px}
+.v161-hide{display:none!important}
 
 </style></head><body>
 <header><h1>지도만 봐도, 어디가 살아있나</h1><div class="sub">구를 눌러봐. 또 누르면 동네로 들어가. 사람 모양=추정(세대·성별 구성도 추정), 🚌🚇=승하차 실측.</div></header>
@@ -9335,7 +9344,7 @@ document.addEventListener('pointerup',function(e){
 })();
 
 
-/* ---- KRI v16.0 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
+/* ---- KRI v16.1 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
 /* ===== KRI Domain · util.js (순수 유틸 · I/O 없음) =====
    v97~v103 여러 파일에 흩어져 있던 문자열 정규화 · 숫자 포맷 · pad2 · UTF-8 base64url · 키드 메모이제이션을
    한 곳에 모은 순수 함수 모음. DOM · fetch · 저장소 · 브리지 접근 없음. */
@@ -14836,7 +14845,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
 });
 
 
-/* ---- KRI v16.0 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
+/* ---- KRI v16.1 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
 /* ===== KRI Services · storage_service.js =====
    브라우저 저장소 어댑터 · localStorage(kri-*) + IndexedDB(kri-v93-sync) 읽기/쓰기 추상화.
    도메인 규칙은 담지 않고 저장/읽기만 한다. window.KRIServices.storage 로 노출. */
@@ -45223,6 +45232,164 @@ window.kriLocalV138={version:'13.8.0'};
   if(timer)clearTimeout(timer);
   timer=setTimeout(run,80);
  }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+ addEventListener('hashchange',function(){setTimeout(run,200);setTimeout(run,900);});
+ var mo=new MutationObserver(schedule);
+ if(document.body)mo.observe(document.body,{childList:true,subtree:true});
+})();
+
+
+/* ---- KRI v16.1 단계 칩·초성 검색·비교 자료없음·자료번호·도시계획 남은 제목 ---- */
+
+/* KRI v16.1 · 08:05 자가개선 5건 묶음. 멱등·유휴 변이 0 지향(같은 값 재대입 금지).
+   1) 개발사업 단계로 찾기: '착공' 검색이 0건이었다(검색이 사업명·동만 봄).
+      단계 칩을 눌러 SEED_PROJECTS 전체에서 그 단계만 보여준다(자료 없으면 무동작).
+   2) 지도 동네 초성 검색: 'ㅎㅇㄷ' 입력 시 찾는 동네 없음만 떴다. 구·군 초성 후보를 보여준다.
+   3) 비교 자료 없음 행: 한 곳만 자료 있는데 '100 (가장 큼)'·상대값 '남구 100'이라
+      비교한 것처럼 보였다. '한 곳만 자료 있음'으로 바꾼다.
+   4) 공공데이터포털 자료 번호(15097972 등) 노출 제거.
+   5) 도시계획 검색 결과 없을 때 '정부 교체 추적 구조' 같은 남은 제목 숨김.
+   폰 HTML에 해당 화면이 없으면 각 부분 무동작. */
+(function(){
+ if(window.kriLocalV161)return;
+ window.kriLocalV161={version:'16.1.0'};
+ var STAGES=[['PLAN_ANNOUNCED','계획 발표'],['ADMIN_PROCEDURE','관련 행정절차'],
+  ['ZONE_DESIGNATED','구역 지정·인허가'],['IMPLEMENTATION_APPROVED','주요 승인'],
+  ['CONSTRUCTION_STARTED','착공'],['COMPLETED','준공']];
+ var stageSel='';
+ function setText(el,t){if(el&&el.textContent!==t)el.textContent=t;}
+ /* 1) 개발사업 단계 칩 */
+ function stageChips(){
+  var pq=document.querySelector('#pq'); if(!pq)return;
+  var data=(typeof SEED_PROJECTS!=='undefined'&&Array.isArray(SEED_PROJECTS))?SEED_PROJECTS:null;
+  if(!data||!data.length)return;
+  var card=pq.closest('.card'); if(!card||card.querySelector('.v161-stages'))return;
+  var row=document.createElement('div');row.className='v161-stages';
+  row.setAttribute('role','group');row.setAttribute('aria-label','단계로 찾기');
+  function chip(key,label){
+   var b=document.createElement('button');b.type='button';b.className='v161-chip';
+   var n=key?data.filter(function(p){return p.stage===key;}).length:data.length;
+   b.textContent=label+' '+n;
+   if(stageSel===key)b.classList.add('on');
+   b.setAttribute('aria-pressed',stageSel===key?'true':'false');
+   b.addEventListener('click',function(){stageSel=key;applyStage();});
+   row.appendChild(b);
+  }
+  chip('','전체');
+  STAGES.forEach(function(s){chip(s[0],s[1]);});
+  card.appendChild(row);
+  if(stageSel)applyStage();
+ }
+ function applyStage(){
+  var pq=document.querySelector('#pq'); if(!pq)return;
+  var data=(typeof SEED_PROJECTS!=='undefined')?SEED_PROJECTS:[];
+  var label='';STAGES.forEach(function(s){if(s[0]===stageSel)label=s[1];});
+  [].forEach.call(document.querySelectorAll('.v161-chip'),function(b){
+   var on=(stageSel?b.textContent.indexOf(label+' ')===0:b.textContent.indexOf('전체 ')===0);
+   if(b.classList.contains('on')!==on)b.classList.toggle('on',on);
+   var ap=on?'true':'false';if(b.getAttribute('aria-pressed')!==ap)b.setAttribute('aria-pressed',ap);
+  });
+  var cards=[].slice.call(document.querySelectorAll('#app .card'));
+  var listCard=null;
+  cards.forEach(function(c){if(!listCard&&!c.querySelector('#pq')&&c.querySelector('.card-title, a'))listCard=c;});
+  var countEl=document.querySelector('#app .card .small.mt-1, #app .small');
+  if(!stageSel){ /* 전체: 앱 원래 목록으로 되돌리기 */
+   if(listCard&&listCard.dataset.v161stage){delete listCard.dataset.v161stage;
+    if(location.hash.indexOf('#/projects')===0){var h=location.hash;location.hash='#/projects?';setTimeout(function(){if(location.hash!==h)location.hash=h;},30);}}
+   return;
+  }
+  if(!listCard||listCard.dataset.v161stage===stageSel)return;
+  var list=data.filter(function(p){return p.stage===stageSel;});
+  listCard.dataset.v161stage=stageSel;
+  while(listCard.firstChild)listCard.removeChild(listCard.firstChild);
+  list.forEach(function(p){
+   var d=document.createElement('div');d.className='v161-proj';
+   var t=document.createElement('div');t.className='card-title';t.textContent=p.name||'';
+   var m=document.createElement('div');m.className='small';
+   m.textContent=label+' · '+(p.district||'')+(p.location&&p.location.indexOf('미기재')<0?' · '+p.location.replace(/^\S+구\s+/,''):'');
+   d.appendChild(t);d.appendChild(m);
+   if(p.official_doc_url&&/^https:\/\//.test(p.official_doc_url)){
+    var a=document.createElement('a');a.href=p.official_doc_url;a.target='_blank';
+    a.rel='noopener noreferrer';a.textContent='공식 고시 원문';d.appendChild(a);}
+   listCard.appendChild(d);
+  });
+  [].forEach.call(document.querySelectorAll('#app .small'),function(e){
+   if(/결과 .*건/.test(e.textContent))setText(e,label+' 단계 '+list.length+'건 전부 표시');
+  });
+ }
+ /* 2) 지도 초성 후보 */
+ var GU=['중구','서구','동구','영도구','부산진구','동래구','남구','북구','해운대구','사하구',
+  '금정구','강서구','연제구','수영구','사상구','기장군','수성구','팔달구'];
+ var CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+ function chosung(s){var o='';for(var i=0;i<s.length;i++){var c=s.charCodeAt(i)-0xAC00;
+  o+=(c>=0&&c<11172)?CHO[Math.floor(c/588)]:s[i];}return o;}
+ function choSuggest(){
+  var q=document.querySelector('#q'); if(!q||q.dataset.v161)return;
+  q.dataset.v161='1';
+  var box=document.createElement('div');box.className='v161-cho';
+  q.parentNode.insertBefore(box,q.nextSibling);
+  q.addEventListener('input',function(){
+   var v=q.value.trim();
+   while(box.firstChild)box.removeChild(box.firstChild);
+   if(!v||!/^[ㄱ-ㅎ]+$/.test(v))return;
+   GU.filter(function(g){return chosung(g).indexOf(v)===0;}).slice(0,6).forEach(function(g){
+    var b=document.createElement('button');b.type='button';b.className='v161-chip';
+    b.textContent=g;
+    b.addEventListener('click',function(){q.value=g;
+     q.dispatchEvent(new Event('input',{bubbles:true}));});
+    box.appendChild(b);
+   });
+  });
+ }
+ /* 3·4) 비교 표·자료 번호 정리 */
+ function cleanText(){
+  var app=document.querySelector('#app'); if(!app)return;
+  var walker=document.createTreeWalker(app,NodeFilter.SHOW_TEXT);
+  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+   var t=n.nodeValue;
+   if(t.indexOf('공공데이터포털')>=0){
+    var nt=t.replace(/\(공공데이터포털 [0-9·]+\)/g,'').replace(/공공데이터포털 [0-9·]+/g,'공공데이터포털');
+    if(nt!==t)n.nodeValue=nt;}
+  });
+  [].forEach.call(app.querySelectorAll('tr'),function(tr){
+   if(tr.textContent.indexOf('자료 없음')<0)return;
+   [].forEach.call(tr.querySelectorAll('td,th'),function(td){
+    var t=td.textContent.trim();
+    if(t.indexOf('100 (가장 큼)')>=0){
+     var w=document.createTreeWalker(td,NodeFilter.SHOW_TEXT);var n;
+     while((n=w.nextNode())){if(n.nodeValue.indexOf(' (가장 큼)')>=0)
+      n.nodeValue=n.nodeValue.replace(' (가장 큼)','');}}
+    else if(/^\S+ 100$/.test(t))setText(td,'한 곳만 자료 있음');
+   });
+  });
+ }
+ /* 5) 도시계획 검색 결과 없을 때 남은 제목 숨김 */
+ function plansStray(){
+  var cnt=document.querySelector('.v160-plancount'); if(!cnt)return;
+  var none=cnt.textContent.indexOf('없어요')>=0;
+  var app=document.querySelector('#app'); if(!app)return;
+  [].forEach.call(app.querySelectorAll('h3'),function(h){
+   var n=h.nextElementSibling,any=false;
+   while(n&&n.tagName!=='H3'){
+    if(n.classList&&n.classList.contains('card')&&!n.classList.contains('small')
+       &&!n.classList.contains('v160-hide'))any=true;
+    n=n.nextElementSibling;}
+   var hide=none&&!any;
+   if(h.classList.contains('v161-hide')!==hide)h.classList.toggle('v161-hide',hide);
+  });
+ }
+ function fix(){if(!document.body)return;
+  try{stageChips();}catch(e){}
+  try{choSuggest();}catch(e){}
+  try{cleanText();}catch(e){}
+  try{plansStray();}catch(e){}
+ }
+ var timer=null,firstAt=0;
+ function run(){timer=null;firstAt=0;try{fix()}catch(e){}}
+ function schedule(){var now=Date.now();if(!firstAt)firstAt=now;
+  if(now-firstAt>=300){if(timer)clearTimeout(timer);run();return;}
+  if(timer)clearTimeout(timer);timer=setTimeout(run,80);}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
  addEventListener('hashchange',function(){setTimeout(run,200);setTimeout(run,900);});
  var mo=new MutationObserver(schedule);
