@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1419"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v16.2</title>
+<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v16.3</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:#0f1419;color:#eef2f5}
 header{padding:10px 14px 4px}h1{font-size:19px;margin:0}.sub{display:none}
@@ -2951,6 +2951,10 @@ label.chip input[type=checkbox],#app input[type=checkbox]{width:26px;height:26px
 #v95Metrics button[data-v95m="reg_pct"]{margin-left:10px;box-shadow:inset 2px 0 0 rgba(255,255,255,.18)}
 /* KRI v16.2 숨김 공통 */
 .v162-hide{display:none!important}
+
+/* KRI v16.3 숨김 공통 + 한 글자 초성 안내 */
+.v163-hide{display:none!important}
+.v163-hint{margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff7e0;color:#5b4a12;font-size:13px;line-height:1.45}
 
 </style></head><body>
 <header><h1>지도만 봐도, 어디가 살아있나</h1><div class="sub">구를 눌러봐. 또 누르면 동네로 들어가. 사람 모양=추정(세대·성별 구성도 추정), 🚌🚇=승하차 실측.</div></header>
@@ -9349,7 +9353,7 @@ document.addEventListener('pointerup',function(e){
 })();
 
 
-/* ---- KRI v16.2 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
+/* ---- KRI v16.3 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
 /* ===== KRI Domain · util.js (순수 유틸 · I/O 없음) =====
    v97~v103 여러 파일에 흩어져 있던 문자열 정규화 · 숫자 포맷 · pad2 · UTF-8 base64url · 키드 메모이제이션을
    한 곳에 모은 순수 함수 모음. DOM · fetch · 저장소 · 브리지 접근 없음. */
@@ -14850,7 +14854,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
 });
 
 
-/* ---- KRI v16.2 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
+/* ---- KRI v16.3 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
 /* ===== KRI Services · storage_service.js =====
    브라우저 저장소 어댑터 · localStorage(kri-*) + IndexedDB(kri-v93-sync) 읽기/쓰기 추상화.
    도메인 규칙은 담지 않고 저장/읽기만 한다. window.KRIServices.storage 로 노출. */
@@ -45596,6 +45600,129 @@ window.kriLocalV138={version:'13.8.0'};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
  else start();
  document.addEventListener('click',function(){setTimeout(fix,60)},true);
+})();
+
+
+/* ---- KRI v16.3 칩 토글·옛 문구 복귀·한 글자 초성·비교 안내·도시계획 제목 ---- */
+
+/* KRI v16.3 · 12:05 자가개선 불편 5건 묶음. 멱등·유휴 변이 0 지향(같은 값 재대입 금지).
+   1) 개발사업 단계 칩: 켜진 칩(착공 등)을 다시 눌러도 그대로였다. 다시 누르면 전체로 돌아온다.
+   2) 개발사업 검색 뒤 옛 소개 문구 복귀: 검색으로 다시 그리면 "전체 목록 수집분(원본 431행…)
+      해제·테스트 제외 표시·계획 검토 0·입주·운영 0"과 출처 "상업이용 미확인"이 되살아났다.
+      다시 그려질 때마다 사람 말로 바로잡는다. 제보 "바꾼 기록"도 "고친 기록"으로.
+   3) 개발사업 한 글자 초성: 착공 단계에서 'ㅂ' 한 글자면 22건이 나와 좁혀지지 않았다.
+      초성 두 글자 이상 적으라는 안내를 따로 보여준다(건수 문구와 다투지 않게 별도 칸).
+   4) 비교 1곳 이하: 표는 사라지는데 "막대 길이와 상대값은…" 안내만 남아 헷갈렸다.
+      표가 없을 때는 그 안내도 숨기고, 2곳 이상이면 다시 보여준다.
+   5) 도시계획 검색 중 제목 혼동: 제목은 "도시계획 중장기 14건"인데 결과는 12건이라
+      어느 숫자가 맞는지 알 수 없었다. 검색 중에는 제목에 검색 결과 건수를 적는다.
+   폰 HTML에 해당 화면이 없으면 각 부분 무동작. isAi·plaza_trust 규칙 무관. */
+(function(){
+ if(window.kriLocalV163)return;
+ window.kriLocalV163={version:'16.3.0'};
+ function setText(el,t){if(el&&el.textContent!==t)el.textContent=t;}
+
+ /* 1) 켜진 단계 칩 다시 누르면 전체로 */
+ document.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('.v161-chip.on'):null;
+  if(!b||b.textContent.indexOf('전체 ')===0)return;
+  var all=null;
+  [].forEach.call(document.querySelectorAll('.v161-chip'),function(c){
+   if(c.textContent.indexOf('전체 ')===0)all=c;});
+  if(!all)return;
+  e.preventDefault();e.stopPropagation();
+  all.click();
+  /* 검색을 거친 뒤에는 전체 복귀(해시 다시 그리기)가 안 걸릴 때가 있어 한 번 더 확인한다 */
+  setTimeout(function(){
+   var on=document.querySelector('.v161-chip.on');
+   if(on&&on.textContent.indexOf('전체 ')===0&&document.querySelector('.v161-proj')
+      &&location.hash.indexOf('#/projects')===0){
+    var h='#/projects';location.hash='#/projects?';
+    setTimeout(function(){if(location.hash!==h)location.hash=h;},60);
+   }
+  },300);
+ },true);
+
+ /* 2) 옛 소개 문구·어려운 말 복귀 차단 */
+ var RULES=[
+  [/부산광역시 정비사업 통합홈페이지 전체 목록 수집분\(원본 431행 중 427행, 해제·테스트 제외 표시\)\. 목록 단계가 최신 고시보다 뒤처질 수 있음\. 단계: /g,
+   '부산광역시 정비사업 통합홈페이지에서 모아 둔 목록입니다 (이미 끝난 사업과 시험용 항목은 빼고 보여 드립니다). 단계는 최신 고시보다 뒤처질 수 있습니다. 단계별 건수: '],
+  [/계획 검토 0 · /g,''],
+  [/ · 입주·운영 0/g,''],
+  [/[·,] 상업이용 미확인/g,''],
+  [/바꾼 기록/g,'고친 기록']
+ ];
+ function fixLabels(){
+  var app=document.querySelector('#app'); if(!app)return;
+  var walker=document.createTreeWalker(app,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+   var p=n.parentNode;if(!p)return NodeFilter.FILTER_REJECT;
+   var tag=(p.tagName||'').toLowerCase();
+   if(tag==='script'||tag==='style')return NodeFilter.FILTER_REJECT;
+   return n.nodeValue?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  var nodes=[],n;while((n=walker.nextNode()))nodes.push(n);
+  nodes.forEach(function(node){
+   var t=node.nodeValue;
+   RULES.forEach(function(r){t=t.replace(r[0],r[1]);});
+   if(t!==node.nodeValue)node.nodeValue=t;
+  });
+ }
+
+ /* 3) 한 글자 초성 안내 */
+ function choHint(){
+  var pq=document.querySelector('#pq');
+  var row=document.querySelector('.v161-stages');
+  var hint=document.querySelector('.v163-hint');
+  var show=!!(pq&&row&&/^[ㄱ-ㅎ]$/.test(pq.value.trim()));
+  if(show&&!hint){
+   hint=document.createElement('div');hint.className='v163-hint';
+   hint.textContent='초성 한 글자는 결과가 많아요. 두 글자 이상 적어 보세요 (예: ㅂㅇ).';
+   row.parentNode.insertBefore(hint,row.nextSibling);
+  }else if(hint){
+   var hide=!show;
+   if(hint.classList.contains('v163-hide')!==hide)hint.classList.toggle('v163-hide',hide);
+  }
+ }
+
+ /* 4) 비교 표 없을 때 상대값 안내 숨기기 */
+ function compareNote(){
+  var app=document.querySelector('#app'); if(!app)return;
+  var tbl=app.querySelector('table');
+  var hasTable=!!(tbl&&tbl.getClientRects().length);
+  [].forEach.call(app.querySelectorAll('div,p,small'),function(el){
+   if(el.children.length||el.textContent.indexOf('막대 길이와 상대값은')!==0)return;
+   var hide=!hasTable;
+   if(el.classList.contains('v163-hide')!==hide)el.classList.toggle('v163-hide',hide);
+  });
+ }
+
+ /* 5) 도시계획 검색 중 제목에 결과 건수 */
+ function plansTitle(){
+  var app=document.querySelector('#app'); if(!app)return;
+  var h2=app.querySelector('h2');
+  if(!h2||h2.textContent.indexOf('도시계획 중장기')!==0)return;
+  var input=document.querySelector('.v160-plansearch input');
+  var count=app.querySelector('.v160-plancount');
+  var q=input?input.value.trim():'';
+  if(!q){setText(h2,'도시계획 중장기 14건');return;}
+  var m=count?count.textContent.match(/(\d+)건 찾았습니다/):null;
+  var n=m?m[1]:(count&&count.textContent.indexOf('없어요')>=0?'0':null);
+  if(n!==null)setText(h2,'도시계획 중장기 · 검색 결과 '+n+'건 (전체 14건)');
+ }
+
+ var scheduled=false;
+ function fix(){
+  if(scheduled)return;scheduled=true;
+  requestAnimationFrame(function(){scheduled=false;
+   fixLabels();choHint();compareNote();plansTitle();});
+ }
+ var mo=new MutationObserver(function(){fix()});
+ function start(){
+  fixLabels();choHint();compareNote();plansTitle();
+  if(document.body)mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
+ else start();
+ document.addEventListener('input',function(){setTimeout(fix,150)},true);
 })();
 
 
