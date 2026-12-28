@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1419"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v16.5</title>
+<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v16.7</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:#0f1419;color:#eef2f5}
 header{padding:10px 14px 4px}h1{font-size:19px;margin:0}.sub{display:none}
@@ -2963,6 +2963,17 @@ label.chip input[type=checkbox],#app input[type=checkbox]{width:26px;height:26px
 /* KRI v16.5 지역 카드 링크 터치 높이 44px + 제보 날짜 안내 */
 #app a.card-link{min-height:44px;display:inline-flex;align-items:center}
 .v165-note{margin-top:8px;padding:8px 10px;border-radius:10px;background:#fdecec;color:#7a1f1f;font-size:13px;line-height:1.45}
+
+/* KRI v16.6 지도 검색 결과 링크 터치 높이 44px + 빈 배지 숨김 */
+#app .list-item-block>a{min-height:44px;display:inline-flex;align-items:center}
+#app .badge:empty{display:none}
+
+/* KRI v16.7 없는 화면 링크 44px + 파일 선택 한국어 버튼 */
+#app a[href="#/"]{min-height:44px}
+#app .v167-file{display:flex;align-items:center;gap:10px;min-height:44px}
+#app .v167-file-btn{min-height:44px;padding:8px 16px;border:1px solid var(--c-line,#ccc);border-radius:10px;background:var(--c-surface,#fff);color:var(--c-text,#111);font:inherit;cursor:pointer}
+#app .v167-file-name{font-size:14px;overflow-wrap:anywhere}
+#app input[type=file].v167-file-hidden{position:absolute;width:1px;height:1px;min-height:0;padding:0;opacity:0;pointer-events:none}
 
 </style></head><body>
 <header><h1>지도만 봐도, 어디가 살아있나</h1><div class="sub">구를 눌러봐. 또 누르면 동네로 들어가. 사람 모양=추정(세대·성별 구성도 추정), 🚌🚇=승하차 실측.</div></header>
@@ -9361,7 +9372,7 @@ document.addEventListener('pointerup',function(e){
 })();
 
 
-/* ---- KRI v16.5 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
+/* ---- KRI v16.7 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
 /* ===== KRI Domain · util.js (순수 유틸 · I/O 없음) =====
    v97~v103 여러 파일에 흩어져 있던 문자열 정규화 · 숫자 포맷 · pad2 · UTF-8 base64url · 키드 메모이제이션을
    한 곳에 모은 순수 함수 모음. DOM · fetch · 저장소 · 브리지 접근 없음. */
@@ -14862,7 +14873,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
 });
 
 
-/* ---- KRI v16.5 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
+/* ---- KRI v16.7 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
 /* ===== KRI Services · storage_service.js =====
    브라우저 저장소 어댑터 · localStorage(kri-*) + IndexedDB(kri-v93-sync) 읽기/쓰기 추상화.
    도메인 규칙은 담지 않고 저장/읽기만 한다. window.KRIServices.storage 로 노출. */
@@ -45945,6 +45956,230 @@ window.kriLocalV138={version:'13.8.0'};
     if(s.textContent.trim()==='100')s.textContent='100 안팎';
    });
   });
+ }
+ var fixing=false;
+ var mo=new MutationObserver(function(){
+  if(fixing)return;fixing=true;
+  try{fix();}finally{fixing=false;}
+ });
+ function start(){
+  fix();
+  if(document.body)mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
+ else start();
+})();
+
+
+/* ---- KRI v16.6 동네링크·빈배지·주소중복·단계반복·비교요약안팎·제보빈칸 ---- */
+
+/* KRI v16.6 · 18:05 자가개선 불편 6건 묶음. 멱등·유휴 변이 0 지향(같은 값 재대입 금지).
+   전 탭 폰 390x844·PC 1280x800 직접 사용에서 찾았다.
+   1) 지도 동네 검색 결과 링크가 전부 "해운대구 자세히 보기"로 똑같아 어느
+      동을 눌렀는지 알 수 없었고(전부 같은 구 상세로 감), 높이도 37px였다.
+      → "반송동이 있는 해운대구 보기"로 동 이름을 넣고 높이는 css로 44px.
+   2) 동네 검색 결과마다 빈 배지(22x8px 알약)가 보여 지저분했다 → 숨긴다.
+   3) 개발사업 카드 주소에 구 이름이 두 번("해운대구 · 해운대구 반여동…"),
+      "반여동1405-31번지일원"처럼 띄어쓰기가 없었다 → 한 번만, 띄어 쓴다.
+   4) 개발사업 배지가 "준공"인데 아래에도 "단계 준공"이 반복됐고, 위치가
+      없으면 "위치 없음"만 덩그러니 있었다 → 같은 단계 반복 제거,
+      "자세한 위치는 원문에서 확인"으로 안내.
+   5) 비교 세대당 인구 행은 칸에 "100 안팎 / 100 (가장 큼)"인데 상대값
+      요약 칸은 "남구 100 / 해운대구 100"이라 동률로 보였다 → 요약에도 안팎.
+   6) 제보 제목·내용이 둘 다 빈칸이면 "내용을 적어 주세요. 제목만으로는…"
+      안내만 나와, 내용을 채운 뒤 제목 안내를 또 받아야 했다
+      → "제목과 내용을 적어 주세요."로 한 번에 알린다.
+   폰 HTML에 해당 화면이 없으면 각 부분 무동작. isAi·plaza_trust 규칙 무관. */
+(function(){
+ if(window.kriLocalV166)return;
+ window.kriLocalV166={version:'16.6.0'};
+
+ var GU='(중구|서구|동구|영도구|부산진구|동래구|남구|북구|해운대구|사하구|금정구|강서구|연제구|수영구|사상구|기장군)';
+ var RE_GU_DUP=new RegExp(GU+' · \\1 ','g');
+ var RE_DONG_NUM=/([가-힣]+동)(\d)/g;
+ function fixText(node){
+  var t=node.nodeValue,orig=t;
+  t=t.replace(RE_GU_DUP,'$1 · ');
+  t=t.replace(RE_DONG_NUM,'$1 $2');
+  t=t.replace(/번지일원/g,'번지 일원');
+  t=t.replace(/· 위치 없음 ·/g,'· 자세한 위치는 원문에서 확인 ·');
+  if(t!==orig)node.nodeValue=t;
+ }
+ function fix(){
+  var app=document.querySelector('#app'); if(!app)return;
+  var walker=document.createTreeWalker(app,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+   var p=n.parentNode;if(!p)return NodeFilter.FILTER_REJECT;
+   var tag=(p.tagName||'').toLowerCase();
+   if(tag==='script'||tag==='style')return NodeFilter.FILTER_REJECT;
+   return n.nodeValue?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  var nodes=[],n;while((n=walker.nextNode()))nodes.push(n);
+  nodes.forEach(fixText);
+
+  /* 1) 동네 검색 결과 링크에 동 이름 넣기 */
+  [].forEach.call(app.querySelectorAll('.list-item-block'),function(block){
+   var title=block.querySelector('.card-title');
+   var a=block.querySelector('a[href^="#/region/"]');
+   if(!title||!a)return;
+   var m=title.textContent.trim().match(new RegExp('^'+GU+' (.+)$'));
+   if(!m)return;
+   var want=m[2]+'이 있는 '+m[1]+' 보기';
+   if(a.textContent.trim()!==want&&/자세히 보기$/.test(a.textContent.trim()))
+    a.textContent=want;
+  });
+
+  /* 4) 개발사업 배지와 같은 단계 반복 제거 */
+  [].forEach.call(app.querySelectorAll('.proj-item'),function(item){
+   var badge=item.querySelector('.badge');
+   var small=item.querySelector('.small');
+   if(!badge||!small)return;
+   var stage=badge.textContent.trim();
+   if(!stage)return;
+   var tail=' · 단계 '+stage;
+   if(small.textContent.slice(-tail.length)===tail)
+    small.textContent=small.textContent.slice(0,-tail.length);
+  });
+
+  /* 5) 비교 상대값 요약 칸에도 "안팎" 반영 */
+  [].forEach.call(app.querySelectorAll('tr'),function(tr){
+   var tds=tr.querySelectorAll('td');
+   if(tds.length<5)return;
+   var summary=tds[tds.length-2];
+   if(!summary||summary.textContent.indexOf(' / ')<0)return;
+   var parts=summary.textContent.split(' / ');
+   var changed=false;
+   for(var i=0;i<parts.length&&i+1<tds.length-2;i++){
+    var s=tds[i+1].querySelector('.small');
+    if(s&&s.textContent.trim()==='100 안팎'&&/ 100$/.test(parts[i].trim())){
+     parts[i]=parts[i].trim()+' 안팎';changed=true;
+    }
+   }
+   if(changed)summary.textContent=parts.join(' / ');
+  });
+
+  /* 6) 제보 제목·내용 둘 다 빈칸이면 한 번에 안내 */
+  var t=document.getElementById('t'),body=document.getElementById('body');
+  if(t&&body&&!t.value.trim()&&!body.value.trim()){
+   [].forEach.call(app.querySelectorAll('.v164-note'),function(note){
+    if(note.textContent.indexOf('내용을 적어 주세요')===0)
+     note.textContent='제목과 내용을 적어 주세요.';
+   });
+  }
+ }
+ var fixing=false;
+ var mo=new MutationObserver(function(){
+  if(fixing)return;fixing=true;
+  try{fix();}finally{fixing=false;}
+ });
+ function start(){
+  fix();
+  if(document.body)mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
+ else start();
+})();
+
+
+/* ---- KRI v16.7 파일버튼 한국어·원문링크 이름표·순위제목·없는화면44·동네제목·비교기준 ---- */
+
+/* KRI v16.7 · 20:05 자가개선 불편 6건 묶음. 멱등·유휴 변이 0 지향(같은 값 재대입 금지).
+   전 탭 폰 390x844·PC 1280x800 직접 사용에서 찾았다.
+   1) 제보 목록·제보하기 파일 칸이 영어 "Choose File / No file chosen"으로
+      보였다 → 한국어 "파일 선택" 버튼 + "선택한 파일 없음"(고르면 파일명).
+      원래 입력은 숨기되 가져오기·사진 기록 동작은 그대로 쓴다.
+   2) 개발사업 "공식 고시 원문" 80개·도시계획 "원문" 14개·정보 "원문 보기"가
+      전부 같은 이름이라 링크 목록·음성 안내에서 어느 것인지 알 수 없었다.
+      정보 쪽은 이름표에 긴 주소까지 들어 있었다 → 카드 제목을 넣어 구분.
+   3) 지도 순위 제목이 "지역 순위 (부산 밖 비교 지역 포함)"인데 실제 목록은
+      부산 16개 구·군뿐이었다 → "부산 16개 구·군 순위"로 바로잡는다.
+   4) 없는 화면의 "지도 화면으로 가기" 링크 높이가 37px였다 → css로 44px.
+   5) 지역 상세 "읍·면·동 (41개, 법정동 구조)"·"출처 및 갱신일" 같은
+      행정 용어 → "이 구의 동네 41곳"·"자료 출처"로 사람 말로.
+   6) 비교 표 머리에서 같은 "기준 … 출처 …" 문구가 지역마다 똑같이
+      반복돼 표가 길어졌다 → 같은 기준이면 뒤 지역은 "앞 지역과 같음".
+      기준이 서로 다르면 그대로 둔다.
+   폰 HTML에 해당 화면이 없으면 각 부분 무동작. isAi·plaza_trust 규칙 무관. */
+(function(){
+ if(window.kriLocalV167)return;
+ window.kriLocalV167={version:'16.7.0'};
+
+ function fixText(node){
+  var t=node.nodeValue,orig=t;
+  t=t.replace(/지역 순위 \(부산 밖 비교 지역 포함\)/g,'부산 16개 구·군 순위');
+  t=t.replace(/읍·면·동 \((\d+)개, 법정동 구조\)/g,'이 구의 동네 $1곳');
+  t=t.replace(/부산 읍·면·동 검색 결과/g,'부산 동네 검색 결과');
+  t=t.replace(/출처 및 갱신일/g,'자료 출처');
+  if(t!==orig)node.nodeValue=t;
+ }
+
+ /* 1) 파일 칸 한국어 버튼 */
+ function fixFileInputs(app){
+  [].forEach.call(app.querySelectorAll('input[type=file]'),function(inp){
+   if(inp.dataset.v167file)return;
+   inp.dataset.v167file='1';
+   var wrap=document.createElement('span');
+   wrap.className='v167-file';
+   var btn=document.createElement('button');
+   btn.type='button';btn.className='v167-file-btn';btn.textContent='파일 선택';
+   var name=document.createElement('span');
+   name.className='v167-file-name';name.textContent='선택한 파일 없음';
+   btn.addEventListener('click',function(){inp.click();});
+   inp.addEventListener('change',function(){
+    var f=inp.files&&inp.files[0];
+    var want=f?f.name:'선택한 파일 없음';
+    if(name.textContent!==want)name.textContent=want;
+   });
+   inp.parentNode.insertBefore(wrap,inp);
+   wrap.appendChild(btn);wrap.appendChild(name);
+   inp.classList.add('v167-file-hidden');
+   inp.setAttribute('aria-label','파일 선택');
+  });
+ }
+
+ /* 2) 원문 링크 이름표에 카드 제목 넣기 */
+ var LINK_TEXT={'원문':1,'공식 고시 원문':1,'원문 보기':1,'통계청 홈페이지':1};
+ function fixLinkLabels(app){
+  [].forEach.call(app.querySelectorAll('a'),function(a){
+   var text=a.textContent.trim();
+   if(!LINK_TEXT[text])return;
+   var box=a.closest('.about-item')||a.closest('.list-item-block')||a.closest('.proj-item')||a.closest('.card');
+   if(!box)return;
+   var titleEl=box.querySelector('.card-title,h3,h4');
+   if(!titleEl)return;
+   var title=titleEl.textContent.trim();
+   if(!title||title===text)return;
+   var want=title+' '+text+(a.target==='_blank'?' (새 창에서 열림)':'');
+   if(a.getAttribute('aria-label')!==want)a.setAttribute('aria-label',want);
+  });
+ }
+
+ /* 6) 비교 표 머리 같은 기준 반복 줄이기 */
+ function fixCompareHead(app){
+  var ths=app.querySelectorAll('table th');
+  var seen={};
+  [].forEach.call(ths,function(th){
+   var small=th.querySelector('.small');
+   if(!small)return;
+   var t=small.textContent.trim();
+   if(t.indexOf('기준 ')!==0)return;
+   if(seen[t]){
+    if(small.textContent!=='기준·출처는 앞 지역과 같음')
+     small.textContent='기준·출처는 앞 지역과 같음';
+   }else seen[t]=1;
+  });
+ }
+
+ function fix(){
+  var app=document.querySelector('#app'); if(!app)return;
+  var walker=document.createTreeWalker(app,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+   var p=n.parentNode;if(!p)return NodeFilter.FILTER_REJECT;
+   var tag=(p.tagName||'').toLowerCase();
+   if(tag==='script'||tag==='style')return NodeFilter.FILTER_REJECT;
+   return n.nodeValue?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  var nodes=[],n;while((n=walker.nextNode()))nodes.push(n);
+  nodes.forEach(fixText);
+  fixFileInputs(app);
+  fixLinkLabels(app);
+  fixCompareHead(app);
  }
  var fixing=false;
  var mo=new MutationObserver(function(){
