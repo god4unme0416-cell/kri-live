@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1419"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v17.3</title>
+<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v17.4</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:#0f1419;color:#eef2f5}
 header{padding:10px 14px 4px}h1{font-size:19px;margin:0}.sub{display:none}
@@ -2848,17 +2848,7 @@ a{overflow-wrap:anywhere;word-break:break-all}
 #map{min-height:240px}
 .v132-empty{padding:16px;color:#4b5563}
 
-/* KRI v13.3 */
-
-/* KRI v13.4 */
-
 /* KRI v13.5 문구 정리, 별도 스타일 없음 */
-
-/* v13.6 */
-
-/* v13.7 */
-
-/* v13.8 */
 
 /* v13.9 비교 초과 안내 */
 #v139cmpMsg{color:#b3261e;font-weight:700;margin:8px 0}
@@ -2993,6 +2983,11 @@ label.chip input[type=checkbox],#app input[type=checkbox]{width:26px;height:26px
 
 /* KRI v17.3 문구·검색 안내 · 별도 스타일 없음(안내는 인라인) */
 #v173-gu-note a{font-weight:700;text-decoration:underline}
+
+/* KRI v17.4 · 레이어 칩 패널: 배경 없이 지도 위에 흩어져
+   닫기가 말풍선에 가려지던 것을 패널로 바로잡는다. */
+#layers.show{position:fixed!important;left:0!important;right:0!important;top:0!important;bottom:0!important;z-index:80!important;max-width:none!important;max-height:none!important;overflow-y:auto!important;border-radius:0!important;background:rgba(10,18,25,.94)!important;padding:calc(16px + var(--kri-st,0px)) 12px calc(16px + var(--kri-sb,0px))!important;display:flex!important;flex-wrap:wrap!important;align-content:flex-start!important;gap:8px!important;justify-content:flex-start!important}
+#layers.show button{min-height:44px!important;padding:0 12px!important;font-size:13px!important}
 
 </style></head><body>
 <header><h1>지도만 봐도, 어디가 살아있나</h1><div class="sub">구를 눌러봐. 또 누르면 동네로 들어가. 사람 모양=추정(세대·성별 구성도 추정), 🚌🚇=승하차 실측.</div></header>
@@ -9391,7 +9386,7 @@ document.addEventListener('pointerup',function(e){
 })();
 
 
-/* ---- KRI v17.3 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
+/* ---- KRI v17.4 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
 /* ===== KRI Domain · util.js (순수 유틸 · I/O 없음) =====
    v97~v103 여러 파일에 흩어져 있던 문자열 정규화 · 숫자 포맷 · pad2 · UTF-8 base64url · 키드 메모이제이션을
    한 곳에 모은 순수 함수 모음. DOM · fetch · 저장소 · 브리지 접근 없음. */
@@ -14892,7 +14887,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
 });
 
 
-/* ---- KRI v17.3 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
+/* ---- KRI v17.4 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
 /* ===== KRI Services · storage_service.js =====
    브라우저 저장소 어댑터 · localStorage(kri-*) + IndexedDB(kri-v93-sync) 읽기/쓰기 추상화.
    도메인 규칙은 담지 않고 저장/읽기만 한다. window.KRIServices.storage 로 노출. */
@@ -43829,18 +43824,6 @@ window.kriLocalV131={version:'13.1.0',placeName:placeName,run:run};
 })();
 
 
-/* ---- KRI v13.3 탐험 히어로 주요 길 11곳 ---- */
-
-/* KRI v13.3 탐험 히어로 주요 길 11곳 기준 확인 */
-(function(){ window.kriLocalV133={version:'13.3.0',info:function(){var h=document.getElementById('v128Ex');var t=h?h.innerText:'';return{hero11:t.indexOf('전체 11곳')>=0,hero25:t.indexOf('전체 25곳')>=0,excluded:t.indexOf('남천해변공원')>=0};}}; })();
-
-
-/* ---- KRI v13.4 근처 산책길 2km 이내만, 없으면 없다고 표시 ---- */
-
-/* KRI v13.4 근처 산책길 2km 이내만 */
-(function(){ window.kriLocalV134={version:'13.4.0',nearLimitM:2000,info:function(){var h=document.getElementById('v128Ex');var t=h?h.innerText:'';return{nearLimitM:2000,empty:t.indexOf('근처 2km 안에 주요 산책길이 없어요')>=0,rows:h?h.querySelectorAll('[data-v128="walk"]').length:0};}}; })();
-
-
 /* ---- KRI v13.5 남은 개발자 용어 정리(EXIF·스팟·지표 레이어) ---- */
 
 /* KRI v13.5 · 2026-12-27 12:30 예약 주기 전 탭 직접 사용 후 남은 개발자 용어 정리. 멱등. */
@@ -43868,24 +43851,6 @@ window.kriLocalV131={version:'13.1.0',placeName:placeName,run:run};
   if(document.body)mo.observe(document.body,{childList:true,subtree:true});
   window.kriLocalV135={version:'13.5.0'};
 })();
-
-
-/* ---- KRI v13.6 회귀 결함 3건 ---- */
-
-/* KRI v13.6 · v131 ghost fs 비례, v132 svg 판정·파일선택 중복 버튼 제거 */
-window.kriLocalV136={version:'13.6.0'};
-
-
-/* ---- KRI v13.7 근처 2km 실제 구현 · ghost getBBox ---- */
-
-/* KRI v13.7 근처 2km 실제 구현(v128) · ghost getBBox(v131) */
-window.kriLocalV137={version:'13.7.0'};
-
-
-/* ---- KRI v13.8 ghost letter-spacing em · fs 하한 ---- */
-
-/* KRI v13.8 ghost letter-spacing -.01em · fs 하한 (v131) */
-window.kriLocalV138={version:'13.8.0'};
 
 
 /* ---- KRI v13.9 검색 엔터·비교 최대4곳·문구 ---- */
@@ -47073,6 +47038,166 @@ window.kriLocalV138={version:'13.8.0'};
   fix();
   if(document.body)mo.observe(document.body,{childList:true,subtree:true,characterData:true});
   window.addEventListener('hashchange',fix);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
+ else start();
+})();
+
+
+/* ---- KRI v17.4 가짜현장초안제거·지도범례·필수칸안내·레이어패널·시간대사람말 ---- */
+
+/* KRI v17.4 · 14:05 자가개선 불편 5건 묶음.
+   빌드한 실제 폰 HTML(KRI-부산-폰용.html) 390x844 직접 사용에서 찾았다.
+   1) 수다 "주차·길 제보" 단추가 가 보지도 않은 현장 목격담
+      ("방금 지나가 봤어요. 주차 자리가 몇 군데 보이고…")을
+      채워 넣어 그대로 올릴 수 있었다
+      → 틀만 남기고 직접 본 것만 적게 바꾼다.
+   2) 지도에 개발사업 주황 점·의견 말풍선이 떠도 범례가 없어
+      무엇인지 구분할 수 없었다 → 범례를 지도 위에 띄운다.
+   3) 수다 작성칸에 필수 표시가 없고 빈 글로 올리면 안내가
+      보이지 않았다 → 필수 표시와 빈 글 안내·초점 이동.
+   4) 레이어 칩이 배경 패널 없이 지도 위에 흩어져 닫기가
+      말풍선에 가려졌다 → 패널 배경·순서를 바로잡는다(CSS).
+   5) 시간대 패널 내부 말("유령 0-6시", "여기라고 찍어줘")
+      → 사람 말로 바꾼다.
+   isAi·plaza_trust 규칙 무관. 멱등·유휴 변이 0 지향. */
+(function(){
+ if(window.kriLocalV174)return;
+ window.kriLocalV174={version:'17.4.0'};
+
+ function $(id){return document.getElementById(id);}
+
+ /* 1) 가짜 현장 초안 제거: 템플릿 단추를 누른 뒤 채워진 본문에서
+       목격담 문장을 빈 틀로 바꾼다. */
+ document.addEventListener('click',function(e){
+  var t=e.target;
+  var chip=t&&t.closest?t.closest('[data-v123="tpl"]'):null;
+  if(!chip)return;
+  setTimeout(function(){
+   var inp=$('v107Input');if(!inp)return;
+   var v=inp.value,orig=v;
+   v=v.replace(/([^\n]*근처) 방금 지나가 봤어요\. 주차 자리가 몇 군데 보이고 길도 한산했어요\. 참고하세요!/,
+     '$1 지금 주차·길 상태: (직접 본 것만 적어 주세요)');
+   if(v!==orig)inp.value=v;
+   var hint=$('v123TplHint');
+   if(hint&&/초안을 넣었어요/.test(hint.textContent)){
+    hint.textContent=hint.textContent.replace(
+     '초안을 넣었어요 · 제목·본문을 바로 고쳐서 올리기',
+     '틀만 넣었어요 · 직접 본 내용으로 고쳐서 올리세요');
+   }
+  },30);
+ },true);
+
+ /* 3) 필수 표시 + 빈 글 안내 */
+ function ensureRequired(){
+  var inp=$('v107Input');if(!inp)return;
+  if(inp.getAttribute('aria-required')!=='true')inp.setAttribute('aria-required','true');
+  if(!$('v174ReqLabel')){
+   var lab=document.createElement('div');
+   lab.id='v174ReqLabel';
+   lab.textContent='글 내용 (필수) · 투표는 선택지 2개 필수 · 닉네임은 선택이에요';
+   lab.style.cssText='font-size:12px;font-weight:700;color:#5d7688;margin:6px 2px 2px';
+   inp.parentNode.insertBefore(lab,inp);
+  }
+  ['v107Opt0','v107Opt1'].forEach(function(id){
+   var o=$(id);
+   if(o&&o.getAttribute('aria-required')!=='true')o.setAttribute('aria-required','true');
+  });
+ }
+ document.addEventListener('click',function(e){
+  var t=e.target;
+  if(!t||t.id!=='v107Submit')return;
+  var inp=$('v107Input');
+  var empty=!inp||!inp.value.trim();
+  var pollOpts=$('v107PollOpts');
+  var pollVisible=pollOpts&&pollOpts.style.display!=='none'&&pollOpts.offsetParent!==null;
+  var optEmpty=false,optEl=null;
+  if(pollVisible){
+   ['v107Opt0','v107Opt1'].forEach(function(id){
+    var o=$(id);
+    if(o&&!o.value.trim()&&!optEl){optEmpty=true;optEl=o;}
+   });
+  }
+  if(!empty&&!optEmpty)return;
+  setTimeout(function(){
+   var msg=$('v174ComposeWarn');
+   if(!msg){
+    msg=document.createElement('div');
+    msg.id='v174ComposeWarn';
+    msg.setAttribute('role','alert');
+    msg.style.cssText='margin:6px 2px;padding:8px 10px;border-radius:10px;'+
+     'background:#fdecec;color:#8a1f1f;font-size:13px;font-weight:700';
+    var lab=$('v174ReqLabel');
+    if(lab&&lab.parentNode)lab.parentNode.insertBefore(msg,lab.nextSibling);
+   }
+   msg.textContent=empty?'글 내용을 적어 주세요. (필수 칸이에요)'
+     :'투표 선택지를 두 개 다 적어 주세요. (필수 칸이에요)';
+   msg.style.display='';
+   var focusEl=empty?inp:optEl;
+   if(focusEl&&focusEl.focus)focusEl.focus();
+  },30);
+ },true);
+ document.addEventListener('input',function(e){
+  if(e.target&&e.target.id==='v107Input'&&e.target.value.trim()){
+   var msg=$('v174ComposeWarn');
+   if(msg&&msg.style.display!=='none')msg.style.display='none';
+  }
+ },true);
+
+ /* 2) 지도 범례: 개발사업 점·의견 말풍선 뜻 */
+ function ensureLegend(){
+  var layers=$('layers');if(!layers)return;
+  var on=false;
+  var btns=layers.querySelectorAll('button');
+  for(var i=0;i<btns.length;i++){
+   var tx=btns[i].textContent||'';
+   if((/개발사업/.test(tx)||/의견\(/.test(tx))&&btns[i].classList.contains('on'))on=true;
+  }
+  var leg=$('v174Legend');
+  if(!on){if(leg&&leg.style.display!=='none')leg.style.display='none';return;}
+  if(!leg){
+   leg=document.createElement('div');
+   leg.id='v174Legend';
+   leg.setAttribute('role','note');
+   leg.innerHTML='<span style="color:#ff8f00">●</span> 주황 점 = 개발사업 위치<br>'+
+     '💬 말풍선 = 주민·AI 동네지기 글';
+   leg.style.cssText='position:fixed;left:8px;top:56px;z-index:60;'+
+    'padding:7px 10px;border-radius:10px;background:rgba(10,18,25,.88);'+
+    'color:#e8f0f6;font-size:12px;font-weight:700;line-height:1.5;pointer-events:none';
+   document.body.appendChild(leg);
+  }
+  if(leg.style.display==='none')leg.style.display='';
+ }
+
+ /* 5) 시간대 패널 내부 말 → 사람 말 */
+ function fixText(node){
+  var t=node.nodeValue,orig=t;
+  t=t.replace(/유령\s/g,'사람 적은 시간 ');
+  t=t.replace(/적은 곳 기준 · 이 화면 시간당/g,'사람 적은 곳 표시 기준 · 시간당');
+  t=t.replace(/명 이하이면 지도에 [“"]여기[”"]라고 찍어줘/g,'명 이하인 곳을 지도에 표시해요');
+  if(t!==orig)node.nodeValue=t;
+ }
+ function fix(){
+  ensureRequired();
+  ensureLegend();
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+   acceptNode:function(n){
+    var p=n.parentNode;if(!p)return NodeFilter.FILTER_REJECT;
+    var tag=(p.tagName||'').toLowerCase();
+    if(tag==='script'||tag==='style')return NodeFilter.FILTER_REJECT;
+    return n.nodeValue?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+   }});
+  var nodes=[],n;while((n=walker.nextNode()))nodes.push(n);
+  nodes.forEach(fixText);
+ }
+ var fixing=false;
+ var mo=new MutationObserver(function(){
+  if(fixing)return;fixing=true;
+  try{fix();}finally{fixing=false;}
+ });
+ function start(){
+  fix();
+  if(document.body)mo.observe(document.body,{childList:true,subtree:true,characterData:true});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
  else start();
