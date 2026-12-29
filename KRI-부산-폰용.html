@@ -47396,7 +47396,7 @@ const KRI_FACILITY_V180={"version":"18.0","generated":"2026-12-29","source":"OSM
         st = st || {}; var pend = Math.max(0, +st.pending || 0);
         if (st.online === true){ return {state:'online', text:'🟢 서버 동기화' + (pend ? (' · 전송 대기 ' + pend + '건') : '')}; }
         var tail = pend ? (' · 전송 대기 ' + pend + '건') : '';
-        return {state:'local', text:'📴 이 기기 저장 모드' + (baseDate ? (' · 데이터 ' + baseDate + ' 기준') : '') + tail};
+        return {state:'local', text:'📴 이 기기 저장 모드' + tail};  // v18.0: 수다 헤더 한 줄 유지(v129 T1 피드 top ≤240px)
       };
       PT._v180 = true;
     }
