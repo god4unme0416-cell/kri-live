@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1419"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v17.2</title>
+<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v17.3</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:#0f1419;color:#eef2f5}
 header{padding:10px 14px 4px}h1{font-size:19px;margin:0}.sub{display:none}
@@ -2990,6 +2990,9 @@ label.chip input[type=checkbox],#app input[type=checkbox]{width:26px;height:26px
 #app .v171-pop-note{margin-top:4px}
 
 /* KRI v17.2 문구 통일 · 별도 스타일 없음 */
+
+/* KRI v17.3 문구·검색 안내 · 별도 스타일 없음(안내는 인라인) */
+#v173-gu-note a{font-weight:700;text-decoration:underline}
 
 </style></head><body>
 <header><h1>지도만 봐도, 어디가 살아있나</h1><div class="sub">구를 눌러봐. 또 누르면 동네로 들어가. 사람 모양=추정(세대·성별 구성도 추정), 🚌🚇=승하차 실측.</div></header>
@@ -9388,7 +9391,7 @@ document.addEventListener('pointerup',function(e){
 })();
 
 
-/* ---- KRI v17.2 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
+/* ---- KRI v17.3 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
 /* ===== KRI Domain · util.js (순수 유틸 · I/O 없음) =====
    v97~v103 여러 파일에 흩어져 있던 문자열 정규화 · 숫자 포맷 · pad2 · UTF-8 base64url · 키드 메모이제이션을
    한 곳에 모은 순수 함수 모음. DOM · fetch · 저장소 · 브리지 접근 없음. */
@@ -14889,7 +14892,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
 });
 
 
-/* ---- KRI v17.2 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
+/* ---- KRI v17.3 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
 /* ===== KRI Services · storage_service.js =====
    브라우저 저장소 어댑터 · localStorage(kri-*) + IndexedDB(kri-v93-sync) 읽기/쓰기 추상화.
    도메인 규칙은 담지 않고 저장/읽기만 한다. window.KRIServices.storage 로 노출. */
@@ -46890,6 +46893,177 @@ window.kriLocalV138={version:'13.8.0'};
   var nodes=[],n;while((n=walker.nextNode()))nodes.push(n);
   nodes.forEach(fixText);
  }
+ var fixing=false;
+ var mo=new MutationObserver(function(){
+  if(fixing)return;fixing=true;
+  try{fix();}finally{fixing=false;}
+ });
+ function start(){
+  fix();
+  if(document.body)mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+  window.addEventListener('hashchange',fix);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
+ else start();
+})();
+
+
+/* ---- KRI v17.3 새제보단추이름·구이름검색안내·시도정비385·띄어쓰기검색·비교출처 ---- */
+
+/* KRI v17.3 · 12:05 자가개선 불편 5건 묶음.
+   멱등·유휴 변이 0 지향(같은 값 재대입 금지).
+   전 탭 폰 390x844·PC 1280x800 직접 사용에서 찾았다.
+   1) 제보 목록 "새 제보 쓰기" 단추를 눌러도 쓰는 화면으로
+      가지 않고 "지금은 이 기기에 저장된 제보만 보입니다"만
+      나온다. 실제로는 새 제보가 있는지 확인하는 단추다
+      → "새 제보 있는지 확인"으로 이름을 바로잡는다.
+   2) 개발사업에서 구 이름으로 찾으면 주소에 구 이름이 적힌
+      사업만 나온다(남구 21건, 전체 42건 / 해운대 17건,
+      전체 27건). 전체인 줄 알기 쉽다 → 전체 건수와 빠진
+      이유, 구 화면 링크를 결과 아래에 붙인다. 소개 문장의
+      "목록입니다 . 해제된" 띄어쓰기도 바로잡는다.
+   3) 시·도 보기에서 부산광역시 카드가 "정비사업 자료 없음"
+      이라는데 부산 정비사업 385건이 이미 있다. 카드 끝
+      "(2026-11-30)"도 무슨 날짜인지 모른다 → 부산은 385건,
+      날짜는 주민등록 기준이라고 적는다. 시·도 지역 화면의
+      통계청 출처 배지와 "공간 단위·폴리곤 미수집"도 바로잡는다.
+   4) 지도 동네 검색에 띄어쓰기가 있으면("해운대 구",
+      "수원 팔달구", "반송 동") 찾는 동네가 없다고 한다
+      → 띄어쓰기를 정리해 다시 찾는다.
+   5) 비교 표 인구·세대 계산 방법이 "주민등록 인구 합"이라
+      부산 구·군 값(통계청)까지 주민등록인 줄 안다
+      → 지역마다 출처가 다름을 적는다.
+   폰 HTML에 해당 화면이 없으면 각 부분 무동작. isAi·plaza_trust 규칙 무관. */
+(function(){
+ if(window.kriLocalV173)return;
+ window.kriLocalV173={version:'17.3.0'};
+
+ /* 2) 구·군 전체 건수 (2026-12-16 수집 385건 기준) */
+ var GU={
+  '중구':['21010',5],'서구':['21020',12],'동구':['21030',19],
+  '영도구':['21040',15],'영도':['21040',15,'영도구'],
+  '부산진구':['21050',46],'부산진':['21050',46,'부산진구'],
+  '동래구':['21060',45],'동래':['21060',45,'동래구'],
+  '남구':['21070',42],'북구':['21080',24],
+  '해운대구':['21090',27],'해운대':['21090',27,'해운대구'],
+  '사하구':['21100',33],'사하':['21100',33,'사하구'],
+  '금정구':['21110',24],'금정':['21110',24,'금정구'],
+  '강서구':['21120',0],'강서':['21120',0,'강서구'],
+  '연제구':['21130',42],'연제':['21130',42,'연제구'],
+  '수영구':['21140',36],'수영':['21140',36,'수영구'],
+  '사상구':['21150',14],'사상':['21150',14,'사상구'],
+  '기장군':['21510',1],'기장':['21510',1,'기장군']
+ };
+
+ function fixText(node){
+  var t=node.nodeValue,orig=t;
+  /* 1) 새 제보 단추 이름 */
+  if(t.trim()==='새 제보 쓰기')t=t.replace('새 제보 쓰기','새 제보 있는지 확인');
+  /* 2) 개발사업 소개 띄어쓰기 */
+  t=t.replace(/목록입니다 \. 해제된/g,'목록입니다. 해제된');
+  /* 3) 시·도 카드 정비사업·날짜 뜻 */
+  t=t.replace(/인구 3,224,242명 · 세대 1,582,214 · 사업체 자료 없음 · 정비사업 자료 없음 \(2026-11-30\)/g,
+   '인구 3,224,242명 · 세대 1,582,214 · 사업체 자료 없음 · 정비사업 385건 · 주민등록 기준 2026-11-30');
+  t=t.replace(/정비사업 자료 없음 \(2026-11-30\)/g,
+   '정비사업 자료 없음 · 주민등록 기준 2026-11-30');
+  /* 3) 시·도 지역 화면 출처·어려운 말 */
+  if(/^#\/region\/(26|27|41)$/.test(location.hash)){
+   t=t.replace(/출처 통계청 · 기준 날짜는 지역마다 달라요 · 모은 날 2026-12-16/g,
+    '출처 행정안전부 주민등록 · 기준 2026-11-30 · 모은 날 2026-12-16');
+   t=t.replace(/· 공간 단위 시·도/g,'· 시·도 전체');
+   t=t.replace(/부산광역시 시·군·구 16개 합산\. 시·도 경계 폴리곤은 미수집/g,
+    '부산 16개 구·군을 더한 값이에요. 시·도 경계 지도는 아직 모으지 않았어요.');
+   t=t.replace(/대구광역시 시·군·구 \d+개 합산\. 시·도 경계 폴리곤은 미수집/g,
+    '대구 구·군을 더한 값이에요. 시·도 경계 지도는 아직 모으지 않았어요.');
+   t=t.replace(/경기도 시·군·구 \d+개 합산\. 시·도 경계 폴리곤은 미수집/g,
+    '경기도 시·군을 더한 값이에요. 시·도 경계 지도는 아직 모으지 않았어요.');
+  }
+  /* 5) 비교 계산 방법 출처 */
+  t=t.replace(/주민등록 인구 합\(시·도는 구·군을 더한 값\)/g,
+   '부산 구·군은 통계청, 시·도·타 지역은 행정안전부 주민등록(구·군을 더한 값)');
+  t=t.replace(/주민등록 세대 합\(시·도는 구·군을 더한 값\)/g,
+   '부산 구·군은 통계청, 시·도·타 지역은 행정안전부 주민등록(구·군을 더한 값)');
+  if(t!==orig)node.nodeValue=t;
+ }
+
+ /* 2) 구 이름 검색 안내 */
+ function guNote(){
+  var pq=document.querySelector('#pq');
+  var old=document.querySelector('#v173-gu-note');
+  var q=pq?pq.value.trim():'';
+  var info=GU[q];
+  if(!pq||!info){
+   if(old)old.remove();
+   return;
+  }
+  var name=info[2]||q,total=info[1];
+  var html=name+' 전체 사업은 '+total+'건이에요. 지금 결과는 주소에 \''+name+
+   '\'가 적힌 사업만이라 나머지는 빠져 있어요. '+
+   '<a href="#/region/'+info[0]+'">'+name+' 전체 '+total+'건 보기</a>';
+  if(old){
+   if(old.innerHTML!==html)old.innerHTML=html;
+   return;
+  }
+  var anchor=null;
+  var els=document.querySelectorAll('#app *');
+  for(var i=0;i<els.length;i++){
+   var tx=(els[i].textContent||'').trim();
+   if(/^결과 \d+건/.test(tx)&&els[i].children.length===0){anchor=els[i];break;}
+  }
+  if(!anchor)return;
+  var div=document.createElement('div');
+  div.id='v173-gu-note';
+  div.setAttribute('role','note');
+  div.style.cssText='margin:8px 0;padding:10px 12px;border-radius:10px;'+
+   'background:#fff7e8;color:#5b4300;font-size:14px;line-height:1.5';
+  div.innerHTML=html;
+  anchor.parentNode.insertBefore(div,anchor.nextSibling);
+ }
+
+ function fix(){
+  var app=document.querySelector('#app');if(!app)return;
+  var walker=document.createTreeWalker(app,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+   var p=n.parentNode;if(!p)return NodeFilter.FILTER_REJECT;
+   var tag=(p.tagName||'').toLowerCase();
+   if(tag==='script'||tag==='style')return NodeFilter.FILTER_REJECT;
+   return n.nodeValue?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  var nodes=[],n;while((n=walker.nextNode()))nodes.push(n);
+  nodes.forEach(fixText);
+  guNote();
+ }
+
+ /* 4) 띄어쓰기 검색 정리: "해운대 구"→해운대구, "수원 팔달구"→팔달구,
+       "반송 동"→반송동, "부산 진구"→부산진구 */
+ /* 로컬 패치(돌쇠 v17.3 검수): ① #app이 없으면(폰 HTML) 동작하지 않는다 · 폰 자체 검색 #q는 doSearch가 이미 \s+를 지우므로 손댈 필요 없고,
+    전역 리스너가 폰 입력값을 바꿔치기하면 한글 IME 조합이 끊겨 "해운대 구"가 "해운대ㄱ구"로 깨졌다.
+    ② 한글 조합 중(e.isComposing)에는 값을 바꾸지 않고, 조합이 끝난 compositionend에서만 공백을 정리한다. */
+ var fixingQ=false;
+ function normQ(el){
+  var v=el.value;
+  if(!/\S\s+\S/.test(v))return;
+  var parts=v.trim().split(/\s+/);
+  var last=parts[parts.length-1];
+  var cand=(last.length>=3)?last:parts.join('');
+  if(cand===v)return;
+  fixingQ=true;
+  try{el.value=cand;}finally{fixingQ=false;}
+ }
+ document.addEventListener('input',function(e){
+  if(fixingQ)return;
+  if(!document.querySelector('#app'))return;
+  if(e.isComposing)return;
+  var el=e.target;
+  if(!el||el.id!=='q')return;
+  normQ(el);
+ },true);
+ document.addEventListener('compositionend',function(e){
+  if(fixingQ)return;
+  if(!document.querySelector('#app'))return;
+  var el=e.target;
+  if(!el||el.id!=='q')return;
+  normQ(el);
+ },true);
+
  var fixing=false;
  var mo=new MutationObserver(function(){
   if(fixing)return;fixing=true;
