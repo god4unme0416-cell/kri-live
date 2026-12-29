@@ -24953,6 +24953,7 @@ var qrcode = function() {
   }
   function pickItem(it){
     if(!it) return Promise.resolve(false);
+    try{ if(it.kind !== 'facility' && window.kriLocalV180 && kriLocalV180.clearFacility) kriLocalV180.clearFacility(); }catch(e0){}
     closeSearch();
     recordRecent(it);
     window._v100LastPick = {kind:it.kind, key:it.key, name:(it.title || it.name), at:clockTxt()};
@@ -47640,6 +47641,10 @@ const KRI_FACILITY_V180={"version":"18.0","generated":"2026-12-29","source":"OSM
       return true;
     }catch(e){ return false; }
   }
+  function clearFacility(){
+    try{ var old = $('v180FacHl'); if (old && old.parentNode) old.parentNode.removeChild(old); }catch(e){}
+    window._v180Facility = null;
+  }
   function showFacility(it){
     try{
       if (!drawFacHl(it)) return false;
@@ -47694,6 +47699,7 @@ const KRI_FACILITY_V180={"version":"18.0","generated":"2026-12-29","source":"OSM
     isStaticHost: IS_STATIC,
     bubbleCap: function(orig){ return bubblesOpen ? (orig || 4) : 1; },
     showFacility: showFacility,
+    clearFacility: clearFacility,
     decorate: decorate180,
     recomputeContext: applyGpsContext,
     state: function(){
