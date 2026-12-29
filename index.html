@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1419"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v17.0</title>
+<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v17.2</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:#0f1419;color:#eef2f5}
 header{padding:10px 14px 4px}h1{font-size:19px;margin:0}.sub{display:none}
@@ -2983,6 +2983,13 @@ label.chip input[type=checkbox],#app input[type=checkbox]{width:26px;height:26px
 
 /* KRI v17.0 제보 지역 안내 */
 #app .v170-region-note{margin:4px 0 8px}
+
+/* KRI v17.1 제보 유형·검색 0건·인구 기준 안내 */
+#app .v171-type-note{margin:4px 0 8px}
+#app .v171-proj-note{margin:4px 0 8px}
+#app .v171-pop-note{margin-top:4px}
+
+/* KRI v17.2 문구 통일 · 별도 스타일 없음 */
 
 </style></head><body>
 <header><h1>지도만 봐도, 어디가 살아있나</h1><div class="sub">구를 눌러봐. 또 누르면 동네로 들어가. 사람 모양=추정(세대·성별 구성도 추정), 🚌🚇=승하차 실측.</div></header>
@@ -9381,7 +9388,7 @@ document.addEventListener('pointerup',function(e){
 })();
 
 
-/* ---- KRI v17.0 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
+/* ---- KRI v17.2 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
 /* ===== KRI Domain · util.js (순수 유틸 · I/O 없음) =====
    v97~v103 여러 파일에 흩어져 있던 문자열 정규화 · 숫자 포맷 · pad2 · UTF-8 base64url · 키드 메모이제이션을
    한 곳에 모은 순수 함수 모음. DOM · fetch · 저장소 · 브리지 접근 없음. */
@@ -14882,7 +14889,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
 });
 
 
-/* ---- KRI v17.0 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
+/* ---- KRI v17.2 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
 /* ===== KRI Services · storage_service.js =====
    브라우저 저장소 어댑터 · localStorage(kri-*) + IndexedDB(kri-v93-sync) 읽기/쓰기 추상화.
    도메인 규칙은 담지 않고 저장/읽기만 한다. window.KRIServices.storage 로 노출. */
@@ -46611,6 +46618,277 @@ window.kriLocalV138={version:'13.8.0'};
   fixRegionSelect(app);
   fixReportCards(app);
   fixNotFound(app);
+ }
+ var fixing=false;
+ var mo=new MutationObserver(function(){
+  if(fixing)return;fixing=true;
+  try{fix();}finally{fixing=false;}
+ });
+ function start(){
+  fix();
+  if(document.body)mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+  window.addEventListener('hashchange',fix);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
+ else start();
+})();
+
+
+/* ---- KRI v17.1 제보유형 고르기·개발사업 0건 안내·인구 두값 설명·출처줄 사람말·도시계획 요약 ---- */
+
+/* KRI v17.1 · 08:05 자가개선 불편 5건 묶음.
+   멱등·유휴 변이 0 지향(같은 값 재대입 금지).
+   전 탭 폰 390x844·PC 1280x800 직접 사용에서 찾았다.
+   1) 제보 유형이 기본값 "공사·개발"로 조용히 저장돼, 안 고르면
+      엉뚱한 유형으로 접수된 줄 모른다(v17.0 지역과 같은 문제)
+      → "유형을 골라 주세요"를 처음 값으로 두고 안 고르면 등록을
+      막아 안내+초점 이동. 지역도 안 골랐으면 지역 안내를 먼저 낸다.
+   2) 개발사업 검색이 0건이면 "결과 0건"만 있고 다음에 뭘 해야
+      할지 안내가 없었다. "착공·준공" 같은 단계 이름으로 찾아도
+      0건이라 더 막막하다 → 찾는 사업이 없다는 안내와 함께
+      단계 이름이면 아래 단계 단추를 누르라고 알려 준다.
+   3) 지도에서 "해운대"를 찾으면 같은 해운대구 인구가 두 값으로
+      나온다(주민등록 368,464명·세대 169,534와 통계청 365,974명·
+      세대 160,164). 왜 다른지 설명이 없고 주민등록 쪽 배지는
+      "계산값"이라 더 헷갈린다 → 배지를 "공식 확인"으로 바로잡고
+      통계청 카드에 기준이 달라 숫자가 다를 수 있다고 적는다.
+   4) 출처 줄이 "기준 통계청 수집 2026-12-16 · 수집 2026-12-16"
+      처럼 같은 날짜를 두 번 적고 "기준 지역별 상이(화면 표기)"
+      같은 어려운 말을 쓴다 → 날짜는 한 번만, "모은 날"과
+      "기준 날짜는 지역마다 달라요" 같은 사람 말로 바꾼다.
+   5) 도시계획 카드 요약에 내부 말이 남아 있었다: 결정고시 목록
+      에서 … 수집, 고시가 확정 단계, 원문 확인처, 근거 확보,
+      공개 데이터셋, 별도 저장·저장·재사용 금지 → 사람 말로 교체.
+   폰 HTML에 해당 화면이 없으면 각 부분 무동작. isAi·plaza_trust 규칙 무관. */
+(function(){
+ if(window.kriLocalV171)return;
+ window.kriLocalV171={version:'17.1.0'};
+
+ /* 4)+5) 문구 정정 */
+ function fixText(node){
+  var t=node.nodeValue,orig=t;
+  /* 5) 도시계획 요약 */
+  t=t.replace(/결정고시 목록에서 도시관리계획·지구단위·시설 결정 변경을 수집\. 예: 2026-11-18 철도·도로 결정고시, 2026-10-14 역세권 준주거복합 지구단위 7건\. 고시가 확정 단계\./g,
+   '부산시 결정고시 목록에서 도시계획이 바뀐 내용을 모았어요. 예: 2026-11-18 철도·도로 결정고시, 2026-10-14 역세권 준주거복합 지구단위 7건. 고시가 나오면 확정된 단계예요.');
+  t=t.replace(/고시번호·고시일·첨부 원문 확인처\. 개발사업 13건도 여기서 근거 확보\./g,
+   '고시 번호와 날짜, 첨부 문서를 볼 수 있는 곳이에요. 개발사업 13건도 여기서 확인했어요.');
+  t=t.replace(/예정 시설 공개 데이터셋 확인 못 함\. 네이버 (지도 서비스|Maps\/API) 약관은 결과 데이터 별도 저장·(저장|DB화)·재사용 금지라 수집·저장 안 함\. 필요하면 링크로만 안내\./g,
+   '예정 시설 자료는 공개된 것을 찾지 못했어요. 네이버 지도 약관상 결과를 따로 저장해 쓸 수 없어 넣지 않았고, 필요하면 링크로만 안내해요.');
+  t=t.replace(/심의 의결은 고시 전 신호\. 예: 2026-08-19 제7회 도시계획위원회 3건, 2026-05-27 광역도시계획 자문\. 원안\/수정\/재심의 구분 필수\./g,
+   '심의 결과는 고시가 나오기 전 단계예요. 예: 2026-08-19 제7회 도시계획위원회 3건, 2026-05-27 광역도시계획 자문. 원안·수정·재심의 중 무엇인지 나눠 봐야 해요.');
+  /* 4) 출처 줄 */
+  t=t.replace(/기준 통계청 수집 (\d{4}-\d{2}-\d{2}) · 수집 \1/g,'모은 날 $1');
+  t=t.replace(/기준 (\d{4}-\d{2}-\d{2}) · 수집 \1/g,'기준 $1');
+  t=t.replace(/기준 지역별 상이\(화면 표기\)/g,'기준 날짜는 지역마다 달라요');
+  t=t.replace(/기준 고시일별\(사업별 표기\)/g,'기준 날짜는 사업마다 달라요');
+  t=t.replace(/기준 계획별 표기/g,'기준 날짜는 계획마다 달라요');
+  t=t.replace(/기준 심의일별/g,'심의 날짜 기준');
+  t=t.replace(/\(통계청 수집 (\d{4}-\d{2}-\d{2})\)/g,'(통계청 자료, 모은 날 $1)');
+  t=t.replace(/기준 통계청 수집 (\d{4}-\d{2}-\d{2})/g,'통계청 자료 모은 날 $1');
+  t=t.replace(/통계청 수집 (\d{4}-\d{2}-\d{2})/g,'통계청 자료 모은 날 $1');
+  t=t.replace(/ · 수집 (\d{4}-\d{2}-\d{2})/g,' · 모은 날 $1');
+  t=t.replace(/, 수집 (\d{4}-\d{2}-\d{2})/g,', 모은 날 $1');
+  t=t.replace(/통합홈페이지 수집 385건/g,'통합홈페이지에서 모은 385건');
+  if(t!==orig)node.nodeValue=t;
+ }
+
+ /* 1) 제보 유형 고르기 */
+ function fixTypeSelect(app){
+  var sel=app.querySelector('#type');
+  if(sel&&!sel.dataset.v171init){
+   sel.dataset.v171init='1';
+   if(!sel.querySelector('option[value=""]')){
+    var opt=document.createElement('option');
+    opt.value='';opt.textContent='유형을 골라 주세요';
+    sel.insertBefore(opt,sel.firstChild);
+   }
+   sel.value='';
+  }
+  if(sel&&sel.value){
+   var note=app.querySelector('.v171-type-note');
+   if(note)note.remove();
+  }
+ }
+ document.addEventListener('change',function(e){
+  if(e.target&&e.target.id==='type'&&e.target.value){
+   var note=document.querySelector('.v171-type-note');
+   if(note)note.remove();
+  }
+ });
+ document.addEventListener('click',function(e){
+  var btn=e.target;
+  if(!btn||btn.tagName!=='BUTTON'||btn.textContent.trim()!=='등록')return;
+  var app=document.querySelector('#app');if(!app)return;
+  var sel=app.querySelector('#type');
+  if(!sel||sel.value)return;
+  var region=app.querySelector('#region');
+  if(region&&!region.value)return; /* 지역 안내(v17.0)를 먼저 */
+  e.preventDefault();e.stopPropagation();
+  if(!app.querySelector('.v171-type-note')){
+   var note=document.createElement('div');
+   note.className='small v171-type-note';
+   note.setAttribute('role','alert');
+   note.textContent='제보 유형을 먼저 골라 주세요.';
+   var field=sel.closest('label')||sel;
+   field.parentNode.insertBefore(note,field.nextSibling);
+  }
+  sel.focus();
+ },true);
+
+ /* 2) 개발사업 검색 0건 안내 */
+ var STAGE_WORDS=['계획 발표','관련 행정절차','구역 지정','주요 승인',
+  '사업시행인가','착공','준공','입주'];
+ function fixProjectsEmpty(app){
+  var pq=app.querySelector('#pq');
+  var note=app.querySelector('.v171-proj-note');
+  if(!pq){if(note)note.remove();return;}
+  var result=null;
+  var divs=app.querySelectorAll('div.small');
+  for(var i=0;i<divs.length;i++){
+   if(divs[i].textContent.trim()==='결과 0건'){result=divs[i];break;}
+  }
+  if(!result){if(note)note.remove();return;}
+  var q=(pq.value||'').trim();
+  var stage=null;
+  STAGE_WORDS.forEach(function(w){if(q&&q.indexOf(w)>=0)stage=w;});
+  var want=stage
+   ?'‘'+stage+'’은 단계 이름이에요. 아래 단계 단추를 눌러 보세요.'
+   :'찾는 사업이 없어요. 사업명이나 동 이름으로 찾아보거나, 아래 단계 단추를 눌러 보세요.';
+  if(!note){
+   note=document.createElement('div');
+   note.className='small v171-proj-note';
+   note.setAttribute('role','status');
+   result.parentNode.insertBefore(note,result.nextSibling);
+  }
+  if(note.textContent!==want)note.textContent=want;
+ }
+
+ /* 3) 같은 구 인구 두 값 설명 */
+ function fixPopulationCards(app){
+  var cards=app.querySelectorAll('.card');
+  var nation=null,below=null;
+  cards.forEach(function(c){
+   var t=c.textContent||'';
+   if(t.indexOf('전국 시·군·구 검색 결과')>=0)nation=c;
+   else if(/인구 [\d,]+명 · 세대 [\d,]+/.test(t)&&
+           t.indexOf('통계청 자료, 모은 날')>=0)below=c;
+  });
+  if(nation){
+   nation.querySelectorAll('.badge').forEach(function(b){
+    if(b.textContent.trim()==='계산값')b.textContent='공식 확인';
+   });
+  }
+  if(nation&&below&&!below.querySelector('.v171-pop-note')){
+   var note=document.createElement('div');
+   note.className='small v171-pop-note';
+   note.textContent='통계청 기준이라 위 주민등록 숫자와 다를 수 있어요.';
+   below.appendChild(note);
+  }
+ }
+
+ function fix(){
+  var app=document.querySelector('#app');if(!app)return;
+  var walker=document.createTreeWalker(app,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+   var p=n.parentNode;if(!p)return NodeFilter.FILTER_REJECT;
+   var tag=(p.tagName||'').toLowerCase();
+   if(tag==='script'||tag==='style')return NodeFilter.FILTER_REJECT;
+   return n.nodeValue?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  var nodes=[],n;while((n=walker.nextNode()))nodes.push(n);
+  nodes.forEach(fixText);
+  fixTypeSelect(app);
+  fixProjectsEmpty(app);
+  fixPopulationCards(app);
+ }
+ var fixing=false;
+ var mo=new MutationObserver(function(){
+  if(fixing)return;fixing=true;
+  try{fix();}finally{fixing=false;}
+ });
+ function start(){
+  fix();
+  if(document.body)mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+  window.addEventListener('hashchange',fix);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
+ else start();
+})();
+
+
+/* ---- KRI v17.2 위치·내용 안내 통일·준공 포함 안내·지역 목록 제목·정보 배지 뜻·도시계획 사람말 ---- */
+
+/* KRI v17.2 · 10:05 자가개선 불편 5건 묶음.
+   멱등·유휴 변이 0 지향(같은 값 재대입 금지).
+   전 탭 폰 390x844·PC 1280x800 직접 사용에서 찾았다.
+   1) 홈 카드만 "자세한 위치·공고는 고시 목록에서 확인"이라
+      개발사업·지역 화면의 "자세한 위치는…"과 문구가 갈라지고,
+      주소가 있는 카드의 "자세한 공고는…"도 어려운 말이다
+      → 위치 안내와 내용 안내 두 가지로 전 화면 통일.
+   2) 개발사업 소개가 "이미 끝난 사업과 시험용 항목은 빼고"라고
+      하는데 준공 74건이 목록에 있어 끝난 사업이 든 것처럼
+      보인다 → 해제된 사업만 빼고 준공 단계는 함께 보여 준다고
+      밝힌다. 정보 탭의 같은 문구도 맞춘다.
+   3) 지역 화면 "개발사업 진행 현황 (27건)"에 준공 사업이 섞여
+      있어 진행 중인 것만 센 줄 안다. 카드의 "확인 2026-12-16"도
+      무슨 날짜인지 모른다 → "개발사업 목록 (준공 포함 N건)"과
+      "확인한 날"로 바꾼다.
+   4) 정보 탭이 화면에 나오지도 않는 배지(현장 확인·검증 중·
+      AI 추정·과거 자료·갱신 필요)까지 나열하고, 한계 문구에
+      시험용 자료·AI 추정 같은 내부 말이 있다 → 실제로 보이는
+      배지 뜻만 설명하고 한계는 사람 말로 바꾼다.
+   5) 도시계획에 예타·용도지역 물량·생활권계획 후속·발췌·
+      안(案)·TRX 같은 어려운 말이 남아 있다 → 사람 말로 교체.
+   폰 HTML에 해당 화면이 없으면 각 부분 무동작. isAi·plaza_trust 규칙 무관. */
+(function(){
+ if(window.kriLocalV172)return;
+ window.kriLocalV172={version:'17.2.0'};
+
+ function fixText(node){
+  var t=node.nodeValue,orig=t;
+  /* 1) 위치·내용 안내 통일 */
+  t=t.replace(/자세한 위치·공고는 (?:고시 목록|원문)에서 확인/g,
+   '자세한 위치는 고시 목록에서 확인');
+  t=t.replace(/자세한 공고는 (?:고시 목록|원문)에서 확인/g,
+   '자세한 내용은 고시 목록에서 확인');
+  /* 2) 개발사업 소개 */
+  t=t.replace(/\(이미 끝난 사업과 시험용 항목은 빼고 보여 드립니다\)/g,
+   '. 해제된 사업은 빼고, 준공 단계 사업은 함께 보여 드립니다');
+  t=t.replace(/이미 끝난 사업은 뺐고, 단계는 최신 고시보다 뒤처질 수 있습니다/g,
+   '해제된 사업은 빼고 준공 단계 사업은 함께 보여 드립니다. 단계는 가장 최근 고시보다 늦게 바뀔 수 있어요');
+  t=t.replace(/단계는 최신 고시보다 뒤처질 수 있습니다/g,
+   '단계는 가장 최근 고시보다 늦게 바뀔 수 있어요');
+  /* 3) 지역 목록 제목·확인한 날 */
+  t=t.replace(/개발사업 진행 현황 \((\d+)건\)/g,
+   '개발사업 목록 (준공 포함 $1건)');
+  t=t.replace(/· 확인 (\d{4}-\d{2}-\d{2})/g,'· 확인한 날 $1');
+  /* 4) 정보 탭 배지·한계·건물 출처 */
+  t=t.replace(/자료 상태 표시: 공식 확인 \/ 원문 출처 확인 \/ 현장 확인 \/ 주민 제보 \/ 검증 중 \/ AI 추정 \/ 과거 자료 \/ 갱신 필요/g,
+   '배지 뜻: 공식 확인은 공식 자료에서 가져온 것, 원문 출처 확인은 원문 링크로 확인할 수 있는 것, 계산값은 KRI가 계산한 것, 주민 제보는 주민이 남긴 것입니다.');
+  t=t.replace(/한계: 통계 실제 자료는 부산 16개 구·군\(통계청\)과 전국 시군구 주민등록 인구·세대\(행정안전부\), 비교용 타 지역은 인구·세대만\. 전국은 동네 이름 구조만 있고 통계는 아직 모으지 않았습니다\. 개발사업은 부산 정비사업 통합홈페이지에서 모은 385건이며 부산 전체 정비사업 목록과 차이가 있을 수 있음\. 시험용 자료는 쓰지 않습니다\. AI 추정 없음\./g,
+   '알아 두실 점: 통계는 부산 16개 구·군(통계청)과 전국 시·군·구 주민등록 인구·세대(행정안전부)까지만 모았고, 부산 밖 비교 지역은 인구·세대만 있습니다. 전국 동네 이름은 있지만 통계는 아직 없습니다. 개발사업 385건은 부산 정비사업 통합홈페이지에서 모은 것이라 부산 전체 목록과 다를 수 있습니다.');
+  t=t.replace(/건물 정보 출처: 국토교통부 브이월드 건물통합정보와 공동주택 단지 목록\(공공누리, 출처 표시\)\./g,
+   '건물 정보는 국토교통부 브이월드 건물통합정보와 공동주택 단지 목록에서 가져왔고, 공공누리 조건에 따라 출처를 표시합니다.');
+  /* 5) 도시계획 어려운 말 */
+  t=t.replace(/생활권계획 후속/g,'생활권계획 뒤이어 할 일');
+  t=t.replace(/도시계획 발췌/g,'도시계획 중 골라 모은 것');
+  t=t.replace(/예산·예타/g,'예산·예비타당성조사(사업이 필요한지 미리 따지는 절차)');
+  t=t.replace(/용도지역 물량/g,'용도지역을 얼마나 바꿀지');
+  t=t.replace(/확정 전 안\(案\)\./g,'확정 전 안입니다.');
+  t=t.replace(/광역급행철도 TRX/g,'광역급행철도');
+  t=t.replace(/제안 발표\(과거 자료\)/g,'제안 발표(옛 기록)');
+  t=t.replace(/제안 공약\(과거\)/g,'제안 공약(옛 기록)');
+  t=t.replace(/비교용 과거 기록/g,'비교용 옛 기록');
+  if(t!==orig)node.nodeValue=t;
+ }
+
+ function fix(){
+  var app=document.querySelector('#app');if(!app)return;
+  var walker=document.createTreeWalker(app,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+   var p=n.parentNode;if(!p)return NodeFilter.FILTER_REJECT;
+   var tag=(p.tagName||'').toLowerCase();
+   if(tag==='script'||tag==='style')return NodeFilter.FILTER_REJECT;
+   return n.nodeValue?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  var nodes=[],n;while((n=walker.nextNode()))nodes.push(n);
+  nodes.forEach(fixText);
  }
  var fixing=false;
  var mo=new MutationObserver(function(){
