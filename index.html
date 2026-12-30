@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1419"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v19.0</title>
+<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v19.2</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:#0f1419;color:#eef2f5}
 header{padding:10px 14px 4px}h1{font-size:20px;margin:0}.sub{display:none}
@@ -1879,21 +1879,17 @@ button.v107-bdg{cursor:pointer}
 .v107note{margin:10px 0 0;font-size:12px;line-height:1.5;color:#5a6d7a}
 .v107empty{margin:2px 0;padding:10px;border-radius:10px;border:1px dashed #cbbd90;font-size:12px;line-height:1.5;color:#5b6b7a;background:#fffdf5}
 
-/* 7) 동네 카드 대표 블록 (#card 맨 위) */
-#v107DongPlaza{margin:0 0 8px;padding:8px 9px;border-radius:10px;border:1px solid #e0b64a;background:#fffaf0}
-.v107dp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
-.v107dp-h b{font-size:13px;font-weight:900;color:#3d2600}
-.v107dp-h span{font-size:12px;font-weight:700;color:#7a5a12}
-.v107dp-rep{margin:4px 0 0;padding:6px 8px;border-radius:8px;border:1px solid #f1c75b;background:#fff}
-.v107dp-rh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
-.v107dp-rr{font-size:12px;font-weight:700;color:#44576a}
-.v107dp-rt{margin:4px 0 0;font-size:13px;font-weight:800;line-height:1.45;color:#1f2937;overflow-wrap:anywhere}
-.v107dp-rm{margin:3px 0 0;font-size:12px;font-weight:700;color:#44576a}
-.v107dp-empty{margin:4px 0 0;font-size:12px;line-height:1.45;color:#5a6d7a}
-.v107dp-top{display:flex;flex-wrap:wrap;gap:4px 8px;margin:5px 0 0}
-.v107dp-ti{font-size:12px;font-weight:700;color:#44576a;white-space:nowrap}
-.v107dp-btn{width:100%;margin-top:6px;min-height:44px;min-width:44px;padding:0 10px;border-radius:10px;border:1px solid #13315c;background:#13315c;color:#fff;font-size:13px;font-weight:800}
-.v107dp-btn:active{background:#0e2547}
+/* 7) 동네 카드 한 줄 슬림 바 (#card 맨 위, D11·D15) */
+#v107DongPlaza{margin:0 0 6px}
+.v107dp-bar{display:flex;align-items:center;gap:6px;width:100%;height:40px;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid #e0b64a;background:#fffaf0;color:#3d2600;font-size:13px;font-weight:900;line-height:1.2;text-align:left;box-sizing:border-box}
+.v107dp-bar:active{background:#fff3c9}
+.v107dp-bar-t{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v107dp-bar-r{flex:none;font-size:12px;font-weight:800;color:#7a5a12;white-space:nowrap}
+.v107dp-bar-go{flex:none;font-size:16px;font-weight:900;color:#7a5a12}
+.v107top3.v107t-isempty{padding:5px 10px}
+.v107t-slim{display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden}
+.v107t-slim b{font-size:13px;font-weight:900;color:#3d2600;line-height:1.35}
+.v107t-slim .v107t-empty{margin:0}
 
 /* 8) 토스트 */
 #v107Toast{position:fixed;left:50%;bottom:74px;transform:translate(-50%,8px);z-index:9999;max-width:calc(100vw - 24px);padding:9px 14px;border-radius:12px;background:#14202a;color:#fff;font-size:13px;font-weight:700;line-height:1.4;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .18s, transform .18s}
@@ -2787,7 +2783,10 @@ body.v126-walking #v111Hl{display:none!important}
 .v128ex-prog{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:12px;font-weight:800;color:#0b3b38;line-height:1.3}
 .v128ex-src{margin:4px 0 0;font-size:12px;font-weight:600;color:#5d7688;line-height:1.3}
 
-#v128InfGuide{margin-top:8px;padding:8px 10px;border:1px dashed #9fb4c4;border-radius:12px;background:#f7fbff}
+#v128InfGuide{margin-top:2px;padding:0;border:0;background:transparent}
+#v128InfGuide[open]{margin-top:6px;padding:8px 10px;border:1px dashed #9fb4c4;border-radius:12px;background:#f7fbff}
+.v128ig-sum{min-height:24px;font-size:12px;font-weight:800;color:#33545c;line-height:24px;cursor:pointer;list-style:none}
+.v128ig-sum::-webkit-details-marker{display:none}
 .v128ig-h{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .v128ig-h b{font-size:13px;font-weight:900;color:#13315c;line-height:1.25}
 .v128ig-h span{font-size:12px;font-weight:700;color:#6a8396}
@@ -3040,12 +3039,12 @@ body{font-size:var(--fs-body-sm)}
 <div class="presets" aria-label="빠른 이동"><span>실제 거리</span><button class="preset" data-preset="seomyeon" onclick="gotoPreset('seomyeon')">서면</button><button class="preset" data-preset="haeundae" onclick="gotoPreset('haeundae')">해운대</button><button class="preset" data-preset="gwangalli" onclick="gotoPreset('gwangalli')">광안리</button><button class="preset" data-preset="nampo" onclick="gotoPreset('nampo')">남포</button><button class="preset" data-preset="daeyeon" onclick="gotoPreset('daeyeon')">대연</button><button class="preset" data-preset="yeonsan" onclick="gotoPreset('yeonsan')">연산</button><button class="preset" data-preset="dongnae" onclick="gotoPreset('dongnae')">동래</button><button class="preset" data-tier="0" onclick="gotoTier(0)">전체</button><button class="preset" data-tier="1" onclick="gotoTier(1)">구</button><button class="preset" data-tier="2" onclick="gotoTier(2)">동</button><button class="preset" data-tier="4" onclick="gotoTier(4)">거리</button></div></div>
 <div id="catbar" role="group" aria-label="정보 대분류"><button id="catAll" class="on" data-cat="all" onclick="setBigCat('all')" aria-pressed="true">🌐 전체</button><button id="catBiz" data-cat="biz" onclick="setBigCat('biz')" aria-pressed="false">🏪 장사·창업</button><button id="catLiving" data-cat="living" onclick="setBigCat('living')" aria-pressed="false">🏡 살기·거주</button></div>
 <div id="opModeNote">💬 의견 모드: 지도를 탭하면 그 지점에 의견을 남겨. 길게 누르기는 언제나 돼.</div>
-<div id="mapwrap"><div id="fog"></div><div id="stage"></div><div class="zoomctl"><button onclick="zoomBy(1.55)" aria-label="확대" title="확대">+</button><button onclick="zoomBy(1/1.55)" aria-label="축소" title="축소">−</button><button onclick="zoomReset()" aria-label="전체 보기" title="부산 전체" style="font-size:14px">전체</button><button id="tiltBtn" class="on" onclick="toggleTilt()" aria-label="조감도 기울기 전환" title="조감도 기울기: 40도→55도→항공샷">🏙조감</button><button onclick="rotateMap(-15)" aria-label="지도 왼쪽으로 회전" title="회전은 이 버튼으로만">⟲</button><button onclick="rotateMap(15)" aria-label="지도 오른쪽으로 회전" title="회전은 이 버튼으로만">⟳</button><button id="backBtn" onclick="goBack()" aria-label="한 단계 뒤로" style="font-size:12px;display:none">←뒤로</button><button id="mapFullBtn" type="button" aria-label="지도 전체화면" aria-pressed="false" title="지도만 전체화면으로 보기">⛶</button></div><button id="compass" onclick="resetNorth()" aria-label="북쪽으로 되돌리기" title="나침반 · 누르면 북쪽 위로"><i id="needle">▲</i>N</button><div class="layers" id="layers"></div><svg id="map" viewBox="0 0 800 620"></svg><div id="attrib" title="도로·건물 © OpenStreetMap contributors (ODbL) · 통계: 통계청 SGIS / 행정안전부 / 부산광역시">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL)</div><div id="scalebar" style="position:absolute;left:14px;bottom:44px;z-index:3;color:#fff;font-size:12px;font-weight:700;text-shadow:0 1px 3px #000;pointer-events:none"><div id="scaleLabel">·</div><div style="display:flex;height:6px;border:2px solid #fff;border-top:0"><div id="scaleA" style="background:#fff;height:100%"></div><div id="scaleB" style="background:rgba(0,0,0,.55);height:100%"></div></div></div><div id="agemix" aria-label="이 화면 유동인구 연령 구성 추정"></div><div class="legend"><span id="legL"></span><span id="legR"></span></div></div>
+<div id="mapwrap"><div id="fog"></div><div id="stage"></div><div class="zoomctl"><button onclick="zoomBy(1.55)" aria-label="확대" title="확대">+</button><button onclick="zoomBy(1/1.55)" aria-label="축소" title="축소">−</button><button onclick="zoomReset()" aria-label="전체 보기" title="부산 전체" style="font-size:14px">전체</button><button id="tiltBtn" class="on" onclick="toggleTilt()" aria-label="지도 기울여 보기 전환" title="누르면 기울기 40도→55도→위에서 보기로 바뀌어요">🏙기울여 보기 40°</button><button onclick="rotateMap(-15)" aria-label="지도 왼쪽으로 돌리기" title="지도 왼쪽으로 돌리기">⟲</button><button onclick="rotateMap(15)" aria-label="지도 오른쪽으로 돌리기" title="지도 오른쪽으로 돌리기">⟳</button><button id="backBtn" onclick="goBack()" aria-label="한 단계 뒤로" style="font-size:12px;display:none">←뒤로</button><button id="mapFullBtn" type="button" aria-label="지도 전체화면" aria-pressed="false" title="지도만 전체화면으로 보기">⛶</button></div><button id="compass" onclick="resetNorth()" aria-label="북쪽으로 되돌리기" title="나침반 · 누르면 북쪽 위로"><i id="needle">▲</i>N</button><div class="layers" id="layers"></div><svg id="map" viewBox="0 0 800 620"></svg><div id="attrib" title="도로·건물 © OpenStreetMap contributors (ODbL) · 통계: 통계청 SGIS / 행정안전부 / 부산광역시">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL)</div><div id="scalebar" style="position:absolute;left:14px;bottom:44px;z-index:3;color:#fff;font-size:12px;font-weight:700;text-shadow:0 1px 3px #000;pointer-events:none"><div id="scaleLabel">·</div><div style="display:flex;height:6px;border:2px solid #fff;border-top:0"><div id="scaleA" style="background:#fff;height:100%"></div><div id="scaleB" style="background:rgba(0,0,0,.55);height:100%"></div></div></div><div id="agemix" aria-label="이 화면 유동인구 연령 구성 추정"></div><div class="legend"><span id="legL"></span><span id="legR"></span></div></div>
 <div class="time"><b id="clock"></b> <button id="playBtn" onclick="togglePlay()" aria-label="하루 시간 재생">▶ 하루 재생</button> <button id="vitalToggle" onclick="toggleVital(this)">📊 시간대</button><span id="clockDesc" style="color:#9fb0bd"></span>
 <div class="hourpresets"><button data-hour="8" onclick="setHour(8)">출근 8시</button><button data-hour="12" onclick="setHour(12)">점심 12시</button><button data-hour="18" onclick="setHour(18)">퇴근 18시</button><button data-hour="22" onclick="setHour(22)">밤 22시</button></div>
 <input id="hour" type="range" min="0" max="23" value="12"><div class="ticks"><span>새벽</span><span>출근</span><span>점심</span><span>퇴근</span><span>밤</span></div>
 <div id="vitalBox"><div id="vitalHead"></div><div id="vitalStrip" aria-label="선택한 구 24시간 역·정류장 이용"></div><div id="vitalTicks"><span>0시</span><span>6시</span><span>12시 점심</span><span>18시</span><span>23시</span></div>
-<div id="ghostRow"><span>🌫 적은 곳 기준 · 이 화면 시간당</span><input id="ghostN" type="number" min="0" step="100" value="500" onchange="setGhostThreshold(this.value)" aria-label="적은 곳 기준 시간당 명수"><span>명 이하이면 지도에 “여기”라고 찍어줘</span></div></div></div>
+<div id="ghostRow"><span>🌫 사람 적은 곳 표시 · 지금 화면에서 시간당</span><input id="ghostN" type="number" min="0" step="100" value="500" onchange="setGhostThreshold(this.value)" aria-label="사람 적은 곳 표시 기준 시간당 명수"><span>명 이하이면 지도에 🌫로 표시해요</span></div></div></div>
 <section id="sheet" aria-label="정보 시트">
 <div id="sheetHandle"><i></i><span id="sheetHint">위로 밀거나 탭하면 자세히</span><button id="miniDetailBtn" type="button">자세히 ›</button><button id="sheetFullBtn" type="button" aria-label="정보 시트 전체화면" aria-pressed="false" style="display:none">⛶ 전체화면</button></div>
 <nav class="tabs">
@@ -3058,7 +3057,7 @@ body{font-size:var(--fs-body-sm)}
 <div class="panel on" id="panelCard"><div id="card"></div></div>
 <div class="panel" id="panelRank"><div class="rank" id="rank"></div></div>
 <div class="panel" id="panelCompare"><div id="cmpBox"></div></div>
-<div class="panel" id="panelNote"><p class="note"><b>v9.6 전국 실데이터 보강 · ⭐ 관심 동네 구독 · 3초 웰컴</b> · 전국 256개 시·군·구에 <b>인구 증감</b>(행안부 주민등록 월간 2026-08~11: 전월·3개월·전년동월 · 2026-11 시군구 256곳 합계 51,064,455명) · <b>아파트 매매·전세 가격지수</b>(한국부동산원 전국주택가격동향조사 2026-11, 2017-11=100 · 시군구 182곳 실측 · 74곳 미수집) · <b>상가업소 상권</b>(소상공인시장진흥공단 상가(상권)정보 2026-09-30 영업 중 전국 2,753,778건 시군구 집계 · 상권업종 대분류 10종 · 전분기 대비 개·폐업은 미수집)을 전국 카드·비교·순위·리포트에 반영했어. 카드의 <b>⭐ 관심 동네 구독</b>(구·동·스팟·전국 시군구 · 최대 5곳 · 이 기기 localStorage kri-favs-v96)을 누르면 <b>요약</b> 맨 위에 <b>⭐ 내 관심 동네 오늘 브리핑</b>(실시간 기온·미세먼지·소통 + 동네별 핵심 지표·인구 증감·개발사업·새 의견 + 원탭 이동)이 생겨. 처음 방문하면 <b>3초 웰컴</b>(🔥 지금 뜨는 곳 · 🇰🇷 전국 비교 · 🧍 내 위치 주변 보기 · 다시 보지 않기)이 한 번 떠.<br><b>v9.5 전국 시·도 → 시·군·구 3단 확장</b> · 지도 도크와 동네·모드의 <b>🇰🇷 전국 보기</b>로 16개 시·도 → 256개 시·군·구 지도·목록·카드를 열어. 부산 구 16곳·김해·양산은 카드의 <b>🏙 부산 초정밀 지도에서 열기</b>로 기존 동·골목 드릴다운에 바로 들어가. <b>순위</b> 탭은 전국 Top/Bottom 10 랭킹, <b>비교</b> 탭은 전국 256개 시·군·구 중 2~4곳(기본 부산 남구·서울 마포구·대구 수성구)을 인구·외국인 비율·국적권·성격으로 비교해. 카드의 <b>📋 의사결정 리포트</b>·<b>📋 공유 카드</b>·<b>#spot=sgg:코드</b> 딥링크도 동작해. GPS가 부산 밖이면 그 시·군·구를 전국 보기로 자동 표시하고 <b>🏙 부산 초정밀 지도로 돌아가기</b> 버튼을 내줘. 수치는 행안부 주민등록(2026-11-30)·법무부 등록외국인(2026-09-30)·행안부 외국인주민(2025-11-01) 실측만 쓰고 보정 추정은 없어. 2026-07-01 개편(전남광주통합특별시 등)으로 <b>16개 시·도·256개 시·군·구 단위</b>(일반구·행정시 포함)이고, 2025-11 표가 개편 전 기준인 인천 4개 구·화성시 4개 구는 외국인주민 미수집이야.<br><b>v9.4 동네 탐험·퀵 추천·공유 카드</b> · 지도 아래 <b>🎖 탐험</b> pill을 누르면 동네 탐험 현황이 열려. 86개 스팟(<b>5대 보행 핫스팟</b> 광안리·전포카페거리·해운대·남포·서면 + <b>특화거리 65곳</b> + <b>구·군 16곳</b>) 반경(핫스팟 220~260m · 특화거리 140m)이나 구 안에 <b>내 아바타</b>(GPS·수동·데모)가 들어오면 <b>🎖 방문 스탬프</b>가 자동으로 찍히고, <b>탐험률(%)·칭호</b>(초보 산책러 → 동네 산책러 → 골목 탐험가 → 동네 달인 → 부산 마스터)가 누적돼(이 기기 localStorage kri-explore-v94). 지도 아래 퀵바 <b>🔥 지금 뜨는 곳 · 💼 창업 입지 · 🏡 살기 매칭 · 🌿 덜 붐비는 산책</b>은 1초 만에 목적별 추천 5곳과 <b>유동·실시간 기온/교통·외국인 성격·특화거리·개발사업</b> 근거를 보여주고, 누르면 그 동네·거리로 날아가 근거 카드를 띄워. 요약 카드의 <b>📋 공유 카드 복사 · 🔗 링크 공유</b>는 <b>#spot=...</b> 딥링크를 만들어(열면 자동으로 그 곳으로 이동·카드 표시). <b>👣 내 발자국 한 줄 남기기</b>로 지금 자리에서 체감 혼잡도(한산/보통/북적)와 한 줄 메모를 바로 남겨.<br><b>v9.3 자동 호출·원격 동기화·내 아바타</b> · 앱이 켜지면 <b>실시간 ITS</b>(도로소통·정체·날씨·주차)와 <b>주간 원격 데이터</b>(GitHub Raw의 refresh_status.json을 먼저 확인해 내장 스냅샷·IndexedDB 캐시보다 최신이면 flow_v6·foreign_v7·refresh_history·refresh_status를 내려받아 IndexedDB에 저장하고 즉시 반영)를 저절로 불러와. Android APK에서는 ITS를 <b>네이티브 프록시</b>로 받아 CORS 없이 성공하고, habitual-congestions가 빈 배열이어도 실패로 보지 않아. 지도 위 내 위치는 <b>게임 캐릭터 '내 아바타'(나 · GPS)</b>로 표시되고 GPS를 실시간 추적하며(부산 밖·오프라인·권한 거부 시 마지막 위치·화면 중심 데모), hudfoot의 <b>🧍 내 위치</b> 버튼으로 내 아바타에게 카메라를 옮기고 주의 탭의 <b>⬆⬇⬅➡ 이동 버튼·📍 지도에 놓기</b>(또는 🧍 내 위치 버튼 길게 누르기 → 지도 탭)로 수동 배치·이동할 수 있어. 상태는 이 주의 탭의 <b>⚡ 자동 데이터 호출</b>에 투명하게 적어.<br><b>v9.2 길 찍기·유동 모델·확대 고정</b> · 길을 누르면 <b>탭한 좌표에서 가장 가까운 도로 조각</b>을 골라(화면 18px 안) 하이라이트·지도 라벨·요약 카드·미니바가 같은 길·같은 수치를 가리켜. 도로명이 없으면 <b>'이름 없는 골목'</b>으로 표기하고 옆길 이름으로 덮지 않아. 승하차 실측 기여점이 0곳이면 숫자를 단정하지 않고 <b>'직접 실측 없음 (생활인구 배경 추정만 존재 · 신뢰도 C)'</b>를 앞세워. 유동 모델은 승하차 직접 배분을 <b>250m 안 모든 도로명(이름별 최근접 · 거리 감쇠 180m · 도로등급 가중)</b>으로 나누고, 상권·목적지 유입은 목적지에서 <b>150m·감쇠 50m</b> 안 도로로만 보내 · 서면역 바로 옆 골목(동천로107번길 등)이 구조적으로 0에 가깝게 깎이던 것을 고쳤어. 카드에 근거 실측점(역·정류장 이름·기여명/시·거리)과 반경 150m 상권 POI 수를 그대로 적어. 확대·축소는 버튼은 화면 중심, 핀치·휠은 손가락·커서 아래 지점을 <b>고정</b>하고(회전·조감 포함), 핀치에서 손가락 하나를 떼도 지도가 튀지 않아.<br><b>v9.1 문맥 정리·건물 보강</b> · 길을 고르면 시트에는 <b>그 길 카드 + 바로 맞닿은 동네</b>만 보여줘. <b>순위</b> 탭은 지금 보는 범위(부산 전체→16개 구 / 구·동·길→그 구의 동 순위·주변 길 유동)에 맞춰 바뀌고, 누르면 그 지역으로 이동해 카드를 열어. 비교·의견·변화 탭은 '지금 보는 대상' 문맥 배너와 함께 현재 구 기준으로 맞춰. 건물은 OSM에 더해 <b>Overture Maps 건물 윤곽</b>을 겹치지 않게 합쳐(부산 134,015채 · OSM 42,411 + Overture 보강 91,604) 수영구 망미동처럼 OSM이 듬성한 동네도 확대하면 건물이 그려져. 상단 HUD 칩과 '🌫 여기' 배너는 겹치지 않게 아래로 분리했어.<br><b>v9.0 인접 생활권·의사결정 리포트</b> · 레이어 <b>🏘 인접 생활권(김해·양산)</b>을 켜면 경남 동부(김해·양산 읍면동 상세 + 창원 5개 구·울산 울주군 시군구 요약) 외국인 성격 지도가 열려. 김해 내외·진영·한림·주촌과 양산 공단·거주지의 등록외국인·외국인주민·근로자 비율·국적권을 실측/보정 추정 배지로 바로 보고, 핀이나 목록을 누르면 카드가 떠. 구·동·도로·인접 카드의 <b>📋 의사결정 리포트</b> 버튼은 지금 모드(장사·창업 / 살기·거주 / 전체)에 맞춰 결론·사람·유동·외국인·변화·현장 의견·가정과 한계를 한 장으로 묶고 <b>📋 리포트 복사 · 💾 .md 저장 · 📤 공유</b>를 지원해(file://·APK 포함).<br><b>v8.0 소통·변화</b> · 의견 탭에서 지도 핀을 누르면 그 지점의 <b>의견 스레드</b>(본문·태그·닉네임·공감·답글·최신순/공감순·주변만 보기)가 열려. 시드(초기 안내)와 사용자 작성 의견은 배지로 구분하고, <b>공유 JSON 엔드포인트(같은 서버 /api/v1/community, 무료·API 키 없음) + 로컬 대기열(outbox) + JSON 내보내기·가져오기 + 공유 링크(#c=)</b>로 기기 간 의견·공감·답글을 합산해. <b>변화</b> 탭에서는 관광·소비 변화(월별·전년비), 상권 개폐업 추이(구·동·업종별), 개발·도시계획 진행 이력, 주간 갱신 스냅샷 diff를 카드로 보여줘.<br><b>v7.0 외국인 성격</b> · 레이어 <b>🌍 외국인 성격</b>을 켜면 구(부산 전체)와 동(확대)마다 우세 성격 핀이 뜨고(🌊 서양권 관광·주재원 / 🏭 동남아·중앙아 이주노동자 / 🎓 유학생·동아시아 / 🏠 결혼·동포 정착 거주 / 🌍 혼합), 구·동·도로 카드에 <b>국적권 4분류(동남아·중앙아 / 중국·동아시아 / 일본 / 서양·미주유럽)</b>과 <b>체류성격(근로자·유학생·거주·관광)</b> 막대, 상권·생활 특징이 붙어. 장사·창업 / 살기·거주 소분류 칩에도 <b>🌍 외국인 성격</b>이 연결돼 있어. 실측(행안부·법무부 시군구·읍면동 표)과 보정 추정(동 국적권·관광)은 배지로 나눠 표시하고, 이 주의 탭 아래 <b>📊 데이터 갱신 상태</b>에서 데이터셋별 마지막 갱신일·성공/실패·주간 주기와 <b>🔄 ITS 실시간 새로고침</b>(온라인 전용, file://은 정적 스냅샷 유지)을 볼 수 있어.<br><b>v6.0 유동인구</b> · 도로를 누르면 <b>시간당 약 N명</b>과 함께 근거를 나눠 보여줘: 🚌🚇 승하차 직접 배분(실측) + 🏬 상권·목적지 유입(POI 9,853·특화거리 65 중력, 보정 추정 B) + 🏖 해수욕장 방문객 배분(광안리·해운대 일별 실측, 해안선 320m, 보정 추정 A/C) + 🏠 생활인구 배경(통신사 표본 43개 동 24h 곡선). 도로 카드 아래 <b>현장 확인</b>에서 가까운 부산 ITS CCTV(355대)·부산안전ON(368곳)·공영주차장(31곳)·교통 스냅샷 링크를 바로 열고, 레이어의 <b>📹 공개 CCTV</b>로 지도 핀을 볼 수 있어. 실측·보정 추정·실시간 링크는 배지로 구분하고 가정값(체류 2.5h·보행 45%·비개장기 0.15·외출 5%)을 그대로 적어.<br><b>v5.0 화면</b> · 폰 화면을 꽉 채우도록 뷰포트(viewport-fit=cover)·100vw·100dvh로 맞췄어. 지도 오른쪽 <b>⛶</b> 버튼은 지도만 전체화면, 시트 머리의 <b>⛶ 전체화면</b>은 정보창을 화면 가득 펼치고(아래로 밀거나 ⤡ 축소를 누르면 반 화면으로 복귀) 동별 통계·순위·비교·의견을 한눈에 읽게 해.<br><b>v4.0 분할 타일</b> · 구군(區郡) 타일 16개를 초기에는 하나도 받지 않고, 확대(zoom 6 이상)하거나 구·동·핀을 고를 때 그 구 타일만 불러와(HTTP는 fetch, file://은 내장 압축 폴백). 메모리에는 최근 4개 구만 유지(LRU). 화면 밖 도로·사람·차량·건물은 그리지 않아(뷰포트 컬링).<br><b>v2.0 안내</b> · 개발사업 385건·도시계획 14건은 지도 레이어의 핀(미확정 회색 점선 · 확정 주황 · 착공 파랑 · 준공 초록 · 도시계획 보라 마름모)으로만 표시하고, 핀을 누르면 그 1건만 상세를 보여줘. 핀 위치는 주소의 동 이름·대상 지역명 기준 근사(좌표 미수집)야.<br>⚠ 솔직히: 지도 색·사람 모양은 <b>실측 유동인구가 아니라</b> 상주인구·종사자·사업체 실데이터(SGIS)로 만든 <b>추정 체류</b>야. 그 추정을 뒷받침하려고 실제 승하차 실측을 점으로 찍었어 · 🚌 버스 정류장 하루 승하차(부산광역시 2023-07-31, 정류장 이름 합산, 좌표 매칭률 물량 기준 96.5%, 매칭 안 된 130곳은 안 찍고 미확인 표시), 🚇 지하철역 평일 하루 승하차(부산교통공사 2026-10 평일 평균, 108역 전부). 기준일이 달라 버스+지하철을 한 숫자로 합치지 않아. 통신사 유동인구·카드 매출·실제 보행량은 미확인이라 화면에도 그렇게 적어. 개·폐업은 행정안전부 지방행정 인허가 3업종(일반음식점·휴게음식점·미용업, 2026-12-16 수집)만이라 전체 가게가 아니야. 🛣 도로와 🚗 차량은 따로 켜고 끌 수 있어 · 차량을 꺼도 도로는 남아. 차량 모양·속도는 도로 등급 기반 추정이고 차량 통행량 실측이 아니야(통행량 미확인). 🚶 사람은 걷는 모양으로 그렸고 성별·세대 구성(학교 앞 아이·부모, 병원 앞 어르신 등)은 장소·시간대 기반 추정이라 실제 인구 구성이 아니야. 움직임은 알아보기 쉽게 8배속이야(사람은 걷는 속도, 차는 그보다 훨씬 빠르게 · 비율은 실제와 비슷하게). 승하차 halo만 실측이야. 🌡️ 거리 활기는 버스·지하철 승하차 실측을 각자 자기 동네 최고 시간=100으로 맞춘 리듬 지수라, 건물 안 사람·구내식당 체류는 안 보여 · 점심에도 활기가 낮으면 실내에 몰렸을 가능성일 뿐 확정 아님. 유령 구간은 최고 대비 18% 미만으로 표시해. 지도 사람 유닛 1개는 시간당 약 100명(승하차 실측 기준)이고, 특별히 적은 곳은 네가 정한 기준 이하일 때 🌫 “여기”로 따로 찍어. 부산 전체 큰길(고속도로~2차로급)은 내장이라 오프라인에서도 보이고, 골목·건물은 확대할 때 OSM에서 그 동네만 불러와 · 실패하면 화면에 표시하고 자동 재시도해. 확대하면 보이는 도로·건물·음식점/병원은 OpenStreetMap 실제 데이터(© OpenStreetMap contributors, ODbL)이고, 구글·네이버 지도는 약관상 저장·DB화가 금지라 안 썼어. 🏙 조감도는 지도를 기울여 보는 표시 방식일 뿐 실제 항공사진이 아니야. 건물 높이는 층수 태그 있는 곳만 실측 기반이고 없으면 기본값 추정이라, 높이가 실제와 다를 수 있어. 개발 시기는 단계 기반 추정이라 확정 일정이 아니야. 매매 판단은 신호만 줄게, 결정은 네 몫이야.</p></div>
+<div class="panel" id="panelNote"><p class="note"><b>v9.6 전국 실데이터 보강 · ⭐ 관심 동네 구독 · 3초 웰컴</b> · 전국 256개 시·군·구에 <b>인구 증감</b>(행안부 주민등록 월간 2026-08~11: 전월·3개월·전년동월 · 2026-11 시군구 256곳 합계 51,064,455명) · <b>아파트 매매·전세 가격지수</b>(한국부동산원 전국주택가격동향조사 2026-11, 2017-11=100 · 시군구 182곳 실측 · 74곳 미수집) · <b>상가업소 상권</b>(소상공인시장진흥공단 상가(상권)정보 2026-09-30 영업 중 전국 2,753,778건 시군구 집계 · 상권업종 대분류 10종 · 전분기 대비 개·폐업은 미수집)을 전국 카드·비교·순위·리포트에 반영했어. 카드의 <b>⭐ 관심 동네 구독</b>(구·동·스팟·전국 시군구 · 최대 5곳 · 이 기기 localStorage kri-favs-v96)을 누르면 <b>요약</b> 맨 위에 <b>⭐ 내 관심 동네 오늘 브리핑</b>(실시간 기온·미세먼지·소통 + 동네별 핵심 지표·인구 증감·개발사업·새 의견 + 원탭 이동)이 생겨. 처음 방문하면 <b>3초 웰컴</b>(🔥 지금 뜨는 곳 · 🇰🇷 전국 비교 · 🧍 내 위치 주변 보기 · 다시 보지 않기)이 한 번 떠.<br><b>v9.5 전국 시·도 → 시·군·구 3단 확장</b> · 지도 도크와 동네·모드의 <b>🇰🇷 전국 보기</b>로 16개 시·도 → 256개 시·군·구 지도·목록·카드를 열어. 부산 구 16곳·김해·양산은 카드의 <b>🏙 부산 초정밀 지도에서 열기</b>로 기존 동·골목 드릴다운에 바로 들어가. <b>순위</b> 탭은 전국 Top/Bottom 10 랭킹, <b>비교</b> 탭은 전국 256개 시·군·구 중 2~4곳(기본 부산 남구·서울 마포구·대구 수성구)을 인구·외국인 비율·국적권·성격으로 비교해. 카드의 <b>📋 의사결정 리포트</b>·<b>📋 공유 카드</b>·<b>#spot=sgg:코드</b> 딥링크도 동작해. GPS가 부산 밖이면 그 시·군·구를 전국 보기로 자동 표시하고 <b>🏙 부산 초정밀 지도로 돌아가기</b> 버튼을 내줘. 수치는 행안부 주민등록(2026-11-30)·법무부 등록외국인(2026-09-30)·행안부 외국인주민(2025-11-01) 실측만 쓰고 보정 추정은 없어. 2026-07-01 개편(전남광주통합특별시 등)으로 <b>16개 시·도·256개 시·군·구 단위</b>(일반구·행정시 포함)이고, 2025-11 표가 개편 전 기준인 인천 4개 구·화성시 4개 구는 외국인주민 미수집이야.<br><b>v9.4 동네 탐험·퀵 추천·공유 카드</b> · 지도 아래 <b>🎖 탐험</b> pill을 누르면 동네 탐험 현황이 열려. 86개 스팟(<b>5대 보행 핫스팟</b> 광안리·전포카페거리·해운대·남포·서면 + <b>특화거리 65곳</b> + <b>구·군 16곳</b>) 반경(핫스팟 220~260m · 특화거리 140m)이나 구 안에 <b>내 아바타</b>(GPS·수동·데모)가 들어오면 <b>🎖 방문 스탬프</b>가 자동으로 찍히고, <b>탐험률(%)·칭호</b>(초보 산책러 → 동네 산책러 → 골목 탐험가 → 동네 달인 → 부산 마스터)가 누적돼(이 기기 localStorage kri-explore-v94). 지도 아래 퀵바 <b>🔥 지금 뜨는 곳 · 💼 창업 입지 · 🏡 살기 매칭 · 🌿 덜 붐비는 산책</b>은 1초 만에 목적별 추천 5곳과 <b>유동·실시간 기온/교통·외국인 성격·특화거리·개발사업</b> 근거를 보여주고, 누르면 그 동네·거리로 날아가 근거 카드를 띄워. 요약 카드의 <b>📋 공유 카드 복사 · 🔗 링크 공유</b>는 <b>#spot=...</b> 딥링크를 만들어(열면 자동으로 그 곳으로 이동·카드 표시). <b>👣 내 발자국 한 줄 남기기</b>로 지금 자리에서 체감 혼잡도(한산/보통/북적)와 한 줄 메모를 바로 남겨.<br><b>v9.3 자동 호출·원격 동기화·내 아바타</b> · 앱이 켜지면 <b>실시간 ITS</b>(도로소통·정체·날씨·주차)와 <b>주간 원격 데이터</b>(GitHub Raw의 refresh_status.json을 먼저 확인해 내장 스냅샷·IndexedDB 캐시보다 최신이면 flow_v6·foreign_v7·refresh_history·refresh_status를 내려받아 IndexedDB에 저장하고 즉시 반영)를 저절로 불러와. Android APK에서는 ITS를 <b>네이티브 프록시</b>로 받아 CORS 없이 성공하고, habitual-congestions가 빈 배열이어도 실패로 보지 않아. 지도 위 내 위치는 <b>게임 캐릭터 '내 아바타'(나 · GPS)</b>로 표시되고 GPS를 실시간 추적하며(부산 밖·오프라인·권한 거부 시 마지막 위치·화면 중심 데모), hudfoot의 <b>🧍 내 위치</b> 버튼으로 내 아바타에게 카메라를 옮기고 주의 탭의 <b>⬆⬇⬅➡ 이동 버튼·📍 지도에 놓기</b>(또는 🧍 내 위치 버튼 길게 누르기 → 지도 탭)로 수동 배치·이동할 수 있어. 상태는 이 주의 탭의 <b>⚡ 자동 데이터 호출</b>에 투명하게 적어.<br><b>v9.2 길 찍기·유동 모델·확대 고정</b> · 길을 누르면 <b>탭한 좌표에서 가장 가까운 도로 조각</b>을 골라(화면 18px 안) 하이라이트·지도 라벨·요약 카드·미니바가 같은 길·같은 수치를 가리켜. 도로명이 없으면 <b>'이름 없는 골목'</b>으로 표기하고 옆길 이름으로 덮지 않아. 승하차 실측 기여점이 0곳이면 숫자를 단정하지 않고 <b>'직접 실측 없음 (생활인구 배경 추정만 존재 · 신뢰도 C)'</b>를 앞세워. 유동 모델은 승하차 직접 배분을 <b>250m 안 모든 도로명(이름별 최근접 · 거리 감쇠 180m · 도로등급 가중)</b>으로 나누고, 상권·목적지 유입은 목적지에서 <b>150m·감쇠 50m</b> 안 도로로만 보내 · 서면역 바로 옆 골목(동천로107번길 등)이 구조적으로 0에 가깝게 깎이던 것을 고쳤어. 카드에 근거 실측점(역·정류장 이름·기여명/시·거리)과 반경 150m 상권 POI 수를 그대로 적어. 확대·축소는 버튼은 화면 중심, 핀치·휠은 손가락·커서 아래 지점을 <b>고정</b>하고(회전·조감 포함), 핀치에서 손가락 하나를 떼도 지도가 튀지 않아.<br><b>v9.1 문맥 정리·건물 보강</b> · 길을 고르면 시트에는 <b>그 길 카드 + 바로 맞닿은 동네</b>만 보여줘. <b>순위</b> 탭은 지금 보는 범위(부산 전체→16개 구 / 구·동·길→그 구의 동 순위·주변 길 유동)에 맞춰 바뀌고, 누르면 그 지역으로 이동해 카드를 열어. 비교·의견·변화 탭은 '지금 보는 대상' 문맥 배너와 함께 현재 구 기준으로 맞춰. 건물은 OSM에 더해 <b>Overture Maps 건물 윤곽</b>을 겹치지 않게 합쳐(부산 134,015채 · OSM 42,411 + Overture 보강 91,604) 수영구 망미동처럼 OSM이 듬성한 동네도 확대하면 건물이 그려져. 상단 HUD 칩과 '🌫 여기' 배너는 겹치지 않게 아래로 분리했어.<br><b>v9.0 인접 생활권·의사결정 리포트</b> · 레이어 <b>🏘 인접 생활권(김해·양산)</b>을 켜면 경남 동부(김해·양산 읍면동 상세 + 창원 5개 구·울산 울주군 시군구 요약) 외국인 성격 지도가 열려. 김해 내외·진영·한림·주촌과 양산 공단·거주지의 등록외국인·외국인주민·근로자 비율·국적권을 실측/보정 추정 배지로 바로 보고, 핀이나 목록을 누르면 카드가 떠. 구·동·도로·인접 카드의 <b>📋 의사결정 리포트</b> 버튼은 지금 모드(장사·창업 / 살기·거주 / 전체)에 맞춰 결론·사람·유동·외국인·변화·현장 의견·가정과 한계를 한 장으로 묶고 <b>📋 리포트 복사 · 💾 .md 저장 · 📤 공유</b>를 지원해(file://·APK 포함).<br><b>v8.0 소통·변화</b> · 의견 탭에서 지도 핀을 누르면 그 지점의 <b>의견 스레드</b>(본문·태그·닉네임·공감·답글·최신순/공감순·주변만 보기)가 열려. 시드(초기 안내)와 사용자 작성 의견은 배지로 구분하고, <b>공유 JSON 엔드포인트(같은 서버 /api/v1/community, 무료·API 키 없음) + 로컬 대기열(outbox) + JSON 내보내기·가져오기 + 공유 링크(#c=)</b>로 기기 간 의견·공감·답글을 합산해. <b>변화</b> 탭에서는 관광·소비 변화(월별·전년비), 상권 개폐업 추이(구·동·업종별), 개발·도시계획 진행 이력, 주간 갱신 스냅샷 diff를 카드로 보여줘.<br><b>v7.0 외국인 성격</b> · 레이어 <b>🌍 외국인 성격</b>을 켜면 구(부산 전체)와 동(확대)마다 우세 성격 핀이 뜨고(🌊 서양권 관광·주재원 / 🏭 동남아·중앙아 이주노동자 / 🎓 유학생·동아시아 / 🏠 결혼·동포 정착 거주 / 🌍 혼합), 구·동·도로 카드에 <b>국적권 4분류(동남아·중앙아 / 중국·동아시아 / 일본 / 서양·미주유럽)</b>과 <b>체류성격(근로자·유학생·거주·관광)</b> 막대, 상권·생활 특징이 붙어. 장사·창업 / 살기·거주 소분류 칩에도 <b>🌍 외국인 성격</b>이 연결돼 있어. 실측(행안부·법무부 시군구·읍면동 표)과 보정 추정(동 국적권·관광)은 배지로 나눠 표시하고, 이 주의 탭 아래 <b>📊 데이터 갱신 상태</b>에서 데이터셋별 마지막 갱신일·성공/실패·주간 주기와 <b>🔄 ITS 실시간 새로고침</b>(온라인 전용, file://은 정적 스냅샷 유지)을 볼 수 있어.<br><b>v6.0 유동인구</b> · 도로를 누르면 <b>시간당 약 N명</b>과 함께 근거를 나눠 보여줘: 🚌🚇 승하차 직접 배분(실측) + 🏬 상권·목적지 유입(POI 9,853·특화거리 65 중력, 보정 추정 B) + 🏖 해수욕장 방문객 배분(광안리·해운대 일별 실측, 해안선 320m, 보정 추정 A/C) + 🏠 생활인구 배경(통신사 표본 43개 동 24h 곡선). 도로 카드 아래 <b>현장 확인</b>에서 가까운 부산 ITS CCTV(355대)·부산안전ON(368곳)·공영주차장(31곳)·교통 스냅샷 링크를 바로 열고, 레이어의 <b>📹 공개 CCTV</b>로 지도 핀을 볼 수 있어. 실측·보정 추정·실시간 링크는 배지로 구분하고 가정값(체류 2.5h·보행 45%·비개장기 0.15·외출 5%)을 그대로 적어.<br><b>v5.0 화면</b> · 폰 화면을 꽉 채우도록 뷰포트(viewport-fit=cover)·100vw·100dvh로 맞췄어. 지도 오른쪽 <b>⛶</b> 버튼은 지도만 전체화면, 시트 머리의 <b>⛶ 전체화면</b>은 정보창을 화면 가득 펼치고(아래로 밀거나 ⤡ 축소를 누르면 반 화면으로 복귀) 동별 통계·순위·비교·의견을 한눈에 읽게 해.<br><b>v4.0 분할 타일</b> · 구군(區郡) 타일 16개를 초기에는 하나도 받지 않고, 확대(zoom 6 이상)하거나 구·동·핀을 고를 때 그 구 타일만 불러와(HTTP는 fetch, file://은 내장 압축 폴백). 메모리에는 최근 4개 구만 유지(LRU). 화면 밖 도로·사람·차량·건물은 그리지 않아(뷰포트 컬링).<br><b>v2.0 안내</b> · 개발사업 385건·도시계획 14건은 지도 레이어의 핀(미확정 회색 점선 · 확정 주황 · 착공 파랑 · 준공 초록 · 도시계획 보라 마름모)으로만 표시하고, 핀을 누르면 그 1건만 상세를 보여줘. 핀 위치는 주소의 동 이름·대상 지역명 기준 근사(좌표 미수집)야.<br>⚠ 솔직히: 지도 색·사람 모양은 <b>실측 유동인구가 아니라</b> 상주인구·종사자·사업체 실데이터(SGIS)로 만든 <b>추정 체류</b>야. 그 추정을 뒷받침하려고 실제 승하차 실측을 점으로 찍었어 · 🚌 버스 정류장 하루 승하차(부산광역시 2023-07-31, 정류장 이름 합산, 좌표 매칭률 물량 기준 96.5%, 매칭 안 된 130곳은 안 찍고 미확인 표시), 🚇 지하철역 평일 하루 승하차(부산교통공사 2026-10 평일 평균, 108역 전부). 기준일이 달라 버스+지하철을 한 숫자로 합치지 않아. 통신사 유동인구·카드 매출·실제 보행량은 미확인이라 화면에도 그렇게 적어. 개·폐업은 행정안전부 지방행정 인허가 3업종(일반음식점·휴게음식점·미용업, 2026-12-16 수집)만이라 전체 가게가 아니야. 🛣 도로와 🚗 차량은 따로 켜고 끌 수 있어 · 차량을 꺼도 도로는 남아. 차량 모양·속도는 도로 등급 기반 추정이고 차량 통행량 실측이 아니야(통행량 미확인). 🚶 사람은 걷는 모양으로 그렸고 성별·세대 구성(학교 앞 아이·부모, 병원 앞 어르신 등)은 장소·시간대 기반 추정이라 실제 인구 구성이 아니야. 움직임은 알아보기 쉽게 8배속이야(사람은 걷는 속도, 차는 그보다 훨씬 빠르게 · 비율은 실제와 비슷하게). 승하차 halo만 실측이야. 🌡️ 거리 활기는 버스·지하철 승하차 실측을 각자 자기 동네 최고 시간=100으로 맞춘 리듬 지수라, 건물 안 사람·구내식당 체류는 안 보여 · 점심에도 활기가 낮으면 실내에 몰렸을 가능성일 뿐 확정 아님. 사람 적은 시간 구간은 가장 붐비는 시간 대비 18% 미만으로 표시해요. 지도 사람 유닛 1개는 시간당 약 100명(승하차 실측 기준)이고, 특별히 적은 곳은 네가 정한 기준 이하일 때 🌫 “여기”로 따로 찍어. 부산 전체 큰길(고속도로~2차로급)은 내장이라 오프라인에서도 보이고, 골목·건물은 확대할 때 OSM에서 그 동네만 불러와 · 실패하면 화면에 표시하고 자동 재시도해. 확대하면 보이는 도로·건물·음식점/병원은 OpenStreetMap 실제 데이터(© OpenStreetMap contributors, ODbL)이고, 구글·네이버 지도는 약관상 저장·DB화가 금지라 안 썼어. 🏙 조감도는 지도를 기울여 보는 표시 방식일 뿐 실제 항공사진이 아니야. 건물 높이는 층수 태그 있는 곳만 실측 기반이고 없으면 기본값 추정이라, 높이가 실제와 다를 수 있어. 개발 시기는 단계 기반 추정이라 확정 일정이 아니야. 매매 판단은 신호만 줄게, 결정은 네 몫이야.</p></div>
 <div class="panel" id="panelOpinion"><div id="opinionBox"></div></div></section>
 <script>
 /* ---- stages.js (8단계 단일 정의, 복사 그대로) ---- */
@@ -3487,7 +3486,7 @@ function applyTilt(skipDraw){const m=document.getElementById('map'),w=document.g
  tilt=tiltAngle>0;
  if(m){m.classList.toggle('tilt',tilt);m.style.transform='';m.style.setProperty('--invK',(1/Math.max(.4,tiltK())).toFixed(3));m.style.setProperty('--invB',(-bearing)+'deg')} if(!skipDraw)scheduleDraw()
  if(w)w.classList.toggle('tiltbg',tilt);
- if(b){b.classList.toggle('on',tilt);b.textContent=tiltAngle==0?'🛰항공':'🏙조감'+tiltAngle+'°'}
+ if(b){b.classList.toggle('on',tilt);b.textContent=tiltAngle==0?'🛰위에서 보기':'🏙기울여 보기 '+tiltAngle+'°'}
  const nd=document.getElementById('needle');if(nd)nd.style.transform=`rotate(${-bearing}deg)`}
 function toggleTilt(){tiltAngle=tiltAngle==40?55:tiltAngle==55?0:40;applyTilt()} // draw는 applyTilt의 scheduleDraw 한 번만 // 네이버 조감도처럼 기울기 단계 전환 (데이터는 OSM, 방식만 참고)
 function rotateMap(d){bearing=((bearing+d+540)%360)-180;applyTilt()}
@@ -3563,17 +3562,17 @@ function regionVital(r){
  return _vitalCache[r.name]={idx,busH,metH,peakH,ghost,has:parts.length>0};
 }
 function vitalGrade(v){ // 자기 동네 최고 시간 대비 %
- return v<18?['🌫','유령 구간']:v<35?['🍃','한산']:v<60?['🚶','보통']:v<85?['🔥','붐빔']:['🌋','최고조']}
+ return v<18?['🌫','사람 적은 시간 구간']:v<35?['🍃','한산']:v<60?['🚶','보통']:v<85?['🔥','붐빔']:['🌋','최고조']}
 function vitalColor(v){return v<18?'#5b7a99':v<35?'#3f9e8f':v<60?'#f5c542':v<85?'#ff8a3d':'#ff4d3d'}
 function densityGrade(d){ // 화면 안 시간당 승하차 / km² · 절대 밀도 (줌이 깊을수록 같은 동네도 높게 읽힌다)
- return d<300?['🌫','유령 구간']:d<1000?['🍃','한산']:d<3000?['🚶','보통']:d<8000?['🔥','붐빔']:['🌋','폭발']}
+ return d<300?['🌫','사람 적은 시간 구간']:d<1000?['🍃','한산']:d<3000?['🚶','보통']:d<8000?['🔥','붐빔']:['🌋','폭발']}
 function ghostText(g){return g.length?g.map(([a,b])=>a==b?a+'시':a+'–'+b+'시').join(' · '):'없음'}
 function renderVital(){
  const strip=document.getElementById('vitalStrip'),head=document.getElementById('vitalHead');
  if(!strip||!head)return;
  const r=R.find(x=>x.name==sel)||R[0],v=regionVital(r),cur=v.idx[hour],[ic,lab]=vitalGrade(cur);
  head.innerHTML=v.has
-  ?`<span><b>${r.name}</b> 역·정류장 이용 · ${hour}시 ${ic} <b>${lab}</b> (가장 붐비는 ${v.peakH}시 대비 ${Math.round(cur)}% · 승하차 기준)</span><span>🌫 유령 ${ghostText(v.ghost)}</span>`
+  ?`<span><b>${r.name}</b> 역·정류장 이용 · ${hour}시 ${ic} <b>${lab}</b> (가장 붐비는 ${v.peakH}시 대비 ${Math.round(cur)}% · 승하차 기준)</span><span>🌫 사람 적은 시간 ${ghostText(v.ghost)}</span>`
   :`<span><b>${r.name}</b> 역·정류장 이용 미확인 · 승하차 실측 없음</span>`;
  strip.innerHTML=v.idx.map((x,h)=>`<span class="vbar ${h==hour?'cur':''}" title="${h}시 역·정류장 이용 ${Math.round(x)}% · ${vitalGrade(x)[1]}" style="height:${Math.max(7,x)}%;background:${vitalColor(x)}"></span>`).join('');
 }
@@ -3594,7 +3593,7 @@ function vitalHTML(r){
  const indoor=wp>=.8&&lunch<70
   ?`<br><span class="warn">종사자가 상주보다 많은데 점심 거리 활기는 최고 대비 ${Math.round(lunch)}%야. 구내식당·건물 안에 몰려 거리로 안 나올 가능성이 있어 · 승하차 실측만으론 확정 못 해(미확인).</span>`:'';
  return `<h3>🌡️ 시간대 거리 활기 <span style="color:#7a8b97;font-weight:400">(승하차 실측 리듬, 최고 ${v.peakH}시=100)</span></h3>
- <p class="sig">${hour}시 ${ic} <b>${lab}</b> · 최고 대비 ${Math.round(cur)}% · 점심 12시 ${Math.round(lunch)}% · 🌫 유령 구간 ${ghostText(v.ghost)}${indoor}<br>
+ <p class="sig">${hour}시 ${ic} <b>${lab}</b> · 최고 대비 ${Math.round(cur)}% · 점심 12시 ${Math.round(lunch)}% · 🌫 사람 적은 시간 ${ghostText(v.ghost)}${indoor}<br>
  <small style="color:#7a8b97">버스(2023-07-31 시간대 구간)·지하철(2026-10 시간별)을 각자 최고=100으로 맞춰 평균낸 지수야. 건물 안 체류·실제 보행량은 미확인.</small></p>`;
 }
 function pickEvidence(kind,i){evSel={kind,i};const p=flowPts()[kind][i];
@@ -5777,7 +5776,7 @@ document.addEventListener('pointerup',function(e){
   if(sbEl) foot.appendChild(sbEl);
   if(attr){
     attr.innerHTML='<span id="attrFull">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL)</span>'
-      +'<span id="attrShort" hidden>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a></span>';
+      +'<span id="attrShort" hidden>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">오픈스트리트맵</a></span>';
     foot.appendChild(attr);
   }
   mw.appendChild(foot);
@@ -5786,7 +5785,7 @@ document.addEventListener('pointerup',function(e){
   var zcEl=document.querySelector('.zoomctl');
   var zcMore=null;
   if(zcEl){
-    zcMore=document.createElement('button'); zcMore.id='zcMoreBtn'; zcMore.type='button'; zcMore.setAttribute('aria-label','지도 도구 더보기'); zcMore.setAttribute('aria-expanded','false'); zcMore.title='조감·회전·전체화면'; zcMore.textContent='지도 도구';
+    zcMore=document.createElement('button'); zcMore.id='zcMoreBtn'; zcMore.type='button'; zcMore.setAttribute('aria-label','지도 도구 더보기'); zcMore.setAttribute('aria-expanded','false'); zcMore.title='기울여 보기·지도 돌리기·전체화면'; zcMore.textContent='지도 도구';
     var zcClose=document.createElement('button'); zcClose.id='zcCloseBtn'; zcClose.type='button'; zcClose.setAttribute('aria-label','지도 도구 닫기'); zcClose.title='닫기'; zcClose.textContent='✕';
     zcEl.appendChild(zcMore); zcEl.appendChild(zcClose);
     zcEl.addEventListener('click', function(e){
@@ -9437,7 +9436,7 @@ document.addEventListener('pointerup',function(e){
 })();
 
 
-/* ---- KRI v19.0 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
+/* ---- KRI v19.2 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
 /* ===== KRI Domain · util.js (순수 유틸 · I/O 없음) =====
    v97~v103 여러 파일에 흩어져 있던 문자열 정규화 · 숫자 포맷 · pad2 · UTF-8 base64url · 키드 메모이제이션을
    한 곳에 모은 순수 함수 모음. DOM · fetch · 저장소 · 브리지 접근 없음. */
@@ -14940,7 +14939,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
 });
 
 
-/* ---- KRI v19.0 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
+/* ---- KRI v19.2 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
 /* ===== KRI Services · storage_service.js =====
    브라우저 저장소 어댑터 · localStorage(kri-*) + IndexedDB(kri-v93-sync) 읽기/쓰기 추상화.
    도메인 규칙은 담지 않고 저장/읽기만 한다. window.KRIServices.storage 로 노출. */
@@ -16664,7 +16663,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
   // 1) 탐험 패널 (시트 탭 '탐험')
   // =====================================================================
   var exFilter = 'hotspot';
-  var exFilterLabel = {hotspot:'🎯 핫스팟', street:'🛍 특화거리', gu:'🏙 구·군'};
+  var exFilterLabel = {hotspot:'🎯 인기 장소', street:'🛍 특화거리', gu:'🏙 구·군'};
 
   function ensureExploreTab(){
     try{
@@ -16693,7 +16692,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
     var txt = gname;
     if(nr){ txt += (nr.inside ? ' · ' + nr.spot.name + ' 반경 안 (약 ' + fmtDist(nr.dist) + ')' : ' · 가장 가까운 장소 ' + nr.spot.name + ' (약 ' + fmtDist(nr.dist) + ')'); }
     var here = spotsHere(+st.lon, +st.lat);
-    if(here.length){ txt += ' · 지금 자리 스팟: ' + here.map(function(s){ return s.name; }).join(', '); }
+    if(here.length){ txt += ' · 지금 있는 장소: ' + here.map(function(s){ return s.name; }).join(', '); }
     return txt;
   }
 
@@ -16704,7 +16703,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
       if(sp.kind === 'gu'){ dd = (guAt(+st.lon, +st.lat) === sp.code) ? '지금 이 구' : ''; }
       else { dd = '약 ' + fmtDist(dst(+st.lon, +st.lat, sp.lon, sp.lat)); }
     }
-    var sub = sp.kind === 'hotspot' ? ('5대 핫스팟 · ' + (sp.type || '') + (sp.desc ? ' · ' + sp.desc : ''))
+    var sub = sp.kind === 'hotspot' ? ('인기 장소 5곳 · ' + (sp.type || '') + (sp.desc ? ' · ' + sp.desc : ''))
       : sp.kind === 'street' ? ('특화거리 · ' + (sp.type_ko || sp.type || '') + ' · 시설 ' + fmtN(sp.poi || 0) + '곳')
       : ('구·군 · 대표 ' + (sp.rep_dong || '') + ' · 특화거리 ' + fmtN((SPOTS_KIND.street.filter(function(x){ return x.gu_code === sp.code; })).length) + '곳');
     return '<button class="v94spotrow' + (done ? ' done' : '') + '" type="button" data-v94spot="' + escq(sp.id) + '" data-done="' + (done ? '1' : '0') + '" onclick="kriExploreV94.flyToSpot(\'' + escq(sp.id) + '\')">'
@@ -16729,17 +16728,17 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
       + '<h3>🎖 동네 탐험 <span class="v94lvlb">' + lv.icon + ' ' + escq(lv.title) + '</span></h3>'
       + '<div class="v94prog" data-v94="progress" data-pct="' + s.pct + '" data-visited="' + s.visited + '"><div class="v94pbar"><i style="width:' + Math.min(100, s.pct) + '%"></i></div><b>스탬프 모으기</b><span>' + s.pct + '%</span></div>'
       + '<p class="sig" style="margin:4px 0 6px">' + escq(nx) + '</p>'
-      + '<div class="v94cnts" data-v94="counts"><span>🎯 핫스팟 <b>' + s.byKind.hotspot.n + '/' + s.byKind.hotspot.total + '</b></span><span>🛍 특화거리 <b>' + s.byKind.street.n + '/' + s.byKind.street.total + '</b></span><span>🏙 구·군 <b>' + s.byKind.gu.n + '/' + s.byKind.gu.total + '</b></span></div>'
+      + '<div class="v94cnts" data-v94="counts"><span>🎯 인기 장소 <b>' + s.byKind.hotspot.n + '/' + s.byKind.hotspot.total + '</b></span><span>🛍 특화거리 <b>' + s.byKind.street.n + '/' + s.byKind.street.total + '</b></span><span>🏙 구·군 <b>' + s.byKind.gu.n + '/' + s.byKind.gu.total + '</b></span></div>'
       + '<p class="sig v94here" data-v94="hereline">📍 지금 자리: ' + escq(hereText()) + '</p>'
       + '<div class="oprow v94expbtns">' + stampBtn
       + '<button id="v94FootBtn" class="opbtn v94sbtn2" type="button" data-v94="footbtn" onclick="kriExploreV94.openFootprint()">👣 내 발자국 한 줄 남기기</button></div>'
-      + '<div class="v94kchips" role="group" aria-label="스팟 분류">'
+      + '<div class="v94kchips" role="group" aria-label="장소 분류">'
       + ['hotspot','street','gu'].map(function(k){ return '<button type="button" class="v94kbtn' + (exFilter === k ? ' on' : '') + '" data-v94k="' + k + '" aria-pressed="' + (exFilter === k ? 'true' : 'false') + '" onclick="kriExploreV94.setExploreFilter(\'' + k + '\')">' + exFilterLabel[k] + ' ' + s.byKind[k].n + '/' + s.byKind[k].total + '</button>'; }).join('')
       + '</div>'
       + '<div class="v94slist" data-v94="spotlist">' + rows + '</div>'
       + '<div class="oprow"><button id="v94ExpShareBtn" class="opbtn v94sbtn2" type="button" data-v94="expshare" onclick="kriExploreV94.shareExplore()">📤 탐험 성적 카드 공유</button></div>'
       + '<p class="v94msg" id="v94ExploreMsg"></p>'
-      + '<p class="sig">스탬프는 내 아바타(GPS·수동 놓기·이동 버튼·데모)가 스팟 반경(핫스팟 220~260m · 특화거리 140m)이나 구 안에 들어오면 자동으로 찍혀요. 기록은 이 기기에만 저장돼요. 5대 핫스팟 = 광안리·전포카페거리·해운대·남포·서면. 특화거리 = OSM 상권 65곳 · 구·군 = 16곳.</p>'
+      + '<p class="sig">스탬프는 내 위치가 장소 가까이(인기 장소 220~260m 안 · 특화거리 140m 안)나 구 안에 들어오면 자동으로 찍혀요. 기록은 이 기기에만 저장돼요. 인기 장소 5곳 = 광안리·전포카페거리·해운대·남포·서면. 특화거리 65곳 · 구·군 16곳과 함께 모두 86곳이에요.</p>'
       + '</div>';
     box.innerHTML = h;
   }
@@ -18537,9 +18536,9 @@ const KRI_KOREA_V95={"version":"9.5.0","generated":"2026-12-21","meta":{"version
       var txt, btn = '';
       if(hi.sgg && SGG5[hi.sgg]){
         var r = SGG5[hi.sgg];
-        if(r.busan_code){ txt = '🌏 전국 위치 인식: 현재 <b>' + escq(r.full) + '</b> (부산 안) · 부산 상세 탐험 스팟 기준'; }
+        if(r.busan_code){ txt = '🌏 지금 위치: <b>' + escq(r.full) + '</b> (부산 안) · 부산 탐험 장소 기준'; }
         else {
-          txt = '🌏 전국 위치 인식: 현재 <b>' + escq(r.full) + '</b> (부산 밖 · 부산 86개 탐험 스팟 밖)';
+          txt = '🌏 지금 위치: <b>' + escq(r.full) + '</b> (부산 밖 · 부산 탐험 장소 86곳 밖)';
           btn = '<button type="button" data-v95="explorego" onclick="kriKoreaV95.enterNation({sgg:\'' + r.code5 + '\', openSheet:true})">🇰🇷 전국 보기에서 이 동네 통계 보기</button>';
         }
       } else if(hi.lon != null){
@@ -18934,7 +18933,7 @@ const KRI_KOREA_V96={"version":"9.6.0","generated":"2026-12-21","meta":{"version
     var s = liveStats();
     var parts = [];
     parts.push('🌡 기온 ' + (s.temp != null ? (s.temp + '℃') : '미확인'));
-    parts.push('미세먼지 ' + (s.pm10 != null ? (s.pm10 + (s.pm_text ? (' ' + s.pm_text) : '')) : '미확인'));
+    parts.push('미세먼지 ' + (s.pm10 != null ? (s.pm10 + '㎍/㎥' + (s.pm_text ? (' ' + s.pm_text) : '')) : '미확인'));
     parts.push('🚗 도로 소통 ' + fmtN(s.sections) + '구간 · 정체 ' + fmtN(s.congestions) + '곳');
     parts.push((s.live ? '실시간 정보' : '날씨·도로 모두 저장된 값이라 지금과 다를 수 있어요') + (s.at ? (' · 기준 ' + s.at) : ''));
     return parts.join(' · ');
@@ -19544,14 +19543,14 @@ const KRI_DONGS_V97={"version":"9.7.0","generated":"2026-12-21","source":"data/v
     var fix = gpsFix();
     if(!fix){
       setAuthMsg('실제 이 동네 안에서 위치가 잡혀야 인증할 수 있어요 · 지금은 위치가 꺼져 있거나 예시 위치예요', 'warn');
-      refreshTops(); toast97('🏠 실제 해당 동네 안에서 GPS가 잡혀야 인증 가능');
+      refreshTops(); toast97('🏠 이 동네 안에서 위치가 잡혀야 인증할 수 있어요');
       window._v97Auth = {ok:false, reason:'no-gps', at:clockTxt()};
       return false;
     }
     var place = resolvePlace(fix);
     if(!place){
-      setAuthMsg('실제 해당 동네 안에서 GPS가 잡혀야 인증 가능 · GPS 위치가 부산 244개 동·전국 256개 시·군·구 밖이야', 'warn');
-      refreshTops(); toast97('🏠 실제 해당 동네 안에서 GPS가 잡혀야 인증 가능');
+      setAuthMsg('이 동네 안에서 위치가 잡혀야 인증할 수 있어요 · 지금 위치가 부산 동네와 전국 시·군·구 밖에 있어요', 'warn');
+      refreshTops(); toast97('🏠 이 동네 안에서 위치가 잡혀야 인증할 수 있어요');
       window._v97Auth = {ok:false, reason:'out-of-range', at:clockTxt()};
       return false;
     }
@@ -19956,7 +19955,7 @@ const KRI_DONGS_V97={"version":"9.7.0","generated":"2026-12-21","source":"data/v
   function coreMetrics(t){
     var out = {flow:{main:'미확인', sub:''}, live:{main:'미확인', sub:''}, feat:{main:'', sub:''}};
     var ls = liveNow();
-    out.live.main = (ls.temp != null ? ('기온 ' + ls.temp + '℃') : '기온 미확인') + ' · ' + (ls.pm10 != null ? ('미세먼지 ' + ls.pm10 + (ls.pm_text ? (' ' + ls.pm_text) : '')) : '미세먼지 미확인');
+    out.live.main = (ls.temp != null ? ('기온 ' + ls.temp + '℃') : '기온 미확인') + ' · ' + (ls.pm10 != null ? ('미세먼지 ' + ls.pm10 + '㎍/㎥' + (ls.pm_text ? (' ' + ls.pm_text) : '')) : '미세먼지 미확인');
     out.live.sub = '🚗 도로 소통 ' + fmtN(ls.sections) + '구간 · 정체 ' + fmtN(ls.congestions) + '곳 · ' + (ls.live ? '실시간 정보' : '날씨·도로 모두 저장된 값이라 지금과 다를 수 있어요') + (ls.at ? (' · 기준 ' + ls.at) : '');
     try{
       if(!t){
@@ -20479,7 +20478,7 @@ const KRI_DONGS_V97={"version":"9.7.0","generated":"2026-12-21","source":"data/v
   function TL98(){ try{ return (window.KRIDomain && window.KRIDomain.trafficLight) || null; }catch(e){ return null; } }
   function ST98(){ try{ return (window.KRIServices && window.KRIServices.storage) || null; }catch(e){ return null; } }
   var CONG_ICON = (TL98() && TL98().CONG_ICON) || {'한산':'😌', '보통':'🙂', '북적':'🔥'};
-  var RANK_FILTERS = [['all', '전체'], ['spot', '스팟'], ['dong', '동네']];
+  var RANK_FILTERS = [['all', '전체'], ['spot', '장소'], ['dong', '동네']];
   var RANK_LIMIT = 10;
 
   function $(id){ return document.getElementById(id); }
@@ -20716,7 +20715,7 @@ const KRI_DONGS_V97={"version":"9.7.0","generated":"2026-12-21","source":"data/v
     return store;
   }
   function unitSub(u){
-    if(u.type === 'spot') return (u.gu || '부산') + ' · ' + (u.kind === 'hotspot' ? '5대 핫스팟' : '특화거리');
+    if(u.type === 'spot') return (u.gu || '부산') + ' · ' + (u.kind === 'hotspot' ? '인기 장소 5곳' : '특화거리');
     if(u.type === 'dong') return '부산 동 · ' + (u.gu || '');
     return '전국 시·군·구' + (u.gu ? (' · ' + u.gu) : '');
   }
@@ -20818,7 +20817,7 @@ const KRI_DONGS_V97={"version":"9.7.0","generated":"2026-12-21","source":"data/v
     var list = rankList(_rankFilter).slice(0, RANK_LIMIT);
     var h = '<section class="v98rk" data-v98="rankcard">'
       + '<h3>⭐ 단골·체감 랭킹 <small>단골 수 · 인증 수 · 최근 체감 혼잡도</small></h3>'
-      + '<p class="v98rksig">이 기기 저장(⭐ 단골·🏠 동네 인증)과 공유 의견(⭐ 단골 팁·👣 발자국)을 합친 순위야 · 서버 집계 아님</p>'
+      + '<p class="v98rksig">이 기기 저장(⭐ 단골·🏠 동네 인증)과 공유 의견(⭐ 단골 팁·👣 발자국)을 합친 순위예요 · 서버에서 모은 값이 아니에요</p>'
       + '<div class="v98rkc" role="group" aria-label="랭킹 분류">'
       + RANK_FILTERS.map(function(f){
           var on = _rankFilter === f[0];
@@ -20828,7 +20827,7 @@ const KRI_DONGS_V97={"version":"9.7.0","generated":"2026-12-21","source":"data/v
       + (list.length
           ? '<div class="v98rkl" data-v98="ranklist">' + list.map(rankRowHTML).join('') + '</div>'
           : '<p class="v98rke" data-v98="rankempty">아직 단골·체감 데이터가 없어요 · 🏠 동네 인증 후 ⭐ 단골 팁을 남기면 여기 순위에 올라와요</p>')
-      + '<p class="v98rkn">최근 체감 = 가장 최근 ⭐ 단골 팁이나 👣 발자국에 남긴 혼잡도(한산/보통/북적) · 누르면 그 동네·스팟으로 이동</p>'
+      + '<p class="v98rkn">최근 체감 = 가장 최근 ⭐ 단골 팁이나 👣 발자국에 남긴 혼잡도(한산/보통/북적) · 누르면 그 동네·장소로 이동해요</p>'
       + '</section>';
     return h;
   }
@@ -29418,7 +29417,7 @@ var qrcode = function() {
       + '<button type="button" class="v107-fchip" id="v107SortNew" data-v107="sortnew" aria-pressed="false">🆕 최신순</button>'
       + '</div>'
       + '<div id="v107Feed" class="v107feed"></div>'
-      + '<p class="v107note">💬 글은 이 동네 사람들의 수다·제보·질문·투표예요. ⚡ 1초 신호등과 유동·CCTV는 말을 검증하는 근거로만 붙고, 정확해요 👍 / 실제랑 달라요 👎 와 질문 해결 채택으로 신뢰 점수를 계산해. 🌱 안내 예시 글은 첫 화면 안내용이라 인플루언서 순위에서 빠져. 광장 서버와 자동으로 주고받아요(연결이 안 되면 이 기기에 저장했다가 나중에 보내요).</p>';
+      + '<p class="v107note">💬 글은 이 동네 사람들의 수다·제보·질문·투표예요. 방문 신호와 오가는 사람 추정은 글 내용을 살펴보는 근거로만 붙고, 정확해요 👍 / 실제랑 달라요 👎 와 질문 해결 채택으로 신뢰 점수를 계산해요. 🌱 안내 예시 글은 첫 화면 안내용이라 인기 이웃 순위에서 빠져요. 글은 자동으로 주고받아요(연결이 안 되면 이 기기에 저장했다가 나중에 보내요).</p>';
   }
 
   function mountPlaza(){
@@ -29654,7 +29653,7 @@ var qrcode = function() {
     el.innerHTML = '<span class="v107-pl-name">📍 ' + escq(nameTxt) + '</span>'
       + (roadName ? '<span class="v107-bdg dong" data-v107="roadplace">🛣 이 길 한마디</span>' : '')
       + '<span class="v107-bdg ' + (place.verified ? 'auth' : 'dong') + '">' + (place.verified ? '🏠 동네 인증됨' : ('📍 ' + escq(srcTxt))) + '</span>'
-      + '<button type="button" id="v107FieldBtn" class="v107-field' + (fieldOn ? ' on' : '') + '" data-v107="field" aria-pressed="' + (fieldOn ? 'true' : 'false') + '" title="현재 위치가 이 동네 ' + (PT() ? PT().FIELD_RADIUS_M : 300) + 'm 안일 때만 현장 발도장">📍 현장' + (allowed ? '' : ' · 위치 밖') + '</button>';
+      + '<button type="button" id="v107FieldBtn" class="v107-field' + (fieldOn ? ' on' : '') + '" data-v107="field" aria-pressed="' + (fieldOn ? 'true' : 'false') + '" title="지금 위치가 이 동네 ' + (PT() ? PT().FIELD_RADIUS_M : 300) + 'm 안일 때만 현장 글로 표시돼요">📍 현장 글' + (allowed ? '' : ' · 지금 동네 밖') + '</button>';
   }
 
   function dongCounts(){
@@ -29676,14 +29675,16 @@ var qrcode = function() {
       me ? (me.score + ':' + me.rate.text + ':' + me.grade.id + ':' + me.posts) : 'none', dongs.join(',')].join('|');
     if (sig === _dongSig && box.getAttribute('data-dong') === dong && box.firstChild) return;
     _dongSig = sig; box.setAttribute('data-dong', dong);
-    var h = '<div class="v107t-h"><b>👑 ' + escq(dong) + ' 인플루언서 TOP 3</b><span>이웃이 정확하다고 한 글 기준</span></div>';
+    var h = '<div class="v107t-h"><b>👑 ' + escq(dong) + ' 인기 이웃 3명</b><span>이웃이 정확하다고 한 글 기준</span></div>';
     h += '<div class="v107t-chips">' + dongs.map(function(d){ return '<button type="button" class="v107-dchip' + (d === dong ? ' on' : '') + '" data-v107="dongpick" data-dong="' + escq(d) + '">' + escq(d) + '</button>'; }).join('') + '</div>';
     if (!top.length && !me){
-      box.innerHTML = '<div class="v107t-h"><b>👑 ' + escq(dong) + ' 인플루언서 TOP 3</b></div><p class="v107t-empty">아직 인플루언서가 없어요 · 첫 수다를 올리면 여기 올라와요.</p>';
+      box.classList.add('v107t-isempty');
+      box.innerHTML = '<div class="v107t-slim"><b>👑 ' + escq(dong) + ' 인기 이웃 3명</b><span class="v107t-empty">아직 없어요</span></div>';
       return;
     }
+    box.classList.remove('v107t-isempty');
     if (!top.length){
-      h += '<p class="v107t-empty">아직 ' + escq(dong) + ' 인플루언서가 없어요 · 첫 수다를 올리면 여기 👑 동네 1등으로 올라와요.</p>';
+      h += '<p class="v107t-empty">아직 ' + escq(dong) + ' 인기 이웃이 없어요 · 첫 수다를 올리면 여기 👑 동네 1등으로 올라와요.</p>';
     } else {
       top.forEach(function(a, i){
         var crownOk = !!(i === 0 && a.crownEligible !== false);
@@ -29980,7 +29981,7 @@ var qrcode = function() {
       btn.setAttribute('data-v107', 'bubble'); btn.setAttribute('data-post', p.id); btn.setAttribute('data-kind', p.type); btn.setAttribute('data-ai', pAi ? '1' : '0');
       try{ if (document.body && document.body.classList.contains('v111-ui')) btn.setAttribute('data-touch-exempt', 'bubble-hit-44'); }catch(e0){}
       btn.setAttribute('data-dong', p.dong || ''); btn.setAttribute('data-rep', c.rep ? '1' : '0');
-      btn.setAttribute('aria-label', (pAi ? '🤖 AI 동네지기 말풍선 · ' : (c.crownOk ? '대표 인플루언서 말풍선 · ' : '동네 수다 말풍선 · ')) + info.label + ' · ' + p.text);
+      btn.setAttribute('aria-label', (pAi ? '🤖 AI 동네지기 말풍선 · ' : (c.crownOk ? '인기 이웃 말풍선 · ' : '동네 수다 말풍선 · ')) + info.label + ' · ' + p.text);
       btn.title = (pAi ? '🤖 AI 동네지기 · ' : (c.crownOk ? '👑 ' : '')) + info.icon + ' ' + p.text + ' · ' + ((p.gu || '') + ' ' + (p.dong || '')).trim();
       btn.innerHTML = '<span class="v107-b-ico">' + info.icon + '</span>' + (pAi ? '<span class="v107-b-ai" aria-hidden="true">🤖</span>' : '') + '<span class="v107-b-txt">' + escq(bubbleText(p)) + '</span>' + (c.crownOk ? '<span class="v107-b-crown">👑</span>' : '');
       btn.style.left = '0px'; btn.style.top = '0px'; btn.style.visibility = 'hidden';
@@ -30065,22 +30066,11 @@ var qrcode = function() {
     // 동네 상세(#v4DongDetail) 바로 위 · 카드 맨 위 권위 블록들(h2·상단바) 아래
     if (det && det.parentNode === card) card.insertBefore(el, det); else card.insertBefore(el, card.firstChild);
     el.setAttribute('data-sig', sig);
-    var h = '<div class="v107dp-h"><b>💬 ' + escq(dong) + ' 수다 광장</b><span>대표 · TOP 3</span></div>';
-    if (repPost && rep && rep.author){
-      var dpCrownOk = repCrownOk(rep);
-      h += '<div class="v107dp-rep" data-v107="dongrep" data-post="' + escq(repPost.id) + '">'
-        + '<div class="v107dp-rh"><span class="v107-bdg crown' + (dpCrownOk ? '' : ' plain') + '">' + (dpCrownOk ? ('👑 동네 1등 ' + escq(rep.author.name)) : ('📌 대표 글 ' + escq(rep.author.name))) + '</span><span class="v107dp-rr">' + escq(rep.author.rate.text + ' · ' + rep.author.grade.icon + ' ' + rep.author.grade.label) + '</span></div>'
-        + '<p class="v107dp-rt">' + escq((pt.typeInfo(repPost.type) || {icon:'💬'}).icon + ' ' + repPost.text) + '</p>'
-        + '<div class="v107dp-rm">👍 ' + rst.accurate + ' · 👎 ' + rst.mismatch + ' · 💬 ' + rst.replies + ' · ⚡ ' + escq((signalForPost(repPost).short || '')) + '</div></div>';
-    } else if (top.length){
-      h += '<p class="v107dp-empty">아직 👑 동네 1등은 없어요 · 🌿(8점) 또는 평가 2표부터 대표가 돼요.</p>';
-    } else {
-      h += '<p class="v107dp-empty">아직 ' + escq(dong) + ' 인플루언서가 없어요 · 첫 수다로 👑 동네 1등이 되어보세요.</p>';
-    }
-    if (top.length){
-      h += '<div class="v107dp-top">' + top.map(function(a, i){ return '<span class="v107dp-ti">' + ((i === 0 && a.crownEligible !== false) ? '👑 1위' : ((i + 1) + '위')) + ' ' + escq(a.name) + ' · ' + escq(a.rate.text) + '</span>'; }).join('') + '</div>';
-    }
-    h += '<button type="button" class="v107dp-btn" data-v107="openplaza">💬 ' + escq(dong) + ' 광장 열기 · 글 ' + dposts.length + '개</button>';
+    // D11·D15: 동네 카드 최상단은 한 줄 슬림 바만 (대표 글·TOP3 상세는 광장에서)
+    var h = '<button type="button" class="v107dp-bar" data-v107="openplaza" aria-label="' + escq(dong) + ' 수다 광장 열기 · 글 ' + dposts.length + '개">'
+      + '<span class="v107dp-bar-t">💬 ' + escq(dong) + ' 수다 광장 · 글 ' + dposts.length + '개</span>'
+      + (repPost && rep && rep.author ? '<span class="v107dp-bar-r">' + (repCrownOk(rep) ? '👑 ' : '📌 ') + escq(rep.author.name) + '</span>' : '')
+      + '<span class="v107dp-bar-go" aria-hidden="true">›</span></button>';
     el.innerHTML = h;
     window._v107DongPlaza = {dong: dong, gu: gu, sig: sig, repPost: repPost ? repPost.id : '', top: top.map(function(a){ return {name:a.name, rank:a.rank, score:a.score, rate:a.rate.text}; }), at:clockTxt()};
   }
@@ -30182,10 +30172,10 @@ var qrcode = function() {
     try{
       var pn = $('panelNote'); if (!pn || pn.querySelector('[data-v107="note"]')) return;
       var el = document.createElement('p'); el.className = 'note'; el.setAttribute('data-v107', 'note');
-      el.innerHTML = '<b>v10.7 💬 동네 수다 광장 · 👑 신뢰 기반 동네 인플루언서</b> · 지도 위에 동네별 최신·인기 수다·질문 <b>말풍선</b>이 떠 있고, <b>광장</b> 탭에서 '
+      el.innerHTML = '<b>v10.7 💬 동네 수다 광장 · 👑 신뢰 기반 동네 인기 이웃</b> · 지도 위에 동네별 최신·인기 수다·질문 <b>말풍선</b>이 떠 있고, <b>광장</b> 탭에서 '
         + '<b>💬 한 줄 수다·제보 / ❓ 동네 질문 / 🗳️ 찬반·선택 투표</b>를 10초 만에 올려. 글은 서버와 자동으로 맞춰지고(연결이 안 되면 이 기기에 저장했다가 나중에 보내요), '
         + '<b>🏠 동네 인증</b>·<b>📍 현장</b> 글은 더 믿을 만하게 봐요. 단순 조회·댓글 수가 아니라 <b>정확해요 👍</b> vs <b>실제랑 달라요 👎</b> 비율과 <b>질문 해결 채택</b>으로 '
-        + '<b>동네별 인플루언서 TOP 3</b>(👑 동네 1등 · 신뢰 XX%)를 매기고, 대표 인플루언서의 글은 동네 카드 맨 위와 지도 말풍선 상단에 노출돼. '
+        + '<b>동네별 인기 이웃 3명</b>(👑 동네 1등 · 신뢰 XX%)을 매기고, 대표 인기 이웃의 글은 동네 카드 맨 위와 지도 말풍선 상단에 노출돼. '
         + '말풍선·제보 카드의 <b>⚡ 1초 신호등</b>과 <b>🗺 유동·CCTV 근거</b>로 그 동네 유동·CCTV를 바로 확인할 수 있어. 새 저장소는 kri-plaza-cache-v107 · kri-plaza-queue-v107 · kri-plaza-device-v107야.';
       if (pn.firstChild) pn.insertBefore(el, pn.firstChild); else pn.appendChild(el);
       _noteDone = true;
@@ -30540,6 +30530,11 @@ var qrcode = function() {
 
   function renderInfluBtn(){
     var box = $('v107Top3'); if (!box) return;
+    // D15: 인플루언서 0명이면 공유할 카드가 없어 버튼을 두지 않는다 (빈 위젯 축소)
+    if (box.classList.contains('v107t-isempty') || box.querySelector('.v107t-empty')){
+      var old = $('v108InfluBtn'); if (old && old.parentNode) old.parentNode.removeChild(old);
+      return;
+    }
     var dong = box.getAttribute('data-dong') || '';
     if (!dong){ try{ dong = V7().state().topDong || ''; }catch(e){} }
     if (!dong) return;
@@ -30550,7 +30545,7 @@ var qrcode = function() {
       box.appendChild(b);
     }
     b.setAttribute('data-dong', dong);
-    var t = '🖼 ' + dong + ' 인플루언서 카드 공유';
+    var t = '🖼 ' + dong + ' 인기 이웃 카드 공유';
     if (b.textContent !== t) b.textContent = t;
   }
 
@@ -30781,7 +30776,7 @@ var qrcode = function() {
       T('동네 참여자 ' + (spec.count || 0) + '명 · 정확해요·채택·현장 가중치 기준 · 동네 안에서만 매김', X, 280, F('600', 22), '#9fc6df', 'left', RW);
       var rows = spec.top || [];
       if (!rows.length){
-        T('아직 ' + (spec.dong || '') + ' 인플루언서가 없어요', X, 372, F('800', 36), '#ffffff', 'left', RW);
+        T('아직 ' + (spec.dong || '') + ' 인기 이웃이 없어요', X, 372, F('800', 36), '#ffffff', 'left', RW);
         T('첫 수다를 올리면 여기 👑 동네 1등으로 올라와요.', X, 424, F('600', 24), '#dbe9f5', 'left', RW);
       }
       for (var ri = 0; ri < rows.length; ri++){
@@ -30826,7 +30821,7 @@ var qrcode = function() {
     var ll = wrapTxt(c, sh, spec.link, colW, 3);
     ll.forEach(function(ln, li){ T(ln, X, 1076 + li * 22, F('500', 16), '#8fb4d0', 'left'); });
     T('📷 카메라로 찍으면 이 글이 바로 열려', X, 1164, F('700', 20), '#ffe9a6', 'left', colW);
-    T('#plaza= 딥링크 · ' + (spec.type === 'influencer' ? '동네 인플루언서' : '동네 광장 글'), X, 1198, F('800', 19), '#f5c542', 'left', colW);
+    T('#plaza= 딥링크 · ' + (spec.type === 'influencer' ? '동네 인기 이웃' : '동네 광장 글'), X, 1198, F('800', 19), '#f5c542', 'left', colW);
     T('KRI · 우리동네 인사이트 · 동네 광장', X, 1232, F('700', 18), '#8fb4d0', 'left', colW);
 
     var ex = sh ? sh.exportCanvas(cv) : null;
@@ -36796,7 +36791,7 @@ const KRI_BOT_ROUTES_V114={"version":114,"generatedAt":"2026-12-23","source":"da
       h += '<p class="v119pf-note" data-v119="ainote">🤖 AI 동네지기 · 랭킹·신뢰 가중치 제외 (질문·길 제보에 함께 참여해요)</p>';
     } else {
       h += '<p class="v119pf-rank" data-v119="rank">'
-        + (d.rank ? (escq(d.rank.dong + ' 인플루언서 ' + d.rank.rank + '위 / ' + d.rank.total + '명') + (d.rank.inTop3 ? ' · 👑 TOP 3' : '') + ' · 점수 ' + d.score)
+        + (d.rank ? (escq(d.rank.dong + ' 인기 이웃 ' + d.rank.rank + '위 / ' + d.rank.total + '명') + (d.rank.inTop3 ? ' · 👑 인기 이웃 3명' : '') + ' · 점수 ' + d.score)
                  : ('신뢰 점수 ' + d.score + ' · ' + escq(d.grade.label)))
         + '</p>';
     }
@@ -36923,8 +36918,8 @@ const KRI_BOT_ROUTES_V114={"version":114,"generatedAt":"2026-12-23","source":"da
     bar.setAttribute('data-dong', data.dong || '');
     UI.bestSig = sig; UI.bestData = data;
     var n = data.items.length;
-    var h = '<button type="button" class="v119best-h" data-v119="besttoggle" aria-expanded="' + (UI.bestOpen ? 'true' : 'false') + '" aria-label="이번 주 동네 베스트 3선 ' + (UI.bestOpen ? '접기' : '펼치기') + '">'
-      + '<span class="v119best-t">🏆 이번 주 동네 베스트 3선</span>'
+    var h = '<button type="button" class="v119best-h" data-v119="besttoggle" aria-expanded="' + (UI.bestOpen ? 'true' : 'false') + '" aria-label="이번 주 동네 인기 글 3개 ' + (UI.bestOpen ? '접기' : '펼치기') + '">'
+      + '<span class="v119best-t">🏆 이번 주 동네 인기 글 3개</span>'
       + '<small class="v119best-s">' + (n ? (escq(data.dong) + ' · 공감·신뢰 점수 상위 ' + n + '건') : (escq(data.dong) + ' · 아직 이번 주 반응 좋은 글이 없어요')) + '</small>'
       + '<span class="v119best-cv" aria-hidden="true">' + (UI.bestOpen ? '▴' : '▾') + '</span></button>';
     if (UI.bestOpen && n){
@@ -40205,13 +40200,13 @@ const KRI_WALKS_V126={"version":"12.6.0","generated":"2026-12-26","source":"Open
     var WALKS = getWalks(); var total = (WALKS && WALKS.items) ? WALKS.items.length : 0;
     var h = '<div class="v128ex-h">'
       + '<b class="v128ex-t">🌿 ' + escq(dong) + ' 오늘의 산책</b>'
-      + '<button type="button" class="v128ex-all" data-v128="allwalks" aria-label="산책길 ' + total + '곳 전체 보기">전체 ' + total + '곳 ›</button>'
+      + '<button type="button" class="v128ex-all" data-v128="allwalks" aria-label="주요 길 ' + total + '곳 전체 보기">주요 길 전체 ' + total + '곳 ›</button>'
       + '</div>'
       + '<p class="v128ex-s">' + (near.length
           ? ('지금 자리에서 2km 안에 있는 주요 길 ' + near.length + '곳 · 누르면 지도에 그 길을 그려요')
           : '가까운 곳부터 찾았어요') + '</p>'
       + '<div class="v128ex-list" role="group" aria-label="2km 안에 있는 산책길">';
-    if (!near.length) h += '<p class="v128ex-empty" data-v128="nowalk">근처 2km 안에 주요 산책길이 없어요. 위 전체 ' + total + '곳 › 버튼에서 전체 주요 길을 볼 수 있어요.</p>';
+    if (!near.length) h += '<p class="v128ex-empty" data-v128="nowalk">근처 2km 안에 주요 산책길이 없어요. 위 주요 길 전체 ' + total + '곳 › 버튼에서 전체 주요 길을 볼 수 있어요.</p>';
     near.forEach(function(x){
       var w = x.w;
       var meta = [w.gu, w.dong].filter(Boolean).join(' · ') + ' · ' + w.type + ((w.length_text && w.length_text !== '구간') ? (' · 길 길이 약 ' + w.length_text) : '');
@@ -40226,7 +40221,7 @@ const KRI_WALKS_V126={"version":"12.6.0","generated":"2026-12-26","source":"Open
       var gname = '';
       try{ gname = guName(window.kriExploreV94 && kriExploreV94.guAt ? kriExploreV94.guAt(+av.lon, +av.lat) : ''); }catch(e){}
       hereTxt = gname;
-      if (nr && nr.spot) hereTxt += (gname ? ' · ' : '') + (nr.inside ? '' : '가장 가까운 곳 ') + nr.spot.name + (nr.dist != null ? ' (' + fmtDist(Math.max(0, nr.inside ? 0 : nr.dist)) + ')' : '');
+      if (nr && nr.spot) hereTxt += (gname ? ' · ' : '') + (nr.inside ? '' : '가장 가까운 스탬프 장소 ') + nr.spot.name + (nr.dist != null ? ' (' + fmtDist(Math.max(0, nr.inside ? 0 : nr.dist)) + ')' : '');
     }
     h += '<div class="v128ex-now">'
       + '<span class="v128ex-here" data-v128="here">📍 지금 자리: ' + escq(hereTxt) + '</span>'
@@ -40270,11 +40265,12 @@ const KRI_WALKS_V126={"version":"12.6.0","generated":"2026-12-26","source":"Open
   // 2) 수다 탭 · 인플루언서 3단계 가이드(#v128InfGuide) · TOP 3 가 비었을 때만
   // ---------------------------------------------------------------------
   function guideHTML(dong){
-    return '<div class="v128ig-h"><b>🏅 ' + escq(dong) + ' 인플루언서가 되는 3단계</b><span>아직 1등 자리가 비어 있어요</span></div>'
+    return '<summary class="v128ig-sum">🏅 인기 이웃이 되는 3단계 안내 보기 ▾</summary>'
+      + '<div class="v128ig-h"><b>🏅 ' + escq(dong) + ' 인기 이웃이 되는 3단계</b><span>아직 1등 자리가 비어 있어요</span></div>'
       + '<ol class="v128ig-steps">'
       + '<li><b>1</b><span>✍️ 한 줄 수다·질문 남기기</span></li>'
       + '<li><b>2</b><span>👍 이웃이 정확해요를 누르면 신뢰 점수가 올라요</span></li>'
-      + '<li><b>3</b><span>👑 현장 글·동네 인증 글이 모이면 동네 TOP 3에 올라요</span></li>'
+      + '<li><b>3</b><span>👑 현장 글·동네 인증 글이 모이면 인기 이웃 3명에 올라요</span></li>'
       + '</ol>'
       + '<button type="button" class="v128ig-cta" data-v128="firstsay">✍️ ' + escq(dong) + ' 첫 한마디 남기기</button>';
   }
@@ -40291,13 +40287,14 @@ const KRI_WALKS_V126={"version":"12.6.0","generated":"2026-12-26","source":"Open
     var dong = '';
     try{ var pl = place(); dong = (pl && pl.dong) || ''; }catch(e){}
     if (!dong){
-      var m = txt(box.querySelector('.v107t-h b')).match(/^👑\s*(.+?)\s*인플루언서/);
+      var m = txt(box.querySelector('.v107t-h b')).match(/^👑\s*(.+?)\s*인기 이웃/);
       if (m && m[1]) dong = m[1];
     }
     if (!dong) dong = '우리 동네';
     if (g && g.parentNode === box && g.getAttribute('data-sig') === dong) return;
+    if (g && g.tagName !== 'DETAILS'){ if (g.parentNode) g.parentNode.removeChild(g); g = null; }
     if (!g){
-      g = document.createElement('div'); g.id = 'v128InfGuide'; g.className = 'v128ig';
+      g = document.createElement('details'); g.id = 'v128InfGuide'; g.className = 'v128ig';
       g.setAttribute('data-v128', 'infguide');
     }
     g.setAttribute('data-sig', dong);
@@ -47285,7 +47282,7 @@ window.kriLocalV131={version:'13.1.0',placeName:placeName,run:run};
    leg.id='v174Legend';
    leg.setAttribute('role','note');
    /* v18.6: 범례 3줄이 첫 화면 지도를 크게 가려 기본은 한 줄 단추로 접고, 누르면 펼친다 */
-   leg.innerHTML='<button type="button" id="v174LegendBtn" aria-expanded="false" style="all:unset;cursor:pointer;font:inherit;color:inherit;padding:4px 2px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">범례 ▾</button>'+
+   leg.innerHTML='<button type="button" id="v174LegendBtn" aria-expanded="false" style="all:unset;cursor:pointer;font:inherit;color:inherit;padding:4px 2px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">범례 · 주황 숫자=의견 수 ▾</button>'+
      '<div id="v174LegendDetail" hidden><span style="color:#ff8f00">●</span> 주황 점 = 개발사업 (구 가운데 표시, 실제 위치 아님)<br>'+
      '등급 = 면적당 붐빔(추정) · 배수 = 사는 사람 대비(배수가 없으면 사는 사람만큼)<br>'+
      '💬 말풍선 = 주민·AI 글 · <span style="color:#ffb35c">●</span> 주황 원 숫자 = 의견 수</div>';
@@ -47295,33 +47292,18 @@ window.kriLocalV131={version:'13.1.0',placeName:placeName,run:run};
    leg.addEventListener('click',function(){
     var d=$('v174LegendDetail'),b=$('v174LegendBtn');if(!d||!b)return;
     var open=d.hidden;d.hidden=!open;
-    b.textContent=open?'범례 ▴':'범례 ▾';b.setAttribute('aria-expanded',open?'true':'false');
+    b.textContent=open?'범례 · 주황 숫자=의견 수 ▴':'범례 · 주황 숫자=의견 수 ▾';b.setAttribute('aria-expanded',open?'true':'false');
    });
    document.body.appendChild(leg);
   }
   if(leg.style.display==='none')leg.style.display='';
  }
 
- /* 5) 시간대 패널 내부 말 → 사람 말 */
- function fixText(node){
-  var t=node.nodeValue,orig=t;
-  t=t.replace(/유령\s/g,'사람 적은 시간 ');
-  t=t.replace(/적은 곳 기준 · 이 화면 시간당/g,'사람 적은 곳 표시 기준 · 시간당');
-  t=t.replace(/명 이하이면 지도에 [“"]여기[”"]라고 찍어줘/g,'명 이하인 곳을 지도에 표시해요');
-  if(t!==orig)node.nodeValue=t;
- }
+ /* 5) 시간대 패널 내부 말은 v19.2에서 원본(v2/base-v14.html)을 고쳐
+       문구 재작성(walker)을 제거했다. */
  function fix(){
   ensureRequired();
   ensureLegend();
-  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
-   acceptNode:function(n){
-    var p=n.parentNode;if(!p)return NodeFilter.FILTER_REJECT;
-    var tag=(p.tagName||'').toLowerCase();
-    if(tag==='script'||tag==='style')return NodeFilter.FILTER_REJECT;
-    return n.nodeValue?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
-   }});
-  var nodes=[],n;while((n=walker.nextNode()))nodes.push(n);
-  nodes.forEach(fixText);
  }
  var fixing=false;
  var mo=new MutationObserver(function(){
