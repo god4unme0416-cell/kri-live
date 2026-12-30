@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1419"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v18.7</title>
+<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v18.9</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:#0f1419;color:#eef2f5}
 header{padding:10px 14px 4px}h1{font-size:20px;margin:0}.sub{display:none}
@@ -1214,8 +1214,8 @@ body.v95-nation #v95Nation{display:flex}
 /* 📊 세부 통계 더보기 아코디언 (기본 접힘 · 데이터 100% 보존: DOM 그대로, CSS로만 접는다) */
 .v97morebtn{display:block;width:100%;min-height:46px;min-width:44px;margin:2px 0 0;padding:6px 10px;border-radius:11px;border:1px solid #13315c;background:#13315c;color:#fff;font-size:14px;font-weight:800;text-align:center}
 .v97morebtn[aria-expanded="true"]{background:#fff;color:#13315c}
-.v97more{overflow:hidden;max-height:0;opacity:0;margin:0;padding:0;pointer-events:none}
-.v97more[data-open="1"]{max-height:none;opacity:1;margin:8px 0 0;padding:8px 0 0;border-top:2px solid #cfdde6;pointer-events:auto}
+.v97more{display:none}
+.v97more[data-open="1"]{display:block;margin:8px 0 0;padding:8px 0 0;border-top:2px solid #cfdde6}
 
 /* 의견 목록: 🏠 동네 인증 / ⭐ 단골 배지 글 강조 */
 .opcard.v97-emph{border-color:#c9971c;box-shadow:inset 4px 0 0 #b45309}
@@ -4687,19 +4687,19 @@ function card(){
   mine.forEach(p=>{const g=stageGroup(p.stage); if(cnt[g]!==undefined)cnt[g]++});
   const day=r.pop*.58+r.workers, night=r.pop*.98+r.workers*.01, drop=Math.round((day-night)/day*100);
   const wp=(r.workers/r.pop).toFixed(2);
-  let live = drop>25?`낮엔 ${fmt(day)}명쯤 있다가 밤엔 ${fmt(night)}명으로 빠져 · <b>밤에 ${drop}% 비는 곳</b>이야. 장사는 낮, 주거는 조심해서 봐야 해.`
-    : drop>8?`낮 ${fmt(day)}명 → 밤 ${fmt(night)}명. 밤에 ${drop}% 빠져서 저녁 상권은 약해질 수 있어.`
-    : `낮 ${fmt(day)}명, 밤 ${fmt(night)}명으로 비슷해. <b>밤에도 사람이 사는 동네</b>야.`;
+  let live = drop>25?`낮에는 ${fmt(day)}명쯤 있다가 밤에는 ${fmt(night)}명으로 빠져요 · <b>밤에 ${drop}% 비는 곳</b>이에요. 장사는 낮, 주거는 조심해서 보세요.`
+    : drop>8?`낮 ${fmt(day)}명 → 밤 ${fmt(night)}명. 밤에 ${drop}% 빠져서 저녁 상권은 약해질 수 있어요.`
+    : `낮 ${fmt(day)}명, 밤 ${fmt(night)}명으로 비슷해요. <b>밤에도 사람이 사는 동네</b>예요.`;
   let judge=[];
-  judge.push(parseFloat(r.avg_age)>=49?`평균 ${r.avg_age}세로 고령 쪽 · 젊은 유입 신호는 개발·신축에서 찾아야 해.`:`평균 ${r.avg_age}세로 부산에선 젊은 편이야.`);
-  judge.push(r.business_per_1000>130?`인구 1천명당 사업체 ${r.business_per_1000}개로 상권이 두꺼워. 대신 경쟁도 그만큼 세.`:`인구 1천명당 사업체 ${r.business_per_1000}개 · 상권보다 주거 성격이 강해.`);
-  judge.push((cnt.confirmed+cnt.construction)>=8?`확정·착공 사업이 ${cnt.confirmed+cnt.construction}곳이라 동네 얼굴이 바뀔 가능성이 커. 이주·공사 소음도 같이 와.`:`확정·착공 사업은 ${cnt.confirmed+cnt.construction}곳이라 큰 변화는 천천히 와.`);
+  judge.push(parseFloat(r.avg_age)>=49?`평균 ${r.avg_age}세로 고령 쪽이에요 · 젊은 유입 신호는 개발·신축에서 찾으세요.`:`평균 ${r.avg_age}세로 부산에서는 젊은 편이에요.`);
+  judge.push(r.business_per_1000>130?`사람 1,000명당 사업체 약 ${Math.round(r.business_per_1000)}곳으로 상권이 두꺼워요. 대신 경쟁도 그만큼 세요.`:`사람 1,000명당 사업체 약 ${Math.round(r.business_per_1000)}곳 · 상권보다 주거 성격이 강해요.`);
+  judge.push((cnt.confirmed+cnt.construction)>=8?`확정·착공 사업이 ${cnt.confirmed+cnt.construction}곳이라 동네 얼굴이 바뀔 가능성이 커요. 이주·공사 소음도 같이 와요.`:`확정·착공 사업은 ${cnt.confirmed+cnt.construction}곳이라 큰 변화는 천천히 와요.`);
   document.getElementById('card').innerHTML=v3ModeTop(r)+screenJudgeHTML()+((typeof v91HideGuCard==='function'&&v91HideGuCard())?'':`
   <h2>${r.name}</h2><div class="one">${character(r)}. ${live}</div>
   <div class="grid">
    <div class="box"><small>${hour}시 추정 체류</small><b>${fmt(presence(r))}명</b></div>
    <div class="box"><small>사는 사람 / 일하는 사람</small><b>${fmt(r.pop)} / ${fmt(r.workers)}</b></div>
-   <div class="box"><small>종사자÷상주</small><b>${wp}배</b></div>
+   <div class="box"><small>일하는 사람</small><b>사는 사람의 ${wp}배</b></div>
   </div>
   ${vitalHTML(r)}
   ${(()=>{const mix=window._ageMix;if(!mix)return'';
@@ -4716,17 +4716,17 @@ function card(){
    ${row(hour+'시 추정 체류',x=>fmt(presence(x))+'명')}${row('낮 체류',x=>fmt(x.pop*.58+x.workers)+'명')}${row('밤 체류',x=>fmt(x.pop*.98+x.workers*.01)+'명')}
    ${row('밤 낙폭',dropOf)}${row('사는/일하는 사람',x=>fmt(x.pop)+'/'+fmt(x.workers))}${row('사업체/1천명',x=>x.business_per_1000)}
    ${row('확정·착공 개발',x=>soonOf(x)+'곳')}${row('평균연령',x=>x.avg_age+'세')}</table>`})():''}
-  <h3>🏗 개발사업 ${mine.length}건 <span style="color:#7a8b97;font-weight:400">(지도 핀을 누르면 그 1건만 보여줘)</span></h3>
+  <h3>🏗 개발사업 ${mine.length}건 <span style="color:#7a8b97;font-weight:400">(지도 표시를 누르면 그 1건만 보여요)</span></h3>
   <div class="tl"><div class="g-un"><b>${cnt.unconfirmed}</b>미확정<br>계획·행정절차</div><div class="g-cf"><b>${cnt.confirmed}</b>확정<br>구역지정·사업시행인가</div><div class="g-co"><b>${cnt.construction}</b>착공</div><div class="g-dn"><b>${cnt.completed}</b>준공<br>입주 포함</div></div>
-  <p class="sig">${mine.length?`레이어 「🧩 레이어 → 🏗 개발사업(385)」을 켜면 이 구 사업 ${mine.length}곳이 단계 색 핀(미확정 회색 점선 · 확정 주황 · 착공 파랑 · 준공 초록)으로 떠. 핀을 누르면 그 사업 1건의 단계·공고일/확인일·공식 문서를 여기에 보여줘.`:'이 구는 수집된 정비사업 기록이 없어(미확인). 실제로 없는지 수집 누락인지 단정하지 않아.'}</p>
-  <p class="sig">📋 도시계획 ${V2DATA.plans.length}건은 「📋 도시계획(14)」 레이어의 보라 마름모(대상 지역명 기준 근사 위치) · 누르면 그 1건만 상세. 최근 도시계획 심의 ${V2DATA.simui.items.length}건 스냅샷 내장(${esc(V2DATA.simui.updated||'')}).</p>
+  <p class="sig">${mine.length?`지도 도구에서 「🏗 개발사업(385)」을 켜면 이 구 사업 ${mine.length}곳이 단계 색 표시(미확정 회색 점선 · 확정 주황 · 착공 파랑 · 준공 초록)로 떠요. 표시를 누르면 그 사업 1건의 단계·공고일/확인일·공식 문서를 여기에 보여요.`:'이 구는 모은 정비사업 기록이 없어요(미확인). 실제로 없는지, 아직 못 모은 것인지 단정하지 않아요.'}</p>
+  <p class="sig">📋 도시계획 ${V2DATA.plans.length}건은 「📋 도시계획(14)」의 보라 마름모로 표시돼요(대상 지역명 기준 대략 위치) · 누르면 그 1건만 자세히 보여요. 최근 도시계획 심의 ${V2DATA.simui.items.length}건 저장본 기준(${esc(V2DATA.simui.updated||'')}).</p>
   ${landmarkChips(r)}
   ${evidenceHTML(r)}
   ${shopHTML(r)}
-  <h3>스스로 판단할 신호</h3><p class="sig">${judge.join('<br>')}<br><span class="warn">반대 신호도 같이 봐: 개발이 많으면 기대와 함께 분담금·이주·공실 위험도 커져.</span></p>
-  <div class="ask"><p>💬 <b>${r.name}, 사는 사람이 답해줘</b><br>데이터가 못 보는 건 동네 사람이 알아. 목적별로 눌러줘.</p>
+  <h3>스스로 판단할 신호</h3><p class="sig">${judge.join('<br>')}<br><span class="warn">반대 신호도 같이 보세요: 개발이 많으면 기대와 함께 분담금·이주·공실 위험도 커져요.</span></p>
+  <div class="ask"><p>💬 <b>${r.name}, 사는 분이 답해 주세요</b><br>자료가 못 보는 건 동네 사람이 알아요. 목적별로 눌러 주세요.</p>
   <div class="qbtns">${OPINION_Q.map(q=>`<button onclick="opinionVote('${r.name}','${q[0]}')">${q[1]}<br><small>${opinionCount(r.name,q[0])}표</small></button>`).join('')}</div>
-  <textarea id="tip" rows="2" placeholder="이 거리, 이 골목 아는 거 적어줘 (이 폰에만 저장되는 시안)"></textarea>
+  <textarea id="tip" rows="2" placeholder="이 거리, 이 골목 아는 것을 적어 주세요 (이 기기에만 저장돼요)"></textarea>
   <div class="vote" style="margin-top:8px"><button onclick="saveTip('${r.name}')">제보 남기기</button><button onclick="openOpinion()">의견 모아보기</button></div>
   <p id="tips" style="font-size:13px;color:#c8d6e0"></p></div>`);
   const t2=document.getElementById('tip');if(t2&&tipVal)t2.value=tipVal;
@@ -4786,7 +4786,7 @@ function renderComparePanel(){
     h+=`<div class="cmpmeta">${sel.map(r=>{const rk=natPopRank(r); return `<span><b>${esc(r.name)}</b> 기준 ${esc(r.as_of||'미확인')} · ${esc(r.source||'미확인')}${rk?' · 전국 인구순위 '+rk+'위/256':''}</span>`}).join('')}</div>`;
     const asof=[...new Set(sel.map(r=>r.as_of||'미확인'))];
     const srcs=[...new Set(sel.map(r=>r.source||'미확인'))];
-    if(asof.length>1||srcs.length>1) h+=`<p class="cmpwarn">⚠ 기준연도(기준일)·출처 불일치: ${asof.map(esc).join(' / ')} · 지표 해석할 때 시점 차이를 감안해.</p>`;
+    if(asof.length>1||srcs.length>1) h+=`<p class="cmpwarn">⚠ 자료 날짜와 출처가 서로 다름: ${asof.map(esc).join(' / ')} · 지표 해석할 때 시점 차이를 감안해.</p>`;
     CMP_METRICS.forEach(m=>{
       const vals=sel.map(r=>{const v=m.get(r); return (v===null||v===undefined||!isFinite(v))?null:+v});
       if(vals.every(v=>v===null))return;
@@ -4936,7 +4936,7 @@ function setBigCat(c){
 }
 function allCardHTML(r,ch){
  return `<div class="ev v3all" id="v3AllBlock"><h3>🌐 전체 모드 <span class="v3sub">(한눈에 요약)</span></h3>
- <p class="sig" style="margin:0">목적을 고르면 지도 레이어와 이 시트가 바뀌어. <b>🏪 장사·창업</b>은 업종 구성·특화거리·개·폐업·관광/카드 추이, <b>🏡 살기·거주</b>는 용도지역·6대 살기 점수·동별 점수·개발 핀을 보여줘.</p>
+ <p class="sig" style="margin:0">목적을 고르면 지도 표시와 이 화면이 바뀌어요. <b>🏪 장사·창업</b>은 업종 구성·특화거리·개·폐업·관광/카드 추이를, <b>🏡 살기·거주</b>는 땅 쓰임·6대 살기 점수·동별 점수·개발 표시를 보여요.</p>
  <div class="oprow"><button class="opbtn primary" onclick="setBigCat('biz')">🏪 장사·창업 보기</button><button class="opbtn primary" onclick="setBigCat('living')">🏡 살기·거주 보기</button></div></div>`;
 }
 function donutSVG(mix){
@@ -9426,7 +9426,7 @@ document.addEventListener('pointerup',function(e){
 })();
 
 
-/* ---- KRI v18.7 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
+/* ---- KRI v18.9 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
 /* ===== KRI Domain · util.js (순수 유틸 · I/O 없음) =====
    v97~v103 여러 파일에 흩어져 있던 문자열 정규화 · 숫자 포맷 · pad2 · UTF-8 base64url · 키드 메모이제이션을
    한 곳에 모은 순수 함수 모음. DOM · fetch · 저장소 · 브리지 접근 없음. */
@@ -9826,7 +9826,7 @@ document.addEventListener('pointerup',function(e){
   var CONG_ICON = (TL && TL.CONG_ICON) || {'한산':'😌', '보통':'🙂', '북적':'🔥'};
   // 6대 비교 지표 라벨 · 기준 1줄 (v10.2 정의 그대로 · v104 도메인 상수로 통합)
   var ROW_DEFS = [
-    { k:'signal',   label:'⚡ 1초 신호등', basis:'유동 보정 추정 + ITS 교통 + 단골 체감 (v9.9 공식 · 낮을수록 여유)' },
+    { k:'signal',   label:'방문 신호', basis:'오가는 사람 추정 + 도로 소통 + 단골 체감 (낮을수록 여유)' },
     { k:'flow',     label:'🚶 지금 유동 · 👥 인구', basis:'현재 시각(슬라이더) 기준 · 부산 동·스팟·구는 4층 유동 모델 보정 추정 · 전국 시군구는 행안부 주민등록(2026-11-30) 실측' },
     { k:'living',   label:'🏡 살기 점수 · 🏠 아파트 가격지수', basis:'부산 동·스팟은 살기 점수(244개 동 상대, 100점) · 구·전국 시군구는 한국부동산원 아파트 매매가격지수(2026-11, 2017-11=100)' },
     { k:'commerce', label:'🏪 상가업소 · 상권', basis:'구·시군구는 소상공인 상가(상권)정보(2026-09-30) 상가업소 수 · 동은 동 전체 시설(POI)+인허가 3업종 개업/폐업 · 스팟은 반경 시설' },
@@ -10894,7 +10894,7 @@ document.addEventListener('pointerup',function(e){
       diffs = last.diffs.map(function(df){
         var def = defs[df.key] || {};
         var unit = clean(df.unit || def.unit || '');
-        var label = clean(df.label || def.label || df.key);
+        var label = clean(df.label || def.label || df.key).replace(/^ITS /, '도로 ');
         var prev = numOrNull(df.prev), cur = numOrNull(df.cur);
         var delta = numOrNull(df.delta);
         if (delta === null && prev !== null && cur !== null) delta = fix(cur - prev, 2);
@@ -10920,7 +10920,7 @@ document.addEventListener('pointerup',function(e){
     if (diffs.length) body = diffs.map(function(d){ return d.text; }).join(' · ');
     else if (first) body = '첫 스냅샷 · 비교할 직전 기록 없음';
     else body = '수치 변동 없음';
-    var text = '🏙 부산 주간 갱신 ' + (at || '기준일 없음') + ' · ' + body + (ds ? (' · 데이터셋 변경 ' + ds + '개') : '');
+    var text = '🏙 부산 주간 갱신 ' + (at || '기준일 없음') + ' · ' + body + (ds ? (' · 바뀐 자료 ' + ds + '개') : '');
     return {hasHistory:true, at:at, week:weekKey(at), lines:diffs, datasets:ds, changed:(+last.changed || 0), entries:entries.length,
       first:first, status:clean(last.status) || 'ok', failed:(+last.failed || 0), text:text};
   }
@@ -12742,7 +12742,7 @@ document.addEventListener('pointerup',function(e){
     {id: 'trust', icon: '🏅', label: '신뢰·인기순'}
   ];
   var MISSION_KEY = 'kri-plaza-mission-v109';
-  var MISSION_TEXT = '✨ 첫 동네 한 줄 남기고 🌱→🌿 승급하기';
+  var MISSION_TEXT = '✨ 첫 동네 한 줄 남기고 등급 올리기';
   var MISSION_DONE_TEXT = '🎉 첫 동네 한 줄 완료 · 🌱 동네 새내기 시작!';
   var HELP_TEXT = '🤝 도움 주기';
   var HELP_MINE_TEXT = '⏳ 답변 기다리는 중';
@@ -14929,7 +14929,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
 });
 
 
-/* ---- KRI v18.7 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
+/* ---- KRI v18.9 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
 /* ===== KRI Services · storage_service.js =====
    브라우저 저장소 어댑터 · localStorage(kri-*) + IndexedDB(kri-v93-sync) 읽기/쓰기 추상화.
    도메인 규칙은 담지 않고 저장/읽기만 한다. window.KRIServices.storage 로 노출. */
@@ -16716,7 +16716,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
     var rows = list.map(spotRowHTML).join('');
     var h = '<div class="ev v94exp" data-v94="explore">'
       + '<h3>🎖 동네 탐험 <span class="v94lvlb">' + lv.icon + ' ' + escq(lv.title) + '</span></h3>'
-      + '<div class="v94prog" data-v94="progress" data-pct="' + s.pct + '" data-visited="' + s.visited + '"><div class="v94pbar"><i style="width:' + Math.min(100, s.pct) + '%"></i></div><b>탐험률 ' + s.pct + '%</b><span>' + s.visited + ' / ' + s.total + '곳</span></div>'
+      + '<div class="v94prog" data-v94="progress" data-pct="' + s.pct + '" data-visited="' + s.visited + '"><div class="v94pbar"><i style="width:' + Math.min(100, s.pct) + '%"></i></div><b>스탬프 모으기</b><span>' + s.pct + '%</span></div>'
       + '<p class="sig" style="margin:4px 0 6px">' + escq(nx) + '</p>'
       + '<div class="v94cnts" data-v94="counts"><span>🎯 핫스팟 <b>' + s.byKind.hotspot.n + '/' + s.byKind.hotspot.total + '</b></span><span>🛍 특화거리 <b>' + s.byKind.street.n + '/' + s.byKind.street.total + '</b></span><span>🏙 구·군 <b>' + s.byKind.gu.n + '/' + s.byKind.gu.total + '</b></span></div>'
       + '<p class="sig v94here" data-v94="hereline">📍 지금 자리: ' + escq(hereText()) + '</p>'
@@ -18925,7 +18925,7 @@ const KRI_KOREA_V96={"version":"9.6.0","generated":"2026-12-21","meta":{"version
     parts.push('🌡 기온 ' + (s.temp != null ? (s.temp + '℃') : '미확인'));
     parts.push('미세먼지 ' + (s.pm10 != null ? (s.pm10 + (s.pm_text ? (' ' + s.pm_text) : '')) : '미확인'));
     parts.push('🚗 도로 소통 ' + fmtN(s.sections) + '구간 · 정체 ' + fmtN(s.congestions) + '곳');
-    parts.push((s.live ? '실시간 ITS' : '내장 스냅샷') + (s.at ? (' ' + s.at) : ''));
+    parts.push((s.live ? '실시간 도로 정보' : '저장된 값 기준') + (s.at ? (' ' + s.at) : ''));
     return parts.join(' · ');
   }
 
@@ -18981,12 +18981,12 @@ const KRI_KOREA_V96={"version":"9.6.0","generated":"2026-12-21","meta":{"version
       var r = k === 'sgg' ? kriByCode5(it.code5) : (it.code5 ? kriByCode5(it.code5) : sggOfBusanGu(it.gu || it.name));
       if(r){
         var pc = r.pop_chg, ho = r.house, cm = r.commerce;
-        var seg1 = '👥 인구 <b>' + fmtN(r.pop) + '명</b> · 고령화 ' + num(r.age65_pct, 1) + '% · 등록외국인 ' + num(r.reg_pct, 2) + '%';
+        var seg1 = '👥 인구 <b>' + fmtN(r.pop) + '명</b>(주민등록) · 고령화 ' + num(r.age65_pct, 1) + '% · 등록외국인 ' + num(r.reg_pct, 2) + '%';
         var seg2 = '';
-        if(pc) seg2 = '📈 전월 <b class="' + (pc.mom.diff >= 0 ? 'up' : 'down') + '">' + sgn(pc.mom.diff) + '명(' + sgnPct(pc.mom.pct) + ')</b> · 3개월 ' + sgn(pc.q.diff) + '명 · 전년동월 ' + (pc.yoy ? (sgn(pc.yoy.diff) + '명') : '미수집');
+        if(pc) seg2 = '📈 인구 전월보다 <b class="' + (pc.mom.diff >= 0 ? 'up' : 'down') + '">' + sgn(pc.mom.diff) + '명(' + sgnPct(pc.mom.pct) + ')</b> · 3개월 ' + sgn(pc.q.diff) + '명 · 전년동월 ' + (pc.yoy ? (sgn(pc.yoy.diff) + '명') : '미수집');
         out.l1 = seg1 + (seg2 ? ('<br>' + seg2) : '');
         var seg3 = [];
-        if(ho) seg3.push('🏠 아파트 매매 ' + num(ho.sale_idx, 2) + '(' + sgnPct(ho.sale_mom_pct) + ' 전월) · 전세 ' + num(ho.jeonse_idx, 2) + '(' + sgnPct(ho.jeonse_mom_pct) + ' 전월)');
+        if(ho) seg3.push('🏠 아파트값 지수(2017년 11월=100) 매매 ' + num(ho.sale_idx, 2) + '(전월보다 ' + sgnPct(ho.sale_mom_pct) + ') · 전세 ' + num(ho.jeonse_idx, 2) + '(전월보다 ' + sgnPct(ho.jeonse_mom_pct) + ')');
         else seg3.push('🏠 아파트 지수 미수집(군 지역 등)');
         if(cm) seg3.push('🛍 상가업소 <b>' + fmtN(cm.stores) + '개</b>(' + num(cm.per_1000, 1) + '개/1천명·음식 ' + num(cm.food_pct, 1) + '%)');
         out.l2 = seg3.join('<br>');
@@ -18998,7 +18998,7 @@ const KRI_KOREA_V96={"version":"9.6.0","generated":"2026-12-21","meta":{"version
         seg4.push(dev.total != null ? ('🏗 개발사업 <b>' + fmtN(dev.total) + '건</b>(확정·착공 ' + fmtN(dev.confirmed) + ')') : '🏗 개발사업 미수집(부산 한정)');
         if(opn.count != null){
           var latestTxt = opn.latest ? (' · 최근 "' + escq(String(opn.latest.text || '').slice(0, 26)) + (String(opn.latest.text || '').length > 26 ? '…' : '') + '"') : '';
-          seg4.push('💬 의견 <b>' + fmtN(opn.count) + '건</b>(최근 7일 ' + fmtN(opn.fresh) + (opn.seed ? ' · 시드 ' + fmtN(opn.seed) + '포함' : '') + ')' + latestTxt);
+          seg4.push('💬 의견 <b>' + fmtN(opn.count) + '건</b>(최근 7일 ' + fmtN(opn.fresh) + (opn.seed ? ' · 안내 예시 글 ' + fmtN(opn.seed) + '건 포함' : '') + ')' + latestTxt);
         } else seg4.push('💬 현장 의견 미수집(부산 한정)');
         out.l3 = seg4.join(' · ');
         out.kindLabel = k === 'sgg' ? '🇰🇷 전국 시군구' : '🏙 부산 구';
@@ -19020,7 +19020,7 @@ const KRI_KOREA_V96={"version":"9.6.0","generated":"2026-12-21","meta":{"version
       var flow = null; try{ flow = kriExploreV94.dongFlow(code, dn, h); }catch(e){}
       var segA = [];
       if(r2 && r2.pop_chg) segA.push('📈 ' + gn + ' 인구 전월 <b class="' + (r2.pop_chg.mom.diff >= 0 ? 'up' : 'down') + '">' + sgn(r2.pop_chg.mom.diff) + '명(' + sgnPct(r2.pop_chg.mom.pct) + ')</b> · 3개월 ' + sgn(r2.pop_chg.q.diff) + '명');
-      if(r2 && r2.house) segA.push('🏠 ' + gn + ' 아파트 매매 ' + num(r2.house.sale_idx, 2) + '(' + sgnPct(r2.house.sale_mom_pct) + ' 전월)');
+      if(r2 && r2.house) segA.push('🏠 ' + gn + ' 아파트값 지수 매매 ' + num(r2.house.sale_idx, 2) + '(2017년 11월=100, 전월보다 ' + sgnPct(r2.house.sale_mom_pct) + ')');
       out.l1 = segA.join('<br>') || '📈 구 인구 증감 미수집';
       var segB = [];
       if(d){
@@ -19031,7 +19031,7 @@ const KRI_KOREA_V96={"version":"9.6.0","generated":"2026-12-21","meta":{"version
       out.l2 = segB.join(' · ');
       var dv = devStatsDong(gn, dn), op2 = opinionsOf(gn, dn);
       var lt2 = op2.latest ? (' · 최근 "' + escq(String(op2.latest.text || '').slice(0, 26)) + (String(op2.latest.text || '').length > 26 ? '…' : '') + '"') : '';
-      out.l3 = '🏗 개발사업 <b>' + fmtN(dv.total) + '건</b>(확정·착공 ' + fmtN(dv.confirmed) + ' · 위치명 기준) · 💬 의견 <b>' + fmtN(op2.count) + '건</b>(최근 7일 ' + fmtN(op2.fresh) + (op2.seed ? ' · 시드 ' + fmtN(op2.seed) + '포함' : '') + ')' + lt2;
+      out.l3 = '🏗 개발사업 <b>' + fmtN(dv.total) + '건</b>(확정·착공 ' + fmtN(dv.confirmed) + ' · 위치명 기준) · 💬 의견 <b>' + fmtN(op2.count) + '건</b>(최근 7일 ' + fmtN(op2.fresh) + (op2.seed ? ' · 안내 예시 글 ' + fmtN(op2.seed) + '건 포함' : '') + ')' + lt2;
       out.kindLabel = '🏘 부산 동';
       return out;
     }
@@ -19047,7 +19047,7 @@ const KRI_KOREA_V96={"version":"9.6.0","generated":"2026-12-21","meta":{"version
         out.l2 = (fr ? ('🌍 ' + escq((fr.icon || '') + ' ' + (fr.label || '')) + ' · ') : '') + '🏗 개발사업 <b>' + fmtN((sp.dev && sp.dev.total) || 0) + '건</b>(확정 ' + fmtN((sp.dev && sp.dev.confirmed) || 0) + ') · 🏘 ' + escq(sp.gu || '') + ' ' + escq(sp.dong_name || '');
         var op3 = opinionsOf(sp.gu || '', sp.dong_name || '');
         var lt3 = op3.latest ? (' · 최근 "' + escq(String(op3.latest.text || '').slice(0, 26)) + (String(op3.latest.text || '').length > 26 ? '…' : '') + '"') : '';
-        out.l3 = '💬 ' + escq(sp.dong_name || '') + ' 의견 <b>' + fmtN(op3.count) + '건</b>(최근 7일 ' + fmtN(op3.fresh) + (op3.seed ? ' · 시드 ' + fmtN(op3.seed) + '포함' : '') + ')' + lt3;
+        out.l3 = '💬 ' + escq(sp.dong_name || '') + ' 의견 <b>' + fmtN(op3.count) + '건</b>(최근 7일 ' + fmtN(op3.fresh) + (op3.seed ? ' · 안내 예시 글 ' + fmtN(op3.seed) + '건 포함' : '') + ')' + lt3;
       } else {
         out.l1 = '📍 스팟 정보를 찾지 못했어요.'; out.l2 = ''; out.l3 = '';
       }
@@ -19152,7 +19152,7 @@ const KRI_KOREA_V96={"version":"9.6.0","generated":"2026-12-21","meta":{"version
     var h = '<div class="v96b-h"><b>⭐ 내 관심 동네 오늘 브리핑</b><span class="v96b-time">' + clockTxt() + ' · ' + FAV.items.length + '/' + FAV_MAX + '곳 구독</span></div>'
       + '<div class="v96b-live" data-v96="brieflive">' + escq(liveLine96()) + '</div>'
       + FAV.items.map(briefItemHTML).join('')
-      + '<p class="v96b-note">인구 증감은 행안부 주민등록 월간(2026-08~11), 아파트 지수는 한국부동산원 2026-11(시군구 182곳), 상가업소는 소상공인 상가(상권)정보 2026-09-30 실측. 개발사업·현장 의견은 부산 초정밀 지도에서만 수집(전국 미수집).</p>';
+      + '<p class="v96b-note">인구 증감은 행안부 주민등록 월간(2026-08~11), 아파트 지수는 한국부동산원 2026-11(시군구 182곳), 상가업소는 소상공인 상가(상권)정보 2026-09-30 실측. 개발사업·현장 의견은 부산 상세 지도에서만 모았어요(전국은 아직 없어요). 인구는 주민등록 기준이라 통계청 인구와 다를 수 있어요.</p>';
     el.innerHTML = h;
     window._v96Brief = { shown: true, count: FAV.items.length, ids: FAV.items.map(function(x){ return x.id; }),
       at: clockTxt(), live: liveLine96(),
@@ -19946,22 +19946,22 @@ const KRI_DONGS_V97={"version":"9.7.0","generated":"2026-12-21","source":"data/v
     var out = {flow:{main:'미확인', sub:''}, live:{main:'미확인', sub:''}, feat:{main:'', sub:''}};
     var ls = liveNow();
     out.live.main = (ls.temp != null ? ('기온 ' + ls.temp + '℃') : '기온 미확인') + ' · ' + (ls.pm10 != null ? ('미세먼지 ' + ls.pm10 + (ls.pm_text ? (' ' + ls.pm_text) : '')) : '미세먼지 미확인');
-    out.live.sub = '🚗 도로 소통 ' + fmtN(ls.sections) + '구간 · 정체 ' + fmtN(ls.congestions) + '곳 · ' + (ls.live ? '실시간 ITS' : '내장 스냅샷') + (ls.at ? (' ' + ls.at) : '');
+    out.live.sub = '🚗 도로 소통 ' + fmtN(ls.sections) + '구간 · 정체 ' + fmtN(ls.congestions) + '곳 · ' + (ls.live ? '실시간 도로 정보' : '저장된 값 기준') + (ls.at ? (' ' + ls.at) : '');
     try{
       if(!t){
         var r = R.find(function(x){ return x.name === sel; }) || R[0];
         var day = r.pop * .58 + r.workers, night = r.pop * .98 + r.workers * .01;
         var pres = (typeof presence === 'function') ? presence(r) : null;
-        out.flow.main = hour + '시 추정 체류 ' + fmtN(pres != null ? pres : day) + '명';
-        out.flow.sub = '낮 ' + fmtN(day) + ' · 밤 ' + fmtN(night) + ' (모델 추정)';
+        out.flow.main = hour + '시 약 ' + fmtN(pres != null ? pres : day) + '명 머무름';
+        out.flow.sub = '낮 약 ' + fmtN(day) + '명 · 밤 약 ' + fmtN(night) + '명 (추정)';
         out.feat.main = (typeof character === 'function') ? character(r) : '';
         out.feat.sub = '평균 ' + r.avg_age + '세 · 사업체 ' + r.business_per_1000 + '개/1천명 · 인구 ' + fmtN(r.pop) + '명';
         return out;
       }
       if(t.kind === 'dong'){
         var f = null; try{ f = kriExploreV94.dongFlow(t.code, t.dong, hour); }catch(e){}
-        out.flow.main = (f != null) ? (hour + '시 추정 유동 ' + fmtN(f) + '명/시') : '유동 미확인';
-        out.flow.sub = '4층 모델 보정 추정';
+        out.flow.main = (f != null) ? (hour + '시 약 ' + fmtN(f) + '명/시 오감') : '유동 미확인';
+        out.flow.sub = '주변 역·정류장 이용으로 추정한 값이에요';
         var d = t.dongRec || {};
         out.feat.main = (d.a != null ? ('살기 ' + d.a + '점') : (t.gu + ' ' + t.dong));
         var sf = '';
@@ -19978,7 +19978,7 @@ const KRI_DONGS_V97={"version":"9.7.0","generated":"2026-12-21","source":"data/v
         var sp = t.spot || {};
         var f2 = (sp.flow24 && sp.flow24[hour] != null) ? sp.flow24[hour] : null;
         out.flow.main = (f2 != null) ? ('시간당 약 ' + fmtN(f2) + '명') : '유동 미확인';
-        out.flow.sub = hour + '시 · 4층 모델 보정 추정';
+        out.flow.sub = hour + '시 · 추정한 값이에요';
         out.feat.main = sp.type || (sp.kind === 'hotspot' ? '5대 핫스팟' : (sp.kind === 'street' ? '특화거리' : '스팟'));
         var ds = String(sp.desc || '').replace(/\s+/g, ' ').trim();
         out.feat.sub = (ds.length > 46 ? (ds.slice(0, 46) + '… ') : (ds ? ds + ' ' : '')) + '· 시설 ' + fmtN(sp.poi || 0) + '곳';
@@ -19987,14 +19987,14 @@ const KRI_DONGS_V97={"version":"9.7.0","generated":"2026-12-21","source":"data/v
       if(t.kind === 'street'){
         var ri = t.roadInfo || {};
         if(ri.noDirect){
-          out.flow.main = '직접 실측 없음';
-          out.flow.sub = '배경 추정 ' + fmtN(ri.flow || 0) + '명/시 · 추정 ' + (ri.grade || 'C');
+          out.flow.main = '직접 센 값 없음';
+          out.flow.sub = '주변으로 추정한 약 ' + fmtN(ri.flow || 0) + '명/시';
         } else {
           out.flow.main = '시간당 약 ' + fmtN(ri.flow || 0) + '명';
-          out.flow.sub = '추정 ' + (ri.grade || '-') + ' · 🚌🚇 ' + fmtN(ri.direct || 0) + ' · 🏬 ' + fmtN(ri.dest || 0) + ' · 🏖 ' + fmtN(ri.beach || 0);
+          out.flow.sub = '추정한 값이에요 · 역·정류장 ' + fmtN(ri.direct || 0) + ' · 가게·시설 ' + fmtN(ri.dest || 0) + ' · 해변 ' + fmtN(ri.beach || 0);
         }
         out.feat.main = ri.note || (t.unnamed ? '이름 없는 골목' : t.name);
-        out.feat.sub = (ri.unnamed ? '이름 없는 골목 · ' : '도로 · ') + (t.gu || '') + (ri.nPts != null ? (' · 근거 실측점 ' + ri.nPts + '곳') : '');
+        out.feat.sub = (ri.unnamed ? '이름 없는 골목 · ' : '도로 · ') + (t.gu || '') + (ri.nPts != null ? (' · 센 곳 ' + ri.nPts + '곳') : '');
         return out;
       }
       if(t.kind === 'sgg'){
@@ -20766,7 +20766,7 @@ const KRI_DONGS_V97={"version":"9.7.0","generated":"2026-12-21","source":"data/v
       sub = '다시 인증이 필요해 · 인증 ' + a.count + '회';
     } else {
       line = '아직 동네 인증 전';
-      sub = '🏠 동네 인증을 하면 내 동네가 여기에 표시돼';
+      sub = '🏠 동네 인증을 하면 내 동네가 여기에 표시돼요';
     }
     var h = '<section class="v98pf" data-v98="profilecard">'
       + '<div class="v98pfh"><b>👤 내 동네</b><span class="v98pfd" data-v98="profileauth">' + escq(line) + '</span></div>'
@@ -20774,7 +20774,7 @@ const KRI_DONGS_V97={"version":"9.7.0","generated":"2026-12-21","source":"data/v
       + '<div class="v98pfg">'
       + '<div class="v98pfi" data-v98p="dangol"><small>⭐ 등록한 단골</small><b>' + p.dangolCount + '/' + p.maxDangol + '곳</b></div>'
       + '<div class="v98pfi" data-v98p="tips"><small>💬 단골 팁 · 👣 발자국</small><b>' + p.tipCount + ' · ' + p.footCount + '</b></div>'
-      + '<div class="v98pfi" data-v98p="title"><small>🎖 탐험 칭호</small><b>' + escq(p.level.icon + ' ' + p.level.title) + '</b><em>탐험률 ' + p.pct + '% · ' + p.visited + '/' + p.total + '곳</em></div>'
+      + '<div class="v98pfi" data-v98p="title"><small>🎖 탐험 칭호</small><b>' + escq(p.level.icon + ' ' + p.level.title) + '</b><em>스탬프 모은 곳 ' + p.visited + '/' + p.total + '곳</em></div>'
       + '</div>';
     var btns = [];
     var jk = jumpKeyForProfile();
@@ -21516,18 +21516,18 @@ const KRI_DONGS_V97={"version":"9.7.0","generated":"2026-12-21","source":"data/v
       if(dom){
         var guSum = (ctx && ctx.type === 'gu');
         return {kind:'series', score:dom.score, cur:dom.cur, avg:dom.avg, ratio:dom.ratio, hour:h,
-          basis:'유동 ' + h + '시 ' + fmtN(dom.cur) + '명/시' + (guSum ? '(동 합산)' : '') + ' · 하루 평균의 ' + dom.ratio + '배(4층 모델 보정 추정)'};
+          basis:h + '시 오가는 사람 추정 ' + fmtN(dom.cur) + '명/시간' + (guSum ? '(동네 합산)' : '') + ' · 하루 평균의 ' + dom.ratio + '배'};
       }
     }
     if((ctx && ctx.type === 'street') && ctx.roadInfo){
       var ri = ctx.roadInfo, f = +ri.flow || 0;
       var dr = tl ? tl.flowFactorFromRoad(ri, h) : null;
       if((dr && dr.kind === 'street_nodirect') || (!dr && ri.noDirect)) return {kind:'street_nodirect', score:0, cur:Math.round(f), avg:null, ratio:null, hour:h,
-        basis:'유동 직접 실측 없음 · 배경 추정 ' + fmtN(f) + '명/시(신뢰도 C)'};
+        basis:'오가는 사람 직접 센 값 없음 · 추정 ' + fmtN(f) + '명/시간'};
       var cur2 = dr ? dr.cur : Math.round(f);
       var sc2 = dr ? dr.score : (f >= 600 ? 2 : (f >= 250 ? 1 : 0));
       return {kind:'street', score:sc2, cur:cur2, avg:null, ratio:null, hour:h,
-        basis:'유동 ' + h + '시 시간당 약 ' + fmtN(cur2) + '명(신뢰도 ' + (ri.grade || '-') + ' · 4층 모델 보정 추정)'};
+        basis:h + '시 오가는 사람 추정 ' + fmtN(cur2) + '명/시간'};
     }
     return (tl && tl.flowFactorNone) ? (function(){ var x = tl.flowFactorNone(h); x.basis = '유동 미수집(이 지역은 유동 데이터가 없어)'; return x; })() : {kind:'none', score:0, cur:null, avg:null, ratio:null, hour:h, basis:'유동 미수집(이 지역은 유동 데이터가 없어)'};
   }
@@ -22152,9 +22152,9 @@ const KRI_DONGS_V97={"version":"9.7.0","generated":"2026-12-21","source":"data/v
   // 6) 카드 상단 바(신호등 + 🖼️ 카드 버튼) · 내 동네 프로필 버튼 · 랭킹 신호등 · 미니바
   // ---------------------------------------------------------------------
   function barHTML(ctx, sig){
-    var sub = sig.flow.basis.replace(/^유동\s?/, '유동 ') + ' · ITS ' + fmtN(sig.its.congestions) + '/' + fmtN(sig.its.sections) + ' 정체 · 체감 ' + (sig.cong || '없음');
+    var sub = sig.flow.basis + ' · 도로 정체 ' + fmtN(sig.its.congestions) + '곳/' + fmtN(sig.its.sections) + '구간 · ' + (sig.cong ? ('체감 ' + sig.cong) : '체감 의견 없음');
     return '<div class="v99sigh" data-v99="sigrow">'
-      + '<span class="v99sigpill" data-v99="sigpill" data-level="' + sig.level + '">⚡ 1초 신호등 · ' + escq(sig.text) + '</span>'
+      + '<span class="v99sigpill" data-v99="sigpill" data-level="' + sig.level + '">방문 신호 · ' + escq(sig.text) + '</span>'
       + '<span class="v99sigsub" data-v99="sigsub">' + escq(sub) + '</span>'
       + '</div>'
       + '<div class="v99btns">'
@@ -28553,11 +28553,11 @@ var qrcode = function() {
     var h = '<div class="v105rwh"><b>🎖 탐험 보상</b><span>1:1 대결 · 코스 완주 배지</span></div>';
     h += '<div class="v105rwg">';
     h += '<div class="v105rwi" data-v105r="duel"><small>⚔️ 1:1 대결 기록</small><b data-v105v="dueline">' + escq(er.duelLine(st)) + '</b>'
-      + '<em data-v105v="winners">' + (wl ? ('승리 컬렉션 · ' + escq(wl)) : '대결 모달에서 [🏆 대결 기록 저장]을 누르면 승리 컬렉션이 쌓여') + '</em></div>';
+      + '<em data-v105v="winners">' + (wl ? ('이긴 곳 모음 · ' + escq(wl)) : '다른 곳과 비교 화면에서 [🏆 대결 기록 저장]을 누르면 이긴 곳이 여기에 쌓여요') + '</em></div>';
     h += '<div class="v105rwi" data-v105r="course"><small>🧺 묶음 코스 완주</small><b data-v105v="courseline">' + escq(er.courseLine(st)) + '</b>'
-      + '<em data-v105v="courses">' + (cs.courses.length ? cs.courses.map(function(c){ return escq('🏅 ' + c.title + ' ×' + c.count); }).join(' · ') : '▶ 순서대로 보기를 끝까지 누르면 완주 배지가 생겨') + '</em></div>';
+      + '<em data-v105v="courses">' + (cs.courses.length ? cs.courses.map(function(c){ return escq('🏅 ' + c.title + ' ×' + c.count); }).join(' · ') : '▶ 순서대로 보기를 끝까지 누르면 완주 배지가 생겨요') + '</em></div>';
     h += '</div>';
-    h += '<div class="v105rwb" data-v105v="badges">' + (ac.length ? ac.map(function(a){ return '<span class="v105bdg" data-v105-ac="' + escq(a.id) + '">' + a.icon + ' ' + escq(a.text) + '</span>'; }).join('') : '<span class="v105bdg off">아직 성취 배지 없음 · 대결 기록·코스 완주로 채워</span>') + '</div>';
+    h += '<div class="v105rwb" data-v105v="badges">' + (ac.length ? ac.map(function(a){ return '<span class="v105bdg" data-v105-ac="' + escq(a.id) + '">' + a.icon + ' ' + escq(a.text) + '</span>'; }).join('') : '<span class="v105bdg off">아직 성취 배지가 없어요 · 대결 기록·코스 완주로 채워요</span>') + '</div>';
     h += '<p class="v105rwn">이 기기에 저장한 기록 기준 · 대결 우세는 6개 지표 중 같은 단위 항목 합계 · 승률 = 승 ÷ (대결 횟수)</p>';
     return h;
   }
@@ -28879,7 +28879,7 @@ var qrcode = function() {
       + '<span class="v106w-badge' + (st === 'changed' ? ' on' : '') + '" data-v106="wkbadge">' + escq(sum.badge) + '</span></div>'
       + '<p class="v106w-sum" data-v106="wksum">' + escq(sum.text) + '</p>'
       + '<p class="v106w-ref" data-v106="wkrefresh">' + escq(rs.text) + '</p>'
-      + '<p class="v106w-note">주간 갱신 이력(refresh_history.json · 원격 sync)과 이 기기 관심 동네 스냅샷(kri-weekly-v106) 비교 · 새 추정 없음</p>'
+      + '<p class="v106w-note">지난주에 저장한 값과 오늘 값을 비교한 거예요 · 새로 추정한 값은 없어요</p>'
       + '</div>';
   }
   function decorateWeekly(){
@@ -28957,7 +28957,7 @@ var qrcode = function() {
   }
   function backupSig(){ try{ return backupSummaryText() + '|' + (_bkMsg.text || ''); }catch(e){ return ''; } }
   function backupInnerHTML(){
-    return '<div class="v106bk-h"><b>💾 내 기록 백업</b><span>내보내기 · 불러오기(병합)</span></div>'
+    return '<div class="v106bk-h"><b>💾 내 기록 백업</b><span>내보내기 · 불러오기</span></div>'
       + '<p class="v106bk-s" data-v106="bksum">' + escq(backupSummaryText()) + '</p>'
       + '<div class="v106bk-b">'
       + '<button type="button" class="v106bk-btn primary" id="v106BackupExport" data-v106="bkexport">⬇ 내 기록 내보내기</button>'
@@ -29720,7 +29720,7 @@ var qrcode = function() {
         + '<span class="v107opt-lb">' + escq(o.label) + '</span>'
         + '<span class="v107opt-pct">' + o.pct + '% (' + o.count + '표)</span></button>';
     });
-    h += '</div><div class="v107poll-meta" data-v107="pollmeta">총 ' + poll.total + '표 · 1탭으로 투표(다시 누르면 바뀜)' + (poll.total ? (' · 1위 ' + escq(poll.options[poll.leader] ? poll.options[poll.leader].label : '')) : '') + '</div></div>';
+    h += '</div><div class="v107poll-meta" data-v107="pollmeta">총 ' + poll.total + '표 · 눌러서 투표해요(다시 누르면 바뀌어요)' + (poll.total ? (' · 1위 ' + escq(poll.options[poll.leader] ? poll.options[poll.leader].label : '')) : '') + '</div></div>';
     return h;
   }
 
@@ -29785,7 +29785,7 @@ var qrcode = function() {
     if (p.road) h += '<button type="button" class="v107-bdg road" data-v111="roadbadge" data-road="' + escq(p.road) + '" data-gu="' + escq(p.gu || '') + '" aria-label="' + escq(p.road) + ' 길 보기">🛣 ' + escq(p.road) + '</button>';
     h += '<span class="v107-bdg dong">📍 ' + escq(((p.gu || '') + ' ' + (p.dong || '')).trim()) + '</span>';
     if (st.resolved) h += '<span class="v107-bdg resolved">✅ 질문 해결</span>';
-    h += '<span class="v107-sig" data-v107="sig" data-level="' + escq(sig.level) + '">⚡ ' + escq(sig.icon + ' ' + (sig.label || '신호 없음')) + '</span>'
+    h += '<span class="v107-sig" data-v107="sig" data-level="' + escq(sig.level) + '">방문 신호 ' + escq(sig.icon + ' ' + (sig.label || '신호 없음')) + '</span>'
       + '<span class="v107c-time">' + escq(pt.timeAgo(p.createdAt)) + '</span></div>';
     h += '<p class="v107c-text">' + escq(p.text) + '</p>';
     if (p.type === 'poll') h += pollHTML(p, st);
