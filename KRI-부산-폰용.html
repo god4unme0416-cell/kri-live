@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1419"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v18.5</title>
+<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v18.6</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:#0f1419;color:#eef2f5}
 header{padding:10px 14px 4px}h1{font-size:20px;margin:0}.sub{display:none}
@@ -1744,12 +1744,13 @@ body.v101-zcc:not(.map-short).zc-open #zcCloseBtn{display:flex!important;grid-ar
 
 /* 1) 지도 위 말풍선 오버레이 (HTML 레이어 · SVG #map text 미사용) */
 #v107Bubbles{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-#v107Bubbles .v107-bubble{position:absolute;display:inline-flex;align-items:center;gap:4px;min-height:44px;min-width:44px;max-width:210px;padding:0 10px;border-radius:14px;border:1.5px solid #13315c;background:#fff;color:#13315c;font-size:13px;font-weight:800;line-height:1.2;box-shadow:0 3px 10px rgba(8,20,30,.28);white-space:nowrap;pointer-events:none;cursor:pointer}
+#v107Bubbles .v107-bubble{position:absolute;display:inline-flex;align-items:center;gap:4px;min-height:44px;min-width:44px;max-width:224px;padding:5px 10px;border-radius:14px;border:1.5px solid #13315c;background:#fff;color:#13315c;font-size:13px;font-weight:800;line-height:1.2;box-shadow:0 3px 10px rgba(8,20,30,.28);white-space:normal;pointer-events:none;cursor:pointer}
 #v107Bubbles .v107-bubble:active{background:#e8f1ff}
 #v107Bubbles .v107-bubble.rep{border-color:#b45309;background:#fff3c9;color:#7c3a05}
 #v107Bubbles .v107-bubble.seed{border-style:dashed;opacity:.94}
 #v107Bubbles .v107-b-ico{flex:none;font-size:14px}
-#v107Bubbles .v107-b-txt{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;max-width:158px}
+/* v18.6: 한 줄 말줄임으로 말 중간이 잘리지 않게 두 줄까지 보여 준다 */
+#v107Bubbles .v107-b-txt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:clip;max-width:172px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
 #v107Bubbles .v107-b-crown{flex:none;font-size:13px}
 
 /* 2) 💬 광장 패널 (시트 안 = 밝은 테마) */
@@ -1762,7 +1763,7 @@ body.v101-zcc:not(.map-short).zc-open #zcCloseBtn{display:flex!important;grid-ar
 .v107sync[data-state="pending"]{background:#7c3a05;border-color:#fbbf24;color:#fff7dc}
 .v107sync[data-state="offline"]{background:#7f1d1d;border-color:#fca5a5;color:#fee2e2}
 /* P1-11: 작성폼 기본 접기 · 헤더 '+ 글쓰기' 토글 */
-.v107-writebtn{flex:none;min-height:40px;min-width:44px;padding:0 12px;border-radius:999px;border:1px solid #f5c542;background:#f5c542;color:#10202a;font-size:13px;font-weight:900;line-height:1.2}
+.v107-writebtn{flex:none;min-height:36px;min-width:44px;padding:0 12px;border-radius:999px;border:1px solid #f5c542;background:#f5c542;color:#10202a;font-size:13px;font-weight:900;line-height:1.2}
 .v107-writebtn[aria-expanded="true"]{background:transparent;color:#ffe9a6}
 .v107sub{margin:4px 0 0;font-size:12px;line-height:1.45;color:#bfe4ff}
 .v107-syncbtn{width:100%;margin-top:6px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid #9fd8ff;background:#1d4b78;color:#fff;font-size:13px;font-weight:800}
@@ -1815,43 +1816,44 @@ body.v101-zcc:not(.map-short).zc-open #zcCloseBtn{display:flex!important;grid-ar
 .v107-filters{margin:0 0 8px}
 .v107-fchip{min-height:44px;min-width:44px;padding:0 10px;border-radius:999px;border:1px solid #b9c9d6;background:#fff;color:#2b4054;font-size:12px;font-weight:800;line-height:1.2}
 .v107-fchip.on{background:#14202a;border-color:#14202a;color:#fff}
-.v107feed{display:flex;flex-direction:column;gap:6px}
-.v107card{padding:8px 10px;border-radius:12px;border:1px solid #d7e2ea;background:#fff}
+.v107feed{display:flex;flex-direction:column;gap:4px}
+.v107card{padding:4px 10px;border-radius:12px;border:1px solid #d7e2ea;background:#fff}
 .v107card.v107rep{border-color:#d99a1e;background:#fffdf5;box-shadow:0 0 0 1px #f1c75b inset}
 .v107card.v107focus{border-color:#13315c;box-shadow:0 0 0 2px #13315c inset}
-.v107c-h{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;margin-bottom:2px}
+.v107c-h{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;margin-bottom:1px}
 .v107c-kind{font-size:12px;font-weight:900;color:#13315c;white-space:nowrap}
 .v107c-who{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 5px;min-width:0}
 .v107c-who b{font-size:13px;font-weight:900;color:#14202a;overflow-wrap:anywhere}
 .v107c-grade{font-size:12px;font-weight:700;color:#7a5a12;white-space:nowrap}
 .v107c-time{margin-left:auto;font-size:12px;font-weight:600;color:#64748b;white-space:nowrap}
-.v107-bdg{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;font-size:12px;font-weight:800;line-height:1.4;white-space:nowrap}
+.v107-bdg{display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;font-size:12px;font-weight:800;line-height:1.3;white-space:nowrap;font-family:inherit}
+button.v107-bdg{cursor:pointer}
 .v107-bdg.crown{background:#f5c542;color:#10202a}
 .v107-bdg.auth{background:#dbeafe;color:#1e3a8a;border:1px solid #93c5fd}
 .v107-bdg.field{background:#dcfce7;color:#14532d;border:1px solid #86efac}
 .v107-bdg.dong{background:#eef2f6;color:#44576a;border:1px solid #cbd5e1}
 .v107-bdg.seed{background:#f1f5f9;color:#64748b;border:1px dashed #94a3b8}
 .v107-bdg.resolved{background:#dcfce7;color:#14532d;border:1px solid #4ade80}
-.v107c-text{margin:1px 0 5px;font-size:14px;font-weight:700;line-height:1.45;color:#1f2937;overflow-wrap:anywhere}
+.v107c-text{margin:0 0 2px;font-size:14px;font-weight:700;line-height:1.45;color:#1f2937;overflow-wrap:anywhere}
 
 /* 6) 투표 · 정확해요/달라요 · 답글 */
-.v107poll{margin:2px 0 6px}
-.v107poll-opts{display:flex;flex-direction:column;gap:6px}
-.v107opt{position:relative;display:flex;align-items:center;gap:6px;width:100%;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid #b9c9d6;background:#f8fbfd;color:#14202a;font-size:13px;font-weight:800;text-align:left;overflow:hidden}
+.v107poll{margin:1px 0 4px}
+.v107poll-opts{display:flex;flex-direction:row;gap:5px}
+.v107opt{position:relative;display:flex;align-items:center;gap:5px;flex:1 1 0;min-width:0;min-height:40px;padding:2px 8px;border-radius:10px;border:1px solid #b9c9d6;background:#f8fbfd;color:#14202a;font-size:13px;font-weight:800;text-align:left;overflow:hidden}
 .v107opt.on{border-color:#13315c;background:#e8f1ff}
 .v107opt-bar{position:absolute;left:0;top:0;bottom:0;background:rgba(19,49,92,.14);pointer-events:none}
 .v107opt.on .v107opt-bar{background:rgba(19,49,92,.24)}
 .v107opt-lb{position:relative;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
 .v107opt-pct{position:relative;flex:none;font-size:12px;font-weight:900;color:#13315c;white-space:nowrap}
-.v107poll-meta{margin:3px 0 0;font-size:12px;color:#5a6d7a}
-.v107c-actions{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;margin-top:2px}
-.v107btn{flex:none;min-height:40px;min-width:40px;padding:0 9px;border-radius:10px;border:1px solid #b9c9d6;background:#f4f8fb;color:#2b4054;font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap}
+.v107poll-meta{margin:2px 0 0;font-size:12px;color:#5a6d7a}
+.v107c-actions{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;margin-top:0}
+.v107btn{flex:none;min-height:38px;min-width:40px;padding:0 9px;border-radius:10px;border:1px solid #b9c9d6;background:#f4f8fb;color:#2b4054;font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap}
 .v107btn.ok{border-color:#15915a;background:#ecfdf5;color:#14532d}
 .v107btn.ok.on{background:#15915a;color:#fff}
 .v107btn.no{border-color:#c2410c;background:#fff7ed;color:#9a3412}
 .v107btn.no.on{background:#c2410c;color:#fff}
 .v107btn.adopt{border-color:#b45309;background:#fff3c9;color:#7c3a05}
-.v107-sig{display:inline-flex;align-items:center;min-height:22px;padding:1px 7px;border-radius:999px;font-size:12px;font-weight:900;line-height:1.3;background:#eef2f6;color:#44576a;border:1px solid #cbd5e1;white-space:nowrap}
+.v107-sig{display:inline-flex;align-items:center;min-height:20px;padding:0 6px;border-radius:999px;font-size:12px;font-weight:900;line-height:1.3;background:#eef2f6;color:#44576a;border:1px solid #cbd5e1;white-space:nowrap}
 .v107-sig[data-level="green"]{background:#dcfce7;color:#14532d;border-color:#4ade80}
 .v107-sig[data-level="yellow"]{background:#fef9c3;color:#713f12;border-color:#facc15}
 .v107-sig[data-level="red"]{background:#fee2e2;color:#991b1b;border-color:#f87171}
@@ -1917,7 +1919,7 @@ body.v101-zcc:not(.map-short).zc-open #zcCloseBtn{display:flex!important;grid-ar
 .v108n-seen[disabled]{opacity:.45}
 
 /* 2) 피드 카드: 액션 1줄 끝 작은 공유·신고(P1-11) */
-.v108-act{flex:none;min-height:40px;min-width:40px;padding:0 8px;border-radius:10px;border:1px solid #13315c;background:#e8f1ff;color:#13315c;font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap}
+.v108-act{flex:none;min-height:38px;min-width:40px;padding:0 8px;border-radius:10px;border:1px solid #13315c;background:#e8f1ff;color:#13315c;font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap}
 .v108-act.danger{margin-left:auto;border-color:#c2410c;background:#fff7ed;color:#9a3412}
 .v108-act:active{background:#dbeafe}
 
@@ -2074,13 +2076,13 @@ body.v110-ui #v107Bubbles .v107-bubble{pointer-events:auto}
 #sheet .tabs button{flex:1 1 0;min-width:44px;padding:0 1px;font-size:12px;white-space:nowrap}
 
 /* 6) P4: 광장 작성기를 헤더 바로 아래로 · 필터 1줄 · v107 필터 흡수(숨김) */
-#v107Plaza .v107head{padding:4px 8px;margin:0 0 4px}
+#v107Plaza .v107head{padding:4px 8px;margin:0 0 2px}
 #v107Plaza .v107hrow b{font-size:14px}
 #v107Plaza .v107sub{display:none}
 #v107Plaza .v107-syncbtn{display:none}
 #v107Plaza .v107sync{min-height:24px;padding:1px 7px;font-size:12px}
 #v107Plaza .v107-filters{display:none!important}
-#v109FilterBar{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;overflow-x:auto;padding:0 2px 0 0;margin:0 0 4px;border:0;background:transparent;border-radius:0;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent)}
+#v109FilterBar{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;overflow-x:auto;padding:0 2px 0 0;margin:0 0 2px;border:0;background:transparent;border-radius:0;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent)}
 #v109FilterBar::-webkit-scrollbar{display:none}
 #v109FilterBar .v109f-row,#v109FilterBar .v109s-row{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;margin:0;padding:0;flex:none}
 #v109FilterBar .v109s-lb{display:none}
@@ -2123,8 +2125,8 @@ body.v111-ui #v111Hl.on{display:grid}
 
 /* 3) 📱 말풍선 · 지도 핀치·드래그·휠 100% 통과(pointer-events:none · touch-action:none) + 시각 다이어트(34px · 히트박스 ≥44px 는 JS bubbleHitBox) */
 body.v111-ui #v107Bubbles{touch-action:none;pointer-events:none}
-body.v111-ui #v107Bubbles .v107-bubble{pointer-events:none!important;touch-action:none;min-height:34px;height:34px;max-width:184px;padding:0 8px;border-radius:12px;border-width:1.25px;gap:3px;font-size:12px;box-shadow:0 2px 7px rgba(8,20,30,.22)}
-body.v111-ui #v107Bubbles .v107-b-txt{max-width:132px}
+body.v111-ui #v107Bubbles .v107-bubble{pointer-events:none!important;touch-action:none;min-height:34px;height:auto;max-width:204px;padding:5px 8px;border-radius:12px;border-width:1.25px;gap:3px;font-size:12px;box-shadow:0 2px 7px rgba(8,20,30,.22);white-space:normal}
+body.v111-ui #v107Bubbles .v107-b-txt{max-width:152px;flex:1 1 auto;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;line-height:1.25;text-overflow:clip;word-break:keep-all;overflow-wrap:anywhere}
 body.v111-ui #v107Bubbles .v107-b-ico{font-size:12px}
 body.v111-ui #v107Bubbles .v107-b-crown{font-size:12px}
 
@@ -2987,6 +2989,8 @@ body.map-short #zcMoreBtn,body.v101-zcc:not(.map-short) #zcMoreBtn{font-size:13p
 /* 검색 결과 미리보기 두 줄까지 허용 · 붐빔 구분·방문 신호·인구 기준·길 위 사람 수 아님까지 보이게 */
 .v100row{flex:0 0 auto}
 .v100row .v101pv{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;line-height:1.3!important}
+/* v18.6: 시트 열림(map-short) 좁은 칸에서 '지도 도구'가 두 줄로 깨지지 않게 */
+body.map-short #zcMoreBtn{white-space:nowrap!important;font-size:12px!important;letter-spacing:-1.5px!important}
 
 /* P1-8 디자인 토큰 1차 (D02·D03·D16·C13)
    타입 5단 12/14/16/20/24 · 컬러 토큰 20개(실사용 팔레트 기준).
@@ -9422,7 +9426,7 @@ document.addEventListener('pointerup',function(e){
 })();
 
 
-/* ---- KRI v18.5 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
+/* ---- KRI v18.6 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
 /* ===== KRI Domain · util.js (순수 유틸 · I/O 없음) =====
    v97~v103 여러 파일에 흩어져 있던 문자열 정규화 · 숫자 포맷 · pad2 · UTF-8 base64url · 키드 메모이제이션을
    한 곳에 모은 순수 함수 모음. DOM · fetch · 저장소 · 브리지 접근 없음. */
@@ -14924,7 +14928,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
 });
 
 
-/* ---- KRI v18.5 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
+/* ---- KRI v18.6 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
 /* ===== KRI Services · storage_service.js =====
    브라우저 저장소 어댑터 · localStorage(kri-*) + IndexedDB(kri-v93-sync) 읽기/쓰기 추상화.
    도메인 규칙은 담지 않고 저장/읽기만 한다. window.KRIServices.storage 로 노출. */
@@ -16543,7 +16547,8 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
 
   function pillText(){
     var s = stats();
-    return '탐험 ' + s.pct + '% · ' + s.level.title;
+    /* v18.6: '탐험 0%'는 무엇의 0%인지 알 수 없어 스탬프 모은 곳 수로 바꾼다 */
+    return '스탬프 ' + s.visited + '/' + s.total + '곳 · ' + s.level.title;
   }
   function updatePill(){
     var el = $('v94PillTxt'); if(el) el.textContent = pillText();
@@ -17251,7 +17256,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
       var mw = $('mapwrap'); if(!mw) return;
       if($('v94Dock')) return;
       var d = document.createElement('div'); d.id = 'v94Dock';
-      d.innerHTML = '<button id="v94ExplorePill" type="button" data-v94="explorepill" onclick="kriExploreV94.openExplore()" title="동네 탐험 현황 · 스탬프 · 탐험률"><span aria-hidden="true">🎖</span> <span id="v94PillTxt">탐험 0% · 초보 산책러</span> <span aria-hidden="true">›</span></button>'
+      d.innerHTML = '<button id="v94ExplorePill" type="button" data-v94="explorepill" onclick="kriExploreV94.openExplore()" title="동네 탐험 현황 · 스탬프 · 탐험률"><span aria-hidden="true">🎖</span> <span id="v94PillTxt">스탬프 0/86곳 · 초보 산책러</span> <span aria-hidden="true">›</span></button>'
         + '<div id="v94QuickBar" role="group" aria-label="목적별 바로 추천">'
         + '<button class="v94qbtn" id="v94QHot" type="button" data-v94q="hot" onclick="kriExploreV94.openQuick(\'hot\')" aria-label="지금 뜨는 곳" title="🔥 지금 뜨는 곳"><span class="v94qi" aria-hidden="true">🔥</span><span class="v94ql">지금 뜨는 곳</span></button>'
         + '<button class="v94qbtn" id="v94QBiz" type="button" data-v94q="biz" onclick="kriExploreV94.openQuick(\'biz\')" aria-label="가게 열 자리" title="💼 가게 열 자리"><span class="v94qi" aria-hidden="true">💼</span><span class="v94ql">가게 열 자리</span></button>'
@@ -29776,7 +29781,7 @@ var qrcode = function() {
     if (isAi) h += '<span class="v107-bdg ai" data-v107="aibadge">' + escq(pt.AI_BADGE || '🤖 AI 동네지기') + '</span>';
     if (p.verified) h += '<span class="v107-bdg auth">🏠 동네 인증</span>';
     if (p.field) h += '<span class="v107-bdg field">📍 현장</span>';
-    if (p.road) h += '<span class="v107-bdg road">🛣 ' + escq(p.road) + '</span>';
+    if (p.road) h += '<button type="button" class="v107-bdg road" data-v111="roadbadge" data-road="' + escq(p.road) + '" data-gu="' + escq(p.gu || '') + '" aria-label="' + escq(p.road) + ' 길 보기">🛣 ' + escq(p.road) + '</button>';
     h += '<span class="v107-bdg dong">📍 ' + escq(((p.gu || '') + ' ' + (p.dong || '')).trim()) + '</span>';
     if (st.resolved) h += '<span class="v107-bdg resolved">✅ 질문 해결</span>';
     h += '<span class="v107-sig" data-v107="sig" data-level="' + escq(sig.level) + '">⚡ ' + escq(sig.icon + ' ' + (sig.label || '신호 없음')) + '</span>'
@@ -29906,8 +29911,9 @@ var qrcode = function() {
   }
   function bubbleText(p){
     var pt = PT(); var t = pt.clean(p.text);
-    var lim = 18;
-    try{ if (document.body && document.body.classList.contains('v111-ui') && typeof zoom !== 'undefined' && zoom < 12) lim = 12; }catch(e){}
+    var lim = 24;
+    /* v18.6: 확대 전(zoom<12) 12자로 줄이면 '해운대해변로 쪽은 지금 차랑 사…'처럼
+       말 중간에서 잘려 뜻을 알 수 없어, 두 줄 말풍선(v111 CSS)으로 18자를 다 보여 준다 */
     // v11.3: 시트가 열려 지도가 짧은 화면(높이 300px 미만)에서는 말풍선 폭을 줄여 겹침 없이 더 잘 놓이게 한다
     try{ var mw = $('mapwrap'); if (mw && mw.getBoundingClientRect().height < 300) lim = Math.min(lim, 10); }catch(e){}
     return t.length > lim ? (t.slice(0, lim - 1) + '…') : t;
@@ -47258,12 +47264,19 @@ window.kriLocalV131={version:'13.1.0',placeName:placeName,run:run};
    leg=document.createElement('div');
    leg.id='v174Legend';
    leg.setAttribute('role','note');
-   leg.innerHTML='<span style="color:#ff8f00">●</span> 주황 점 = 개발사업 (구 가운데 표시, 실제 위치 아님)<br>'+
+   /* v18.6: 범례 3줄이 첫 화면 지도를 크게 가려 기본은 한 줄 단추로 접고, 누르면 펼친다 */
+   leg.innerHTML='<button type="button" id="v174LegendBtn" aria-expanded="false" style="all:unset;cursor:pointer;font:inherit;color:inherit;padding:0 2px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">범례 ▾</button>'+
+     '<div id="v174LegendDetail" hidden><span style="color:#ff8f00">●</span> 주황 점 = 개발사업 (구 가운데 표시, 실제 위치 아님)<br>'+
      '등급 = 면적당 붐빔(추정) · 배수 = 사는 사람 대비<br>'+
-     '💬 말풍선 = 주민·AI 글 · <span style="color:#ffb35c">●</span> 주황 원 숫자 = 의견 수';
+     '💬 말풍선 = 주민·AI 글 · <span style="color:#ffb35c">●</span> 주황 원 숫자 = 의견 수</div>';
    leg.style.cssText='position:fixed;left:8px;top:56px;z-index:60;'+
     'padding:7px 10px;border-radius:10px;background:rgba(10,18,25,.88);'+
-    'color:#e8f0f6;font-size:12px;font-weight:700;line-height:1.5;pointer-events:none';
+    'color:#e8f0f6;font-size:12px;font-weight:700;line-height:1.5';
+   leg.addEventListener('click',function(){
+    var d=$('v174LegendDetail'),b=$('v174LegendBtn');if(!d||!b)return;
+    var open=d.hidden;d.hidden=!open;
+    b.textContent=open?'범례 ▴':'범례 ▾';b.setAttribute('aria-expanded',open?'true':'false');
+   });
    document.body.appendChild(leg);
   }
   if(leg.style.display==='none')leg.style.display='';
@@ -47724,9 +47737,12 @@ const KRI_FACILITY_V180={"version":"18.0","generated":"2026-12-29","source":"OSM
   if(!gu){ try{ var p=(window.kriLocalV107&&kriLocalV107.place)?kriLocalV107.place():null; if(p&&p.gu)gu=p.gu; }catch(e2){} }
   if(!gu)return text;
   var v=kriV157Calc(gu,hourNow()); if(!v)return text;
-  var rx=new RegExp(m[1]+'(?:\\(방문 신호\\))?(?: · 지도 [^·]+·(?:[\\d.]+배|사는 사람만큼|사는 사람보다 조금 적음)\\(추정\\))?');
+  var rx=new RegExp('(?:⚡ |방문 신호 )?'+m[1]+'(?:\\(방문 신호\\))?(?: · 지도 (?:붐빔 )?[^·]+(?:·| · )(?:사는 사람 대비 )?(?:[\\d.]+배|사는 사람만큼|사는 사람보다 조금 적음)\\(추정\\))?');
   var mm=rx.exec(text); if(!mm)return text;
-  var want=m[1]+'(방문 신호) · 지도 '+grade(v.density)+'·'+ratioTxt(v.ratio);
+  /* v18.6: ⚡ 뜻이 없어 빼고, 여유(방문 신호)와 아주 붐빔(지도 밀집도)이 모순처럼 보이지 않게
+     두 값이 다른 것임을 문장으로 밝힌다. 배수는 사는 사람 대비임을 붙인다. */
+  var ratioPart=v.ratio>1.05?('사는 사람 대비 '+v.ratio.toFixed(1)+'배(추정)'):ratioTxt(v.ratio);
+  var want='방문 신호 '+m[1]+' · 지도 '+grade(v.density)+' · '+ratioPart;
   if(mm[0]===want)return text;
   return text.slice(0,mm.index)+want+text.slice(mm.index+mm[0].length);
  }
