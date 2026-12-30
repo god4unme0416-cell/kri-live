@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1419"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v19.2</title>
+<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v19.3</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:#0f1419;color:#eef2f5}
 header{padding:10px 14px 4px}h1{font-size:20px;margin:0}.sub{display:none}
@@ -135,8 +135,8 @@ header{padding:6px 12px 2px}h1{font-size:16px;display:inline}.sub{display:none}
 .vbar{flex:1;border:0;padding:0;border-radius:3px 3px 0 0;cursor:pointer;min-height:3px;opacity:.92}
 .vbar.cur{outline:2px solid #fff;outline-offset:-1px;opacity:1}
 #vitalTicks{display:flex;justify-content:space-between;font-size:12px;color:#8fa2b1;margin-top:2px}
-#ghostRow{display:flex;align-items:center;gap:6px;font-size:12px;color:#cfe0ea;margin-top:5px;flex-wrap:wrap}
-#ghostRow input{width:76px;border:1px solid #33424f;background:#101a22;color:#fff;border-radius:8px;padding:5px 7px;font-size:13px;font-weight:700}
+#ghostRow{display:flex;align-items:center;gap:6px;font-size:12px;color:#cfe0ea;margin-top:5px;flex-wrap:nowrap;white-space:nowrap}
+#ghostRow input{width:64px;flex:0 0 auto;border:1px solid #33424f;background:#101a22;color:#fff;border-radius:8px;padding:5px 7px;font-size:13px;font-weight:700}
 .vitalchart{display:flex;align-items:flex-end;gap:2px;height:64px;background:#eef4f7;border-radius:10px;padding:6px 6px 0;margin:6px 0}
 .vitalchart .vbar{cursor:pointer}
 
@@ -3044,7 +3044,7 @@ body{font-size:var(--fs-body-sm)}
 <div class="hourpresets"><button data-hour="8" onclick="setHour(8)">출근 8시</button><button data-hour="12" onclick="setHour(12)">점심 12시</button><button data-hour="18" onclick="setHour(18)">퇴근 18시</button><button data-hour="22" onclick="setHour(22)">밤 22시</button></div>
 <input id="hour" type="range" min="0" max="23" value="12"><div class="ticks"><span>새벽</span><span>출근</span><span>점심</span><span>퇴근</span><span>밤</span></div>
 <div id="vitalBox"><div id="vitalHead"></div><div id="vitalStrip" aria-label="선택한 구 24시간 역·정류장 이용"></div><div id="vitalTicks"><span>0시</span><span>6시</span><span>12시 점심</span><span>18시</span><span>23시</span></div>
-<div id="ghostRow"><span>🌫 사람 적은 곳 표시 · 지금 화면에서 시간당</span><input id="ghostN" type="number" min="0" step="100" value="500" onchange="setGhostThreshold(this.value)" aria-label="사람 적은 곳 표시 기준 시간당 명수"><span>명 이하이면 지도에 🌫로 표시해요</span></div></div></div>
+<div id="ghostRow"><span>🌫 사람 적은 곳 표시 · 시간당</span><input id="ghostN" type="number" min="0" step="100" value="500" onchange="setGhostThreshold(this.value)" aria-label="사람 적은 곳 표시 기준 시간당 명수"><span>명 이하인 곳에 🌫 표시해요</span></div></div></div>
 <section id="sheet" aria-label="정보 시트">
 <div id="sheetHandle"><i></i><span id="sheetHint">위로 밀거나 탭하면 자세히</span><button id="miniDetailBtn" type="button">자세히 ›</button><button id="sheetFullBtn" type="button" aria-label="정보 시트 전체화면" aria-pressed="false" style="display:none">⛶ 전체화면</button></div>
 <nav class="tabs">
@@ -9436,7 +9436,7 @@ document.addEventListener('pointerup',function(e){
 })();
 
 
-/* ---- KRI v19.2 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
+/* ---- KRI v19.3 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
 /* ===== KRI Domain · util.js (순수 유틸 · I/O 없음) =====
    v97~v103 여러 파일에 흩어져 있던 문자열 정규화 · 숫자 포맷 · pad2 · UTF-8 base64url · 키드 메모이제이션을
    한 곳에 모은 순수 함수 모음. DOM · fetch · 저장소 · 브리지 접근 없음. */
@@ -14939,7 +14939,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
 });
 
 
-/* ---- KRI v19.2 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
+/* ---- KRI v19.3 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
 /* ===== KRI Services · storage_service.js =====
    브라우저 저장소 어댑터 · localStorage(kri-*) + IndexedDB(kri-v93-sync) 읽기/쓰기 추상화.
    도메인 규칙은 담지 않고 저장/읽기만 한다. window.KRIServices.storage 로 노출. */
@@ -16009,7 +16009,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
     watchId: null, geoStatus: 'idle', geoErr: '', msg: '',
     outLon: null, outLat: null
   };
-  var MODE_LABEL = {gps: 'GPS', manual: '수동', demo: '데모', last: '최근'};
+  var MODE_LABEL = {gps: 'GPS', manual: '직접 놓음', demo: '예시 위치', last: '최근 위치'};
   var AV_STORE = 'kri-avatar-v93';
 
   function inMapRange(lon, lat){
@@ -16051,7 +16051,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
   }
 
   function avatarInnerSVG(){
-    var ml = MODE_LABEL[AV.mode] || '데모';
+    var ml = MODE_LABEL[AV.mode] || '예시 위치';
     return ''
       + '<ellipse cx="0" cy="2" rx="16" ry="8" fill="rgba(255,210,63,.16)" stroke="#ffd23f" stroke-width="2"/>'
       + '<circle cx="0" cy="0" r="10" fill="none" stroke="#ffd23f" stroke-width="2" opacity="0.8"><animate attributeName="r" values="8;28;8" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.75;0;0.75" dur="2.4s" repeatCount="indefinite"/></circle>'
@@ -16076,7 +16076,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
     var p = avatarViewXY(); if(!p) return '';
     var k = avatarScale();
     return '<g id="v93Avatar" data-v93="avatar" data-mode="' + escq(AV.mode) + '" data-lon="' + (AV.lon == null ? '' : (+AV.lon).toFixed(6)) + '" data-lat="' + (AV.lat == null ? '' : (+AV.lat).toFixed(6)) + '" data-mx="' + AV.mx.toFixed(2) + '" data-my="' + AV.my.toFixed(2) + '" transform="translate(' + p[0].toFixed(2) + ' ' + p[1].toFixed(2) + ') scale(' + k.toFixed(4) + ')" pointer-events="none">'
-      + '<title>' + escq('내 아바타 · ' + (MODE_LABEL[AV.mode] || '데모')) + '</title>' + avatarInnerSVG() + '</g>';
+      + '<title>' + escq('내 아바타 · ' + (MODE_LABEL[AV.mode] || '예시 위치')) + '</title>' + avatarInnerSVG() + '</g>';
   }
   window.v93AvatarSVG = avatarSVG;
 
@@ -16092,7 +16092,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
     el.setAttribute('data-mx', AV.mx.toFixed(2));
     el.setAttribute('data-my', AV.my.toFixed(2));
     var t = document.getElementById('v93AvatarBubbleTxt');
-    if(t) t.textContent = '나 · ' + (MODE_LABEL[AV.mode] || '데모');
+    if(t) t.textContent = '나 · ' + (MODE_LABEL[AV.mode] || '예시 위치');
   }
   window.v93UpdateAvatarPos = updateAvatarPos;
 
@@ -16703,7 +16703,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
       if(sp.kind === 'gu'){ dd = (guAt(+st.lon, +st.lat) === sp.code) ? '지금 이 구' : ''; }
       else { dd = '약 ' + fmtDist(dst(+st.lon, +st.lat, sp.lon, sp.lat)); }
     }
-    var sub = sp.kind === 'hotspot' ? ('인기 장소 5곳 · ' + (sp.type || '') + (sp.desc ? ' · ' + sp.desc : ''))
+    var sub = sp.kind === 'hotspot' ? ('인기 장소 · ' + (sp.type || '') + (sp.desc ? ' · ' + sp.desc : ''))
       : sp.kind === 'street' ? ('특화거리 · ' + (sp.type_ko || sp.type || '') + ' · 시설 ' + fmtN(sp.poi || 0) + '곳')
       : ('구·군 · 대표 ' + (sp.rep_dong || '') + ' · 특화거리 ' + fmtN((SPOTS_KIND.street.filter(function(x){ return x.gu_code === sp.code; })).length) + '곳');
     return '<button class="v94spotrow' + (done ? ' done' : '') + '" type="button" data-v94spot="' + escq(sp.id) + '" data-done="' + (done ? '1' : '0') + '" onclick="kriExploreV94.flyToSpot(\'' + escq(sp.id) + '\')">'
@@ -20816,9 +20816,9 @@ const KRI_DONGS_V97={"version":"9.7.0","generated":"2026-12-21","source":"data/v
   function rankHTML(){
     var list = rankList(_rankFilter).slice(0, RANK_LIMIT);
     var h = '<section class="v98rk" data-v98="rankcard">'
-      + '<h3>⭐ 단골·체감 랭킹 <small>단골 수 · 인증 수 · 최근 체감 혼잡도</small></h3>'
+      + '<h3>⭐ 단골·체감 순위 <small>단골 수 · 인증 수 · 최근 체감 혼잡도</small></h3>'
       + '<p class="v98rksig">이 기기 저장(⭐ 단골·🏠 동네 인증)과 공유 의견(⭐ 단골 팁·👣 발자국)을 합친 순위예요 · 서버에서 모은 값이 아니에요</p>'
-      + '<div class="v98rkc" role="group" aria-label="랭킹 분류">'
+      + '<div class="v98rkc" role="group" aria-label="순위 분류">'
       + RANK_FILTERS.map(function(f){
           var on = _rankFilter === f[0];
           return '<button type="button" class="v98rkf' + (on ? ' on' : '') + '" data-v98rkf="' + f[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '" onclick="kriLocalV98.setRankFilter(\'' + f[0] + '\')">' + f[1] + '</button>';
@@ -21181,7 +21181,7 @@ const KRI_DONGS_V97={"version":"9.7.0","generated":"2026-12-21","source":"data/v
         try{
           var el = $('rank'); if(!el) return r;
           var old = el.querySelector('[data-v98="rankbar"]'); if(old) old.remove();
-          el.insertAdjacentHTML('beforeend', '<div class="v98rkbar" data-v98="rankbar"><button type="button" class="v98rkbtn" data-v98="ranklink" onclick="kriLocalV98.openExploreRank()">⭐ 단골·체감 랭킹 보기 (탐험 탭) ›</button></div>');
+          el.insertAdjacentHTML('beforeend', '<div class="v98rkbar" data-v98="rankbar"><button type="button" class="v98rkbtn" data-v98="ranklink" onclick="kriLocalV98.openExploreRank()">⭐ 단골·체감 순위 보기 (탐험 탭) ›</button></div>');
         }catch(e){}
         return r;
       };
@@ -25038,8 +25038,9 @@ var qrcode = function() {
     } else {
       h += '<p class="v100s-hint" data-v100="recent-empty">아직 최근 본 곳이 없어요. 아래 인기 추천을 누르면 바로 이동해요.</p>';
     }
-    h += '<div class="v100s-title" data-v100="popular-title">🔥 인기 추천</div><div class="v100s-chips">';
+    h += '<div class="v100s-title" data-v100="popular-title">🔥 부산 인기 추천</div><div class="v100s-chips">';
     POPULAR.forEach(function(p, i){
+      if(i===3) h += '</div><div class="v100s-title" data-v100="popular-nation">🇰🇷 전국 비교 예시</div><div class="v100s-chips">';
       h += '<button type="button" class="v100chip" data-v100-chip="' + i + '">' + escq(p.label) + '</button>';
     });
     h += '</div>';
@@ -27265,7 +27266,7 @@ var qrcode = function() {
       + '<div class="v103list" data-v103="list">' + cards + '</div>'
       + empty
       + '<div class="v103fbtns"><button type="button" class="v103packbtn" id="v103PackBtn" data-v103="packopen">🧺 내 단골·찜 묶음 코스</button></div>'
-      + '<p class="v103fnote">배지 ⭐ 단골 · 🏠 인증 · 일반 · 👍 공감은 의견 공감과 합산돼 · 🗺️ 지도에서 보기를 누르면 그 곳으로 이동해. 초기 안내(시드) 글은 빼고 실제 남긴 팁·체감만 시간순으로 보여줘.</p>';
+      + '<p class="v103fnote">배지 ⭐ 단골 · 🏠 인증 · 일반 · 👍 공감은 의견 공감과 함께 세요 · 🗺️ 지도에서 보기를 누르면 그곳으로 이동해요. 안내 예시 글은 빼고 실제 남긴 팁·체감만 시간순으로 보여줘요.</p>';
     el.setAttribute('data-rendered', '1');
     _feedSig = feedSig();
     window._v103Feed = { total:data.items.length, shown:list.length, filter:state.filter, counts:counts, at:clockTxt(),
@@ -35453,7 +35454,7 @@ const KRI_BOT_ROUTES_V114={"version":114,"generatedAt":"2026-12-23","source":"da
       + '<div class="v116t-row" data-v116="score"><div class="v116t-rl"><small>⭐ 동네 신뢰 점수</small>'
       + '<b>' + escq(s.score.gradeText) + ' · ' + escq(ts ? ts.fmtScore(s.score.now) : String(s.score.now)) + '점</b></div>'
       + '<em class="v116t-rd' + (sd > 0 ? ' up' : '') + '">' + escq(sdTxt) + '</em></div>'
-      + '<div class="v116t-row" data-v116="rank"><div class="v116t-rl"><small>🏆 TOP 3 순위 변화</small>'
+      + '<div class="v116t-row" data-v116="rank"><div class="v116t-rl"><small>🏆 인기 이웃 순위 변화</small>'
       + '<b data-v116="ranktext">' + escq(s.rank.text) + '</b></div>'
       + '<em class="v116t-rd">' + escq(s.rankTotal ? (dong + ' 참여자 ' + s.rankTotal + '명 중') : '아직 참여자 없음') + '</em></div>'
       + '</div>'
@@ -35583,7 +35584,7 @@ const KRI_BOT_ROUTES_V114={"version":114,"generatedAt":"2026-12-23","source":"da
 
     var x2 = X + bw + gap2;
     rrFill(c, sh, x2, y, bw, bh, 22, 'rgba(255,255,255,0.08)', 'rgba(245,197,66,0.55)', 2);
-    T('🏆 TOP 3 순위 변화', x2 + 24, y + 40, F('800', 24), '#ffe9a6', 'left', bw - 48);
+    T('🏆 인기 이웃 순위 변화', x2 + 24, y + 40, F('800', 24), '#ffe9a6', 'left', bw - 48);
     var rt = (spec.rank && spec.rank.text) ? spec.rank.text : '순위권 밖';
     var rts = fitSz(c, sh, rt, 34, bw - 48, 22, '900');
     T(rt, x2 + 24, y + 96, F('900', rts), '#ffffff', 'left', bw - 48);
@@ -35938,7 +35939,7 @@ const KRI_BOT_ROUTES_V114={"version":114,"generatedAt":"2026-12-23","source":"da
     var box = $('v117Mission');
     if (!box){
       box = document.createElement('div'); box.id = 'v117Mission'; box.className = 'v117m';
-      box.setAttribute('data-v117', 'missionbox'); box.setAttribute('aria-label', '오늘의 동네 미션과 연속 활동');
+      box.setAttribute('data-v117', 'missionbox'); box.setAttribute('aria-label', '오늘 할 일과 연속 활동');
     }
     if (box.parentNode !== today || !today.contains(box)){
       var anchor = today.querySelector('.v116t-metrics');
@@ -35949,9 +35950,9 @@ const KRI_BOT_ROUTES_V114={"version":114,"generatedAt":"2026-12-23","source":"da
   }
   function missionHTML(snap){
     var mis = snap.missions, st = snap.streak;
-    var h = '<div class="v117m-head"><b class="v117m-title">🎯 오늘의 동네 미션 <span data-v117="mcount">' + mis.done + '/' + mis.total + '</span></b>'
+    var h = '<div class="v117m-head"><b class="v117m-title">🎯 오늘 할 일 <span data-v117="mcount">' + mis.done + '/' + mis.total + '</span></b>'
       + '<span class="v117m-streak' + (st.todayActive ? ' on' : '') + '" data-v117="streak" data-streak="' + st.streak + '">' + escq(st.label) + '</span></div>'
-      + '<div class="v117m-list" role="list" aria-label="오늘의 동네 미션 3종">';
+      + '<div class="v117m-list" role="list" aria-label="오늘 할 일 3가지">';
     for (var i = 0; i < mis.items.length; i++){
       var it = mis.items[i];
       h += '<div class="v117m-item' + (it.done ? ' done' : '') + '" role="listitem" data-v117="mission" data-id="' + escq(it.id) + '" data-done="' + (it.done ? '1' : '0') + '">'
@@ -36785,10 +36786,10 @@ const KRI_BOT_ROUTES_V114={"version":114,"generatedAt":"2026-12-23","source":"da
     var h = '<div class="v119pf-top">'
       + '<span class="v119pf-av' + (isAi ? ' ai' : '') + '" aria-hidden="true">' + escq(av) + '</span>'
       + '<span class="v119pf-id"><b class="v119pf-name" data-v119="pname">' + escq(d.author) + '</b>'
-      + '<small class="v119pf-grade" data-v119="pgrade">' + escq(d.grade.icon + ' ' + d.grade.label) + (isAi ? ' · TOP 3 랭킹 제외' : '') + '</small></span>'
+      + '<small class="v119pf-grade" data-v119="pgrade">' + escq(d.grade.icon + ' ' + d.grade.label) + (isAi ? ' · 인기 이웃 순위 제외' : '') + '</small></span>'
       + '</div>';
     if (isAi){
-      h += '<p class="v119pf-note" data-v119="ainote">🤖 AI 동네지기 · 랭킹·신뢰 가중치 제외 (질문·길 제보에 함께 참여해요)</p>';
+      h += '<p class="v119pf-note" data-v119="ainote">🤖 AI 동네지기 · 인기 이웃 순위·신뢰 가중치 제외 (질문·길 제보에 함께 참여해요)</p>';
     } else {
       h += '<p class="v119pf-rank" data-v119="rank">'
         + (d.rank ? (escq(d.rank.dong + ' 인기 이웃 ' + d.rank.rank + '위 / ' + d.rank.total + '명') + (d.rank.inTop3 ? ' · 👑 인기 이웃 3명' : '') + ' · 점수 ' + d.score)
@@ -37278,7 +37279,7 @@ const KRI_BOT_ROUTES_V114={"version":114,"generatedAt":"2026-12-23","source":"da
     var box = $('v120Trust');
     if (!box){
       box = document.createElement('div'); box.id = 'v120Trust'; box.className = 'v120t';
-      box.setAttribute('data-v120', 'trustguide'); box.setAttribute('aria-label', '동네 신뢰 다음 등급 가이드와 최근 변동');
+      box.setAttribute('data-v120', 'trustguide'); box.setAttribute('aria-label', '동네 신뢰 다음 등급 안내와 최근 변동');
     }
     var rows = today.querySelector('.v116t-rows');
     var scoreRow = today.querySelector('[data-v116="score"]');
@@ -37294,7 +37295,7 @@ const KRI_BOT_ROUTES_V114={"version":114,"generatedAt":"2026-12-23","source":"da
   }
   function trustHTML(d){
     var g = d.guide, hist = d.history;
-    var h = '<div class="v120t-head"><b class="v120t-k">🎖 다음 등급 가이드</b>'
+    var h = '<div class="v120t-head"><b class="v120t-k">🎖 다음 등급 안내</b>'
       + '<span class="v120t-cur" data-v120="cur">' + escq(g.gradeText) + ' · ' + escq(String(g.score)) + '점</span></div>'
       + '<div class="v120t-need" data-v120="need">' + escq(g.headline) + '</div>'
       + '<div class="v120t-bar" data-v120="bar" role="progressbar" aria-label="다음 등급 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + g.pct + '"><span data-v120="barfill" style="width:' + g.pct + '%"></span></div>'
@@ -43660,7 +43661,7 @@ window.kriLocalV130={version:'13.0.0',count:DATA?DATA.items.length:0,items:funct
       if (open){
         btn.innerHTML = '<b>▴ 오늘 기록·동네 탐험 접기</b><span>탭하면 접혀요</span>';
       } else {
-        btn.innerHTML = '<b>📊 오늘 기록·동네 탐험 펼치기</b><span>요약 · 내 동네 · 랭킹 · 스탬프</span>';
+        btn.innerHTML = '<b>📊 오늘 기록·동네 탐험 펼치기</b><span>요약 · 내 동네 · 순위 · 스탬프</span>';
       }
       UI.foldBtnBuilds++;
     }
@@ -47847,7 +47848,7 @@ const KRI_FACILITY_V180={"version":"18.0","generated":"2026-12-29","source":"OSM
    setTimeout(function(){
     var texts=document.querySelectorAll('#map text');
     for(var i=0;i<texts.length;i++){
-     if((texts[i].textContent||'').trim().indexOf('나 · 데모')>=0){showDemoBanner();return;}
+     if((texts[i].textContent||'').trim().indexOf('나 · 예시 위치')>=0){showDemoBanner();return;}
     }
    },900);
   },true);
