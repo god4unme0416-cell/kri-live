@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1419"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v20.0</title>
+<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v20.2</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:#0f1419;color:#eef2f5}
 header{padding:10px 14px 4px}h1{font-size:20px;margin:0}.sub{display:none}
@@ -1781,7 +1781,7 @@ body.v101-zcc:not(.map-short).zc-open #zcCloseBtn{display:flex!important;grid-ar
 .v107sync[data-state="pending"]{background:var(--c-accent-ink);border-color:#fbbf24;color:#fff7dc}
 .v107sync[data-state="offline"]{background:#7f1d1d;border-color:#fca5a5;color:#fee2e2}
 /* P1-11: 작성폼 기본 접기 · 헤더 '+ 글쓰기' 토글 */
-.v107-writebtn{flex:none;min-height:36px;min-width:44px;padding:0 12px;border-radius:999px;border:1px solid var(--c-accent);background:var(--c-accent);color:var(--c-panel);font-size:var(--fs-body-xs);font-weight:900;line-height:1.2}
+.v107-writebtn{flex:none;min-height:44px;min-width:44px;padding:0 12px;border-radius:999px;border:1px solid var(--c-accent);background:var(--c-accent);color:var(--c-panel);font-size:var(--fs-body-xs);font-weight:900;line-height:1.2}
 .v107-writebtn[aria-expanded="true"]{background:transparent;color:var(--c-accent-soft)}
 .v107sub{margin:4px 0 0;font-size:12px;line-height:1.45;color:#bfe4ff}
 .v107-syncbtn{width:100%;margin-top:6px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid #9fd8ff;background:#1d4b78;color:var(--c-surface);font-size:var(--fs-body-xs);font-weight:800}
@@ -2099,7 +2099,7 @@ body.v110-ui #v107Bubbles .v107-bubble{pointer-events:auto}
 #v109FilterBar{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 30px 0 0;margin:0 0 2px;border:0;background:transparent;border-radius:0;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent)}
 #v109FilterBar::-webkit-scrollbar{display:none}
 #v109FilterBar .v109f-row,#v109FilterBar .v109s-row{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;margin:0;padding:0;flex:none}
-#v109FilterBar .v109s-row{border-left:1px solid #c9d6e2;padding-left:8px;margin-left:2px}
+#v109FilterBar .v109s-row{order:-1;border-right:1px solid #c9d6e2;padding-right:8px;margin-right:2px} /* v20.2: 정렬 칩이 가로 스크롤 맨 뒤라 안 보여 맨 앞으로 */
 #v109FilterBar .v109s-lb{display:inline;font-size:12px}
 #v109FilterBar .v109-fchip,#v109FilterBar .v109-schip{flex:none;padding:0 7px;white-space:nowrap;scroll-snap-align:start}
 #v107Composer{margin:0 0 4px;padding:2px 8px 4px}
@@ -2779,7 +2779,7 @@ body.v126-walking #v111Hl{display:none!important}
    #v128InfGuide : 수다 탭 인플루언서 TOP 3 가 비었을 때 '인플루언서가 되는 3단계' + 첫 한마디 CTA
    글자 12px 이상 · 터치 44px 이상(ui_lint). */
 
-#v128Ex{margin:8px 0 10px;padding:10px 10px 8px;border:1px solid #b7dfd8;border-radius:14px;background:linear-gradient(180deg,#f1fbf8 0%,var(--c-surface) 100%);box-shadow:0 2px 8px rgba(8,20,30,.06);box-sizing:border-box;max-width:100%}
+#v128Ex{margin:6px 0 8px;padding:8px 10px 6px;border:1px solid #b7dfd8;border-radius:14px;background:linear-gradient(180deg,#f1fbf8 0%,var(--c-surface) 100%);box-shadow:0 2px 8px rgba(8,20,30,.06);box-sizing:border-box;max-width:100%}
 .v128ex-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .v128ex-t{font-size:14px;font-weight:900;color:#0b3b38;line-height:1.25;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .v128ex-all{flex:0 0 auto;min-height:44px;padding:0 10px;border:1px solid #9fd3c8;border-radius:999px;background:var(--c-surface);color:#0b5f54;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}
@@ -2793,9 +2793,9 @@ body.v126-walking #v111Hl{display:none!important}
 .v128ex-name{font-size:14px;font-weight:900;color:#0f2a3a;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .v128ex-meta{font-size:12px;font-weight:700;color:#33545c;line-height:1.3;overflow-wrap:anywhere} /* v18.3: 길 길이가 …로 잘리지 않게 줄바꿈 */
 .v128ex-d{flex:0 0 auto;font-size:var(--fs-body-xs);font-weight:900;color:#0b5f54;white-space:nowrap}
-.v128ex-now{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
+.v128ex-now{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;flex-wrap:nowrap}
 .v128ex-here{font-size:12px;font-weight:700;color:#33545c;flex:1 1 auto;min-width:0;line-height:1.3}
-.v128ex-stamp{flex:0 0 auto;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:#0f5c8c;color:var(--c-surface);font-size:12px;font-weight:900;cursor:pointer}
+.v128ex-stamp{flex:0 0 auto;min-height:44px;padding:0 10px;white-space:nowrap;border:0;border-radius:12px;background:#0f5c8c;color:var(--c-surface);font-size:12px;font-weight:900;cursor:pointer}
 .v128ex-stamp:active{background:#0b4768}
 .v128ex-prog{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:12px;font-weight:800;color:#0b3b38;line-height:1.3}
 .v128ex-src{margin:4px 0 0;font-size:12px;font-weight:600;color:#5d7688;line-height:1.3}
@@ -9505,7 +9505,7 @@ document.addEventListener('pointerup',function(e){
 })();
 
 
-/* ---- KRI v20.0 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
+/* ---- KRI v20.2 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
 /* ===== KRI Domain · util.js (순수 유틸 · I/O 없음) =====
    v97~v103 여러 파일에 흩어져 있던 문자열 정규화 · 숫자 포맷 · pad2 · UTF-8 base64url · 키드 메모이제이션을
    한 곳에 모은 순수 함수 모음. DOM · fetch · 저장소 · 브리지 접근 없음. */
@@ -12989,14 +12989,16 @@ document.addEventListener('pointerup',function(e){
     var t = trustApi();
     var s = normSort(sortId);
     var arr = (Array.isArray(posts) ? posts : []).slice();
+    function guideSeed(p){ return !!(p && p.seed && !isAiPost(p)); } /* v20.1: 안내 예시 글은 실제 글 뒤로 */
     if (s === 'new'){
-      arr.sort(function(a, b){ return String((b && b.createdAt) || '').localeCompare(String((a && a.createdAt) || '')); });
+      arr.sort(function(a, b){ var ga = guideSeed(a) ? 1 : 0, gb = guideSeed(b) ? 1 : 0; if (ga !== gb) return ga - gb; return String((b && b.createdAt) || '').localeCompare(String((a && a.createdAt) || '')); });
       return arr;
     }
     function blind(p){ var st = statOf(p, state); return (st && st.blinded) ? 1 : 0; }
     function score(p){ try{ return t ? t.postScore(p, state || {}) : 0; }catch(e){ return 0; } }
     function heat(p){ var st = statOf(p, state); return st ? (st.heat || 0) : 0; }
     arr.sort(function(a, b){
+      var ga = guideSeed(a) ? 1 : 0, gb = guideSeed(b) ? 1 : 0; if (ga !== gb) return ga - gb;
       var ba = blind(a), bb = blind(b);
       if (ba !== bb) return ba - bb;
       var d = score(b) - score(a); if (d) return d;
@@ -15015,7 +15017,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
 });
 
 
-/* ---- KRI v20.0 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
+/* ---- KRI v20.2 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
 /* ===== KRI Services · storage_service.js =====
    브라우저 저장소 어댑터 · localStorage(kri-*) + IndexedDB(kri-v93-sync) 읽기/쓰기 추상화.
    도메인 규칙은 담지 않고 저장/읽기만 한다. window.KRIServices.storage 로 노출. */
@@ -20030,14 +20032,14 @@ const KRI_DONGS_V97={"version":"9.7.0","generated":"2026-12-21","source":"data/v
   function coreMetrics(t){
     var out = {flow:{main:'미확인', sub:''}, live:{main:'미확인', sub:''}, feat:{main:'', sub:''}};
     var ls = liveNow();
-    out.live.main = (ls.temp != null ? ('기온 ' + ls.temp + '℃') : '기온 미확인') + ' · ' + (ls.pm10 != null ? ('미세먼지 ' + ls.pm10 + '㎍/㎥' + (ls.pm_text ? (' ' + ls.pm_text) : '')) : '미세먼지 미확인');
-    out.live.sub = '🚗 도로 소통 ' + fmtN(ls.sections) + '구간 · 정체 ' + fmtN(ls.congestions) + '곳 · ' + (ls.live ? '실시간 정보' : '날씨·도로 모두 저장된 값이라 지금과 다를 수 있어요') + (ls.at ? (' · 기준 ' + ls.at) : '');
+    out.live.main = (ls.live ? '' : '저장된 날씨 · ') + (ls.temp != null ? ('기온 ' + ls.temp + '℃') : '기온 미확인') + ' · ' + (ls.pm10 != null ? ('미세먼지 ' + ls.pm10 + '㎍/㎥' + (ls.pm_text ? (' ' + ls.pm_text) : '')) : '미세먼지 미확인');
+    out.live.sub = '🚗 도로 정체 ' + fmtN(ls.congestions) + '곳/' + fmtN(ls.sections) + '구간 · ' + (ls.live ? '실시간 정보' : '저장된 값이라 지금과 다를 수 있어요') + (ls.at ? (' (기준 ' + ls.at + ')') : ''); /* v20.2: 기준 날짜 고아 줄 방지 */
     try{
       if(!t){
         var r = R.find(function(x){ return x.name === sel; }) || R[0];
         var day = r.pop * .58 + r.workers, night = r.pop * .98 + r.workers * .01;
         var pres = (typeof presence === 'function') ? presence(r) : null;
-        out.flow.main = hour + '시 약 ' + fmtN(pres != null ? pres : day) + '명 머무는 것으로 추정';
+        out.flow.main = hour + '시 약 ' + fmtN(pres != null ? pres : day) + '명 추정'; /* v20.2: '추정' 고아 줄 방지 */
         out.flow.sub = '사는 사람 대비 약 ' + ((pres != null ? pres : day) / r.pop).toFixed(1) + '배 · 밤에는 약 ' + fmtN(night) + '명 (추정)'; /* v19.8 배수 연결 + v20.0 낮 값은 위 줄과 중복이라 제거 */
         out.feat.main = (typeof character === 'function') ? character(r) : '';
         out.feat.sub = '평균 나이 약 ' + Math.round(r.avg_age) + '세 · 사람 1,000명당 사업체 약 ' + Math.round(r.business_per_1000) + '곳 · 사는 사람 ' + fmtN(r.pop) + '명';
@@ -29829,7 +29831,7 @@ var qrcode = function() {
       var acc = st.resolved && st.resolvedReplyId === r.id;
       var rai = false; try{ rai = !!(pt.isAi && pt.isAi(r)); }catch(e){}
       h += '<div class="v107rep-item' + (acc ? ' acc' : '') + (rai ? ' ai' : '') + '" data-v107="replyitem" data-reply="' + escq(r.id) + '" data-ai="' + (rai ? '1' : '0') + '">'
-        + '<div class="v107rep-h"><b>' + escq(r.author || '익명') + '</b><small>' + escq(pt.timeAgo(r.createdAt)) + '</small>'
+        + '<div class="v107rep-h"><b>' + escq(r.author || '익명') + '</b>' + (rai ? '' : '<small>' + escq(pt.timeAgo(r.createdAt)) + '</small>') /* v20.2: AI 답글 옛 날짜만 보여 낡아 보임 */
         + (rai ? '<span class="v107-bdg ai" data-v107="aibadge">' + escq(pt.AI_BADGE || '🤖 AI 동네지기') + '</span>' : '')
         + (acc ? '<span class="v107-bdg resolved">✅ 채택된 답변</span>' : '')
         + '<button type="button" class="v107-bdg v112jump donggo" data-v112="jumpdong"' + jumpDongAttrs + ' aria-label="📍 이 동네 보기 · 지도에서 ' + escq(((p.gu || '') + ' ' + (p.dong || '')).trim()) + ' 보기">📍 이 동네 보기</button>'
@@ -30019,7 +30021,7 @@ var qrcode = function() {
     /* v19.8+v20.0: '못…'·'한 발짝도…'처럼 부사·조사 붙은 어절로 끝나면
        끝 어절을 거슬러 빼 문장 중간 느낌을 줄인다 */
     var guard = 0;
-    while (guard++ < 4 && /\s+(못|안|더|좀|막|꼭|한|두|세|네|이|그|저)$/.test(cut) || guard <= 4 && /[가-힣]+(도|만|까지|부터|조차|마저|는|은|을|를)$/.test(cut.split(' ').pop() || '') && cut.split(' ').length > 3) {
+    while (guard++ < 4 && /\s+(못|안|더|좀|막|꼭|한|두|세|네|이|그|저)$/.test(cut) || guard <= 4 && /[가-힣]+(도|만|까지|부터|조차|마저|는|은|을|를|어서|아서|면서|니까|지만|는데|서)$/.test(cut.split(' ').pop() || '') && cut.split(' ').length > 3) {
       var prev = cut.lastIndexOf(' '); if (prev < 8) break; cut = cut.slice(0, prev);
     }
     return cut + '…';
@@ -43346,7 +43348,7 @@ window.kriLocalV130={version:'13.0.0',count:DATA?DATA.items.length:0,items:funct
       + '<button type="button" class="v128ex-all" data-v128="allwalks" aria-label="주요 길 ' + total + '곳 전체 보기">주요 길 전체 ' + total + '곳 ›</button>'
       + '</div>'
       + '<p class="v128ex-s">' + (near.length
-          ? ('지금 자리에서 2km 안에 있는 주요 길 ' + near.length + '곳 · 누르면 지도에 그 길을 그려요')
+          ? ('2km 안 주요 길 ' + near.length + '곳 · 거리는 직선거리 · 누르면 지도에 그려요') /* v20.2: 아래 고아 출처 줄을 여기로 합침 */
           : '가까운 곳부터 찾았어요') + '</p>'
       + '<div class="v128ex-list" role="group" aria-label="2km 안에 있는 산책길">';
     if (!near.length) h += '<p class="v128ex-empty" data-v128="nowalk">근처 2km 안에 주요 산책길이 없어요. 위 주요 길 전체 ' + total + '곳 › 버튼에서 전체 주요 길을 볼 수 있어요.</p>';
@@ -43364,17 +43366,17 @@ window.kriLocalV130={version:'13.0.0',count:DATA?DATA.items.length:0,items:funct
       var gname = '';
       try{ gname = guName(window.kriExploreV94 && kriExploreV94.guAt ? kriExploreV94.guAt(+av.lon, +av.lat) : ''); }catch(e){}
       hereTxt = gname;
-      if (nr && nr.spot) hereTxt += (gname ? ' · ' : '') + (nr.inside ? '' : '가장 가까운 스탬프 장소 ') + String(nr.spot.name).replace(/([\uAC00-\uD7A3])거리$/, '$1 거리') + /* v19.8: 의료·병원거리 표기 정합 */ (nr.dist != null ? ' (' + fmtDist(Math.max(0, nr.inside ? 0 : nr.dist)) + ')' : '');
+      if (nr && nr.spot) hereTxt += (gname ? ' · ' : '') + (nr.inside ? '' : '가장 가까운 스탬프 장소: ') + String(nr.spot.name).replace(/([\uAC00-\uD7A3])거리$/, '$1 거리') + /* v19.8: 의료·병원거리 표기 정합 */ (nr.dist != null ? ' (' + fmtDist(Math.max(0, nr.inside ? 0 : nr.dist)) + ')' : '');
     }
     h += '<div class="v128ex-now">'
       + '<span class="v128ex-here" data-v128="here">📍 지금 자리: ' + escq(hereTxt) + '</span>'
       + '<button type="button" class="v128ex-stamp" data-v128="stamp">' + (nr && nr.inside ? '🎖 여기 스탬프 찍기' : '🎖 지금 자리 스탬프 확인') + '</button>'
       + '</div>';
     if (st && st.total){
-      var nx = st.next ? ('스탬프 ' + Math.max(1, Math.ceil(st.next.min * st.total / 100) - st.visited) + '곳 더 모으면 ' + st.next.icon + ' ' + st.next.title) : '최고 칭호 달성!';
-      h += '<div class="v128ex-prog"><span>🎖 스탬프 모은 곳 ' + st.visited + '/' + st.total + '곳</span><span>' + escq(nx) + '</span></div>';
+      var nx = st.next ? ('' + Math.max(1, Math.ceil(st.next.min * st.total / 100) - st.visited) + '곳 더 모으면 ' + st.next.icon + ' ' + st.next.title) : '최고 칭호 달성!';
+      h += '<div class="v128ex-prog"><span>🎖 스탬프 ' + st.visited + '/' + st.total + '곳</span><span>' + escq(nx) + '</span></div>';
     }
-    h += '<p class="v128ex-src">길 위치는 오픈스트리트맵 지도 자료 기준이에요 · 거리는 지금 자리에서 직선거리예요</p>';
+    
     return h;
   }
 
