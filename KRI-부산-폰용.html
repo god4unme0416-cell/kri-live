@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1419"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v19.7</title>
+<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v19.9</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:#0f1419;color:#eef2f5}
 header{padding:10px 14px 4px}h1{font-size:20px;margin:0}.sub{display:none}
@@ -11,7 +11,7 @@ header{padding:10px 14px 4px}h1{font-size:20px;margin:0}.sub{display:none}
 .street{fill:none;stroke:#5b6b7c;stroke-linecap:round;pointer-events:none}.street.main{stroke:#5d7186}.street.car{stroke:#5b6b7c}.street.car-main{stroke:#3f5069}.street.walk{stroke:#2f9e8f;stroke-linecap:round}
 .legend{gap:8px;flex-wrap:wrap;justify-content:flex-start!important}.legend .sw{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.legend .line{display:inline-block;width:22px;height:6px;border-radius:3px;background:#c7d3de;box-shadow:0 0 0 2px #33424f}.legend .walkline{display:inline-block;width:22px;border-top:3px dotted #5eead4}.legend .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ffd34d;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #14202a}.legend .halo{display:inline-block;width:12px;height:12px;border-radius:50%;background:rgba(20,200,170,.55);box-shadow:0 0 0 2px #fff}.legend .halo.metro{background:rgba(190,120,255,.6);border-radius:2px;transform:rotate(45deg)}
 .bldg{pointer-events:none}.poi{pointer-events:none;text-anchor:middle}.poi-bg{fill:rgba(10,18,25,.78);stroke:rgba(255,255,255,.65);stroke-width:.25}.bldg .top{stroke:rgba(43,32,20,.95);stroke-width:var(--bsw,.35)}.bldg .base{fill:rgba(60,45,25,.14);stroke:rgba(43,32,20,.9);stroke-width:var(--bsw,.35)}.bldg polygon,.bldg path{stroke-linejoin:round;shape-rendering:geometricPrecision}
-.roadname{fill:#fff;font-weight:700;paint-order:stroke;stroke:rgba(10,18,25,.85);pointer-events:none}
+.roadname{fill:#fff;font-weight:700;font-family:system-ui,"Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;font-variant-numeric:normal;letter-spacing:normal;paint-order:stroke;stroke:rgba(10,18,25,.85);pointer-events:none}
 .bldgname{fill:#eaf4ff;font-weight:600;paint-order:stroke;stroke:rgba(10,18,25,.8);pointer-events:none}.bldg .side{stroke:rgba(43,32,20,.9);stroke-width:var(--bsw,.3)}.bldg .front{stroke:rgba(43,32,20,.92);stroke-width:var(--bsw,.35)}
 .person{pointer-events:none}.person .shadow{fill:rgba(0,0,0,.38)}.person .limb{fill:none;stroke-linecap:round}
 .person .leg{transform-box:fill-box;transform-origin:100% 0;transform:rotate(14deg)} /* 다리 CSS 애니메이션 제거: 사람 60명×팔다리 240개 애니메이션이 폰에서 SVG 전체를 다시 그려 파란 배경이 번쩍였다. 걷는 이동은 animate()가 담당 */
@@ -126,8 +126,6 @@ header{padding:6px 12px 2px}h1{font-size:16px;display:inline}.sub{display:none}
 #dlMsg{white-space:nowrap}
 #searchMsg{font-size:12px;color:#f5c542;white-space:nowrap;align-self:center}
 /* 시간대 활기: 재생 + 24시간 막대 (유령 구간이 한눈에) */
-#playBtn{border:0;border-radius:999px;background:#f5c542;color:#111;font-weight:800;font-size:12px;padding:6px 10px;cursor:pointer}
-#playBtn.on{background:#ff6b5e;color:#fff}
 #vitalBox{order:5;width:100%;margin:2px 0 4px}
 #vitalHead{display:block;font-size:12px;color:#cfe0ea;margin:0 0 3px}
 #vitalHead b{color:#fff}
@@ -159,7 +157,6 @@ header{display:none}
 .time{flex:none;margin:0;padding:7px 10px calc(7px + env(safe-area-inset-bottom));background:#111a22;border-top:1px solid #22303c;border-radius:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
 .time b{font-size:16px;min-width:44px}
 #clockDesc{display:none}
-#playBtn{padding:7px 11px}
 #hour{flex:1;min-width:110px;width:auto;order:0;height:28px}
 #vitalToggle{border:1px solid #33424f;background:#18222b;color:#dbe6ee;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:700}
 #vitalToggle.on{background:#f5c542;color:#111}
@@ -426,7 +423,7 @@ body{width:100vw;max-width:none!important;height:100%;height:100vh;height:100dvh
 #map{flex:1 1 auto;min-height:0;width:100%;height:100%;max-width:none!important;display:block}
 .time{flex:none;margin:0;padding:4px calc(10px + var(--kri-sr)) 4px calc(10px + var(--kri-sl));gap:4px 8px;background:#111a22;border-top:1px solid #22303c;border-radius:0}
 .time b{font-size:16px}
-#playBtn,#vitalToggle{min-height:44px}
+#vitalToggle{min-height:44px}
 #hour{height:44px}
 
 /* 3) 접이식 #stage 칩: 기본 1줄(44px) · 탭하면 상세 펼침 · 오른쪽 zoomctl(92px+여백)과 절대 안 겹침 */
@@ -943,6 +940,10 @@ body.sheet-open #v94Dock{display:none!important}
   .v94qbtn{font-size:var(--fs-body-xs)}
 }
 
+/* v19.9: 스탬프 토스트는 상단 중앙(범례·도로 카드 버튼과 겹침)에서 하단으로 분리, 범례 펼침 중 숨김 */
+.v94toast[data-kind="stamp"]{top:auto;bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+body:has(#v174LegendBtn[aria-expanded="true"]) .v94toast[data-kind="stamp"]{display:none!important}
+
 /* ===== KRI v9.5 (2026-12-21): 전국 시·도 → 시·군·구 3단 확장 · 전국 비교·랭킹 · 부산 밖 GPS 인식 ===== */
 /* 도크 첫 줄에 탐험 pill + 🇰🇷 전국 보기 버튼 (v94 도크 높이 유지) */
 .v95dockrow{display:flex;align-items:center;gap:6px;width:100%;pointer-events:none}
@@ -1174,6 +1175,7 @@ body.v95-nation #v95Nation{display:flex}
 /* 카드 맨 위 ① 동네 인증·단골 + ② 핵심 3지표 */
 .v97top{margin:0 0 4px;padding:0}
 .v97tgt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin:0 0 6px}
+.v97tgt .nm{font-family:system-ui,"Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;font-variant-numeric:normal;letter-spacing:normal}
 .v97tgt b{font-size:16px;color:var(--c-bg);line-height:1.3;overflow-wrap:anywhere}
 .v97tgt span{font-size:12px;color:var(--c-text-soft);font-weight:700;overflow-wrap:anywhere}
 
@@ -1418,6 +1420,8 @@ body.v95-nation #v95Nation{display:flex}
   .v100modal{align-items:center}
 }
 .v100s-clear{display:block;width:100%;min-height:44px;margin-top:10px;padding:0 14px;border-radius:12px;border:1px solid rgba(245,197,66,.55);background:#182a3a;color:var(--c-accent-soft);font-size:14px;font-weight:800;cursor:pointer}
+
+.v100tx .nm{font-family:system-ui,"Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;font-variant-numeric:normal;letter-spacing:normal}
 
 /* ===== KRI v10.1 (2026-12-21): 🎯 목적별 1초 모드 + 🧹 첫 화면 HUD 다이어트 + 🔍 검색 결과 ⚡ 미리보기 ===== */
 
@@ -2966,7 +2970,9 @@ body.map-short #zcMoreBtn,body.v101-zcc:not(.map-short) #zcMoreBtn{font-size:13p
 /* v18.6: 시트 열림(map-short) 좁은 칸에서 '지도 도구'가 두 줄로 깨지지 않게 */
 body.map-short #zcMoreBtn{white-space:nowrap!important;font-size:12px!important;letter-spacing:-1.5px!important}
 
-/* v19.7 검수 보정(로컬): 범례 펼침 패널(좌 8~278 · 56~216)이 왼쪽으로 옮긴 말풍선 토글(112~156)을 덮지 않게 아래로 내림 */
+/* v19.9 피클 검수: 이모지-도로명 span 분리 + 범례 펼침 시 말풍선 토글 내림(로컬 보정 정식 반영) */
+.kri-emoji{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+.kri-roadname{font-family:system-ui,"Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;font-variant-numeric:normal;letter-spacing:normal}
 body:has(#v174LegendBtn[aria-expanded="true"]) #v180BubbleToggle{top:172px}
 
 /* P1-8 디자인 토큰 (D02·D03·D16·C13)
@@ -3465,6 +3471,7 @@ function rotateMap(d){bearing=((bearing+d+540)%360)-180;applyTilt()}
 function resetNorth(){bearing=0;applyTilt()}
 function goBack(){const lv=[1,6,14,24,42];const prev=[...lv].reverse().find(v=>v<zoom-0.5)??1;
  if(prev==1){zoomReset();return}zoom=prev;viewCx=focusCx;viewCy=focusCy;draw()}
+function roadNameClean(s){try{if(window.KRIDomain&&KRIDomain.util&&KRIDomain.util.roadNameClean)return KRIDomain.util.roadNameClean(s)}catch(e){}return String(s==null?'':s).trim().replace(/([\uAC00-\uD7A3])\s+(\d)/g,'$1$2').replace(/(\d)\s+(\d)/g,'$1$2').replace(/(\d)\s+([\uAC00-\uD7A3])/g,'$1$2')}
 function setHour(h){stopPlay();hour=h;const el=document.getElementById('hour');if(el)el.value=h;draw()} // focus는 남겨둬서 다시 확대하면 보던 곳으로
 function regionFocus(r){ // 구 중심이 산·바다인 곳(기장·강서 등)은 빈 화면이 된다 · 가장 붐비는 역·정류장으로 진입
  try{const fp=flowPts();
@@ -3553,11 +3560,6 @@ function setGhostThreshold(v){const n=Math.max(0,Math.round(+v||0));ghostThresho
  const el=document.getElementById('ghostN');if(el)el.value=n;draw()}
 let playTimer=null;
 function stopPlay(){if(playTimer){clearInterval(playTimer);playTimer=null}
- const b=document.getElementById('playBtn');if(b){b.classList.remove('on');b.textContent='▶ 하루 재생'}}
-function togglePlay(){
- if(playTimer){stopPlay();return}
- const b=document.getElementById('playBtn');if(b){b.classList.add('on');b.textContent='⏸ 멈춤'}
- playTimer=setInterval(()=>{hour=(hour+1)%24;const el=document.getElementById('hour');if(el)el.value=hour;draw()},850);
 }
 function vitalHTML(r){
  const v=regionVital(r);if(!v.has)return '';
@@ -9503,7 +9505,7 @@ document.addEventListener('pointerup',function(e){
 })();
 
 
-/* ---- KRI v19.7 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
+/* ---- KRI v19.9 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
 /* ===== KRI Domain · util.js (순수 유틸 · I/O 없음) =====
    v97~v103 여러 파일에 흩어져 있던 문자열 정규화 · 숫자 포맷 · pad2 · UTF-8 base64url · 키드 메모이제이션을
    한 곳에 모은 순수 함수 모음. DOM · fetch · 저장소 · 브리지 접근 없음. */
@@ -9518,6 +9520,13 @@ document.addEventListener('pointerup',function(e){
   function fmtN(n){ return (Math.round(+n || 0)).toLocaleString(); }
   function sgn(v){ var n = Math.round(+v || 0); return (n > 0 ? '+' : '') + fmtN(n); }
   function norm(s){ return String(s == null ? '' : s).replace(/\s+/g, '').toLowerCase(); }
+  // 도로명 표시 정규화: '고동골로 6 0 번길'처럼 한글-숫자·숫자 사이 공백이 섞이면 붙여 표시
+  function roadNameClean(s){
+    return String(s == null ? '' : s).trim()
+      .replace(/([\uAC00-\uD7A3])\s+(\d)/g, '$1$2')
+      .replace(/(\d)\s+(\d)/g, '$1$2')
+      .replace(/(\d)\s+([\uAC00-\uD7A3])/g, '$1$2');
+  }
   function collapse(s){ return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
   function isNum(v){ return v != null && v !== '' && isFinite(+v); }
   function escHtml(s){
@@ -9610,7 +9619,7 @@ document.addEventListener('pointerup',function(e){
     };
   }
 
-  return {pad2: pad2, fmtN: fmtN, sgn: sgn, norm: norm, collapse: collapse, isNum: isNum, escHtml: escHtml,
+  return {pad2: pad2, fmtN: fmtN, sgn: sgn, norm: norm, collapse: collapse, roadNameClean: roadNameClean, isNum: isNum, escHtml: escHtml,
     utf8Bytes: utf8Bytes, utf8Decode: utf8Decode, b64uEnc: b64uEnc, b64uDec: b64uDec, createMemo: createMemo};
 });
 
@@ -15006,7 +15015,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
 });
 
 
-/* ---- KRI v19.7 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
+/* ---- KRI v19.9 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
 /* ===== KRI Services · storage_service.js =====
    브라우저 저장소 어댑터 · localStorage(kri-*) + IndexedDB(kri-v93-sync) 읽기/쓰기 추상화.
    도메인 규칙은 담지 않고 저장/읽기만 한다. window.KRIServices.storage 로 노출. */
@@ -20029,7 +20038,7 @@ const KRI_DONGS_V97={"version":"9.7.0","generated":"2026-12-21","source":"data/v
         var day = r.pop * .58 + r.workers, night = r.pop * .98 + r.workers * .01;
         var pres = (typeof presence === 'function') ? presence(r) : null;
         out.flow.main = hour + '시 약 ' + fmtN(pres != null ? pres : day) + '명 머무는 것으로 추정';
-        out.flow.sub = '낮 약 ' + fmtN(day) + '명 · 밤 약 ' + fmtN(night) + '명 (추정)';
+        out.flow.sub = '사는 사람 대비 약 ' + ((pres != null ? pres : day) / r.pop).toFixed(1) + '배 · 낮 약 ' + fmtN(day) + '명 · 밤 약 ' + fmtN(night) + '명 (추정)'; /* v19.8: 지도 배수와 같은 뜻으로 연결 */
         out.feat.main = (typeof character === 'function') ? character(r) : '';
         out.feat.sub = '평균 나이 약 ' + Math.round(r.avg_age) + '세 · 사람 1,000명당 사업체 약 ' + Math.round(r.business_per_1000) + '곳 · 사는 사람 ' + fmtN(r.pop) + '명';
         return out;
@@ -20190,7 +20199,8 @@ const KRI_DONGS_V97={"version":"9.7.0","generated":"2026-12-21","source":"data/v
     if(!t) return '';
     var ico = t.kind === 'spot' ? '📍' : (t.kind === 'street' ? '🛣' : (t.kind === 'sgg' ? '🇰🇷' : '🏘'));
     var sub = t.kind === 'spot' ? '스팟' : (t.kind === 'street' ? '도로' : (t.kind === 'sgg' ? '전국 시·군·구' : '부산 동'));
-    return '<div class="v97tgt" data-v97="target"><b>' + ico + ' ' + escq(t.name) + '</b><span>' + escq(sub) + ' · ' + escq(t.gu || '') + '</span></div>';
+    var nm97 = (window.KRIDomain && KRIDomain.util && KRIDomain.util.roadNameClean) ? KRIDomain.util.roadNameClean(t.name) : t.name;
+    return '<div class="v97tgt" data-v97="target"><b><span aria-hidden="true">' + ico + '</span> <span class="nm">' + escq(nm97) + '</span></b><span>' + escq(sub) + ' · ' + escq(t.gu || '') + '</span></div>';
   }
   function coreHTML(t){
     var c = coreMetrics(t);
@@ -25084,7 +25094,7 @@ var qrcode = function() {
   function rowHTML(it, attr, isRec){
     return '<button type="button" class="v100row' + (isRec ? ' v100rec' : '') + '" ' + attr + '>'
       + '<span class="v100ic" aria-hidden="true">' + escq(it.icon || iconForKind(it.kind)) + '</span>'
-      + '<span class="v100tx"><b>' + escq(it.title || it.name || '') + '</b><small>' + escq(it.sub || '') + '</small></span>'
+      + '<span class="v100tx"><b class="nm">' + escq((window.KRIDomain&&KRIDomain.util&&KRIDomain.util.roadNameClean)?KRIDomain.util.roadNameClean(it.title || it.name || ''):(it.title || it.name || '')) + '</b><small>' + escq(it.sub || '') + '</small></span>'
       + '<span class="v100go" aria-hidden="true">›</span></button>';
   }
   function renderDefault(){
@@ -29868,7 +29878,7 @@ var qrcode = function() {
     h += '<span class="v107-bdg dong">📍 ' + escq(((p.gu || '') + ' ' + (p.dong || '')).trim()) + '</span>';
     if (st.resolved) h += '<span class="v107-bdg resolved">✅ 질문 해결</span>';
     h += '<span class="v107-sig" data-v107="sig" data-level="' + escq(sig.level) + '" title="방문 신호">' + escq(sig.icon + ' ' + (sig.label || '신호 없음')) + '</span>'
-      + '<span class="v107c-time">' + escq(pt.timeAgo(p.createdAt)) + '</span></div>';
+      + (p.seed ? '' : '<span class="v107c-time">' + escq(pt.timeAgo(p.createdAt)) + '</span>') + '</div>'; /* v19.8: 안내 예시 글 옛 날짜 숨김 */
     h += '<p class="v107c-text">' + escq(p.text) + '</p>';
     if (p.type === 'poll') h += pollHTML(p, st);
     h += '<div class="v107c-actions">'
@@ -30006,6 +30016,8 @@ var qrcode = function() {
     /* v18.7: 글자 수로 자르면 말 중간에서 끊긴다. 마지막 띄어쓰기에서 어절 단위로 자른다 */
     var cut = t.slice(0, lim - 1), sp = cut.lastIndexOf(' ');
     if (sp >= 8) cut = cut.slice(0, sp);
+    /* v19.8: '못…'처럼 부사로 끝나면 마지막 어절을 빼 문장 중간 느낌을 줄인다 */
+    cut = cut.replace(/\s+(못|안|더|좀|막|꼭)$/, '');
     return cut + '…';
   }
   function hitRect(x, y, w, h, r, pad){
@@ -33258,7 +33270,7 @@ const KRI_AI_SEED_V112={"version":112,"source":"tools/ai_residents.py (local-tem
   }
   function renderAiChip(){
     var b = $('v112AiToggle'); if (!b) return;
-    var txt = UI.hideAi ? '🤖 AI 글 숨기기' : '🤖 AI 글 보기'; /* D03: 칩 이름 축소, 뜻은 aria-label 유지 */
+    var txt = UI.hideAi ? '🤖 AI 글 숨김' : '🤖 AI 글'; /* v19.8: 칩 행 첫 화면에 더 보이게 축소, 뜻은 aria-label */ /* D03: 칩 이름 축소, 뜻은 aria-label 유지 */
     if (b.textContent !== txt) b.textContent = txt;
     b.classList.toggle('on', !UI.hideAi);
     b.setAttribute('aria-pressed', UI.hideAi ? 'false' : 'true');
@@ -34739,7 +34751,7 @@ const KRI_BOT_ROUTES_V114={"version":114,"generatedAt":"2026-12-23","source":"da
   }
   function renderToggle(){
     var b = $('v114BotToggle'); if (!b) return;
-    var txt = UI.moveOn ? '🤖 움직임 켜짐' : '🤖 움직임 꺼짐'; /* D03: 칩 이름 축소 */
+    var txt = UI.moveOn ? '🤖 움직임 켬' : '🤖 움직임 끔'; /* v19.8: 칩 축소, 뜻은 aria-label */ /* D03: 칩 이름 축소 */
     if (b.textContent !== txt) b.textContent = txt;
     b.classList.toggle('on', UI.moveOn);
     b.setAttribute('aria-pressed', UI.moveOn ? 'true' : 'false');
@@ -43348,7 +43360,7 @@ window.kriLocalV130={version:'13.0.0',count:DATA?DATA.items.length:0,items:funct
       var gname = '';
       try{ gname = guName(window.kriExploreV94 && kriExploreV94.guAt ? kriExploreV94.guAt(+av.lon, +av.lat) : ''); }catch(e){}
       hereTxt = gname;
-      if (nr && nr.spot) hereTxt += (gname ? ' · ' : '') + (nr.inside ? '' : '가장 가까운 스탬프 장소 ') + nr.spot.name + (nr.dist != null ? ' (' + fmtDist(Math.max(0, nr.inside ? 0 : nr.dist)) + ')' : '');
+      if (nr && nr.spot) hereTxt += (gname ? ' · ' : '') + (nr.inside ? '' : '가장 가까운 스탬프 장소 ') + String(nr.spot.name).replace(/([\uAC00-\uD7A3])거리$/, '$1 거리') + /* v19.8: 의료·병원거리 표기 정합 */ (nr.dist != null ? ' (' + fmtDist(Math.max(0, nr.inside ? 0 : nr.dist)) + ')' : '');
     }
     h += '<div class="v128ex-now">'
       + '<span class="v128ex-here" data-v128="here">📍 지금 자리: ' + escq(hereTxt) + '</span>'
@@ -47335,11 +47347,21 @@ const KRI_FACILITY_V180={"version":"18.0","generated":"2026-12-29","source":"OSM
   }
   return t.split(' · ')[0];
  }
+ function escH(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+ function hintHtml(text){
+  /* 이모지와 도로명을 별도 span으로 분리 · Android 이모지 글꼴 폴백이 숫자 자간을 깨는 것 방지 */
+  var m=/^([^\uAC00-\uD7A3A-Za-z0-9\s]{1,4})\s+(.+)$/.exec(text||'');
+  if(m){
+   return '<span class="kri-emoji" aria-hidden="true">'+escH(m[1])+'</span> <span class="kri-roadname">'+escH(m[2])+'</span>';
+  }
+  return '<span class="kri-roadname">'+escH(text||'')+'</span>';
+ }
  function fixHint(){
   var h=$('sheetHint'); if(!h)return;
   var cur=h.textContent||'';
   var next=hintGradeText(cur);
-  if(next!==cur)h.textContent=next;
+  var html=hintHtml(next);
+  if(h.innerHTML!==html)h.innerHTML=html;
  }
  /* v105가 450ms마다 v4RenderMini로 미니 줄을 다시 쓴다(같은 글자면 변이 0) →
     우리가 DOM만 고치면 매번 되돌려 변이가 생기므로 계산 함수(v4MiniCompute) 바깥을 감싼다. */
