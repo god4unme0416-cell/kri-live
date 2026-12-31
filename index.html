@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1419"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v19.9</title>
+<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v20.0</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:#0f1419;color:#eef2f5}
 header{padding:10px 14px 4px}h1{font-size:20px;margin:0}.sub{display:none}
@@ -126,14 +126,14 @@ header{padding:6px 12px 2px}h1{font-size:16px;display:inline}.sub{display:none}
 #dlMsg{white-space:nowrap}
 #searchMsg{font-size:12px;color:#f5c542;white-space:nowrap;align-self:center}
 /* 시간대 활기: 재생 + 24시간 막대 (유령 구간이 한눈에) */
-#vitalBox{order:5;width:100%;margin:2px 0 4px}
-#vitalHead{display:block;font-size:12px;color:#cfe0ea;margin:0 0 3px}
+#vitalBox{order:5;width:100%;margin:0}
+#vitalHead{display:block;font-size:12px;line-height:1.35;color:#cfe0ea;margin:0 0 2px}
 #vitalHead b{color:#fff}
 #vitalStrip{display:flex;align-items:flex-end;gap:2px;height:42px;background:rgba(255,255,255,.05);border-radius:8px;padding:4px 4px 0}
 .vbar{flex:1;border:0;padding:0;border-radius:3px 3px 0 0;cursor:pointer;min-height:3px;opacity:.92}
 .vbar.cur{outline:2px solid #fff;outline-offset:-1px;opacity:1}
 #vitalTicks{display:flex;justify-content:space-between;font-size:12px;color:#8fa2b1;margin-top:2px}
-#ghostRow{display:flex;align-items:center;gap:6px;font-size:12px;color:#cfe0ea;margin-top:5px;flex-wrap:nowrap;white-space:nowrap}
+#ghostRow{display:flex;align-items:center;gap:6px;font-size:12px;color:#cfe0ea;margin-top:2px;flex-wrap:nowrap;white-space:nowrap}
 #ghostRow input{width:64px;flex:0 0 auto;border:1px solid #33424f;background:#101a22;color:#fff;border-radius:8px;padding:5px 7px;font-size:13px;font-weight:700}
 .vitalchart{display:flex;align-items:flex-end;gap:2px;height:64px;background:#eef4f7;border-radius:10px;padding:6px 6px 0;margin:6px 0}
 .vitalchart .vbar{cursor:pointer}
@@ -195,11 +195,11 @@ header{display:none}
 .preset{min-height:44px;min-width:44px;padding:0 12px;font-size:var(--fs-body-xs);display:inline-flex;align-items:center;justify-content:center}
 .time{gap:6px 8px;padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
 .time b{font-size:16px}
-#playBtn,#vitalToggle{min-height:44px;padding:0 12px;font-size:var(--fs-body-xs);display:inline-flex;align-items:center}
+#vitalToggle{min-height:44px;padding:0 12px;font-size:var(--fs-body-xs);display:inline-flex;align-items:center}
 #hour{height:44px}
 .hourpresets button{min-height:44px;font-size:var(--fs-body-xs)}
 #vitalHead,#vitalTicks,#ghostRow span{font-size:12px}
-#vitalStrip{height:46px}
+#vitalStrip{height:30px} /* v20.0 #17: 패널이 지도를 덜 가리게 */
 #ghostN{min-height:44px;width:84px;font-size:var(--fs-body-xs)}
 .vbar{display:block;border-radius:3px 3px 0 0;min-height:3px;opacity:.92;pointer-events:none;cursor:default}
 .vbar.cur{outline:2px solid var(--c-surface);outline-offset:-1px;opacity:1}
@@ -3018,11 +3018,11 @@ body{font-size:var(--fs-body-sm)}
 <div id="catbar" role="group" aria-label="정보 대분류"><button id="catAll" class="on" data-cat="all" onclick="setBigCat('all')" aria-pressed="true">🌐 전체</button><button id="catBiz" data-cat="biz" onclick="setBigCat('biz')" aria-pressed="false">🏪 장사·창업</button><button id="catLiving" data-cat="living" onclick="setBigCat('living')" aria-pressed="false">🏡 살기·거주</button></div>
 <div id="opModeNote">💬 의견 모드: 지도를 탭하면 그 지점에 의견을 남겨. 길게 누르기는 언제나 돼.</div>
 <div id="mapwrap"><div id="fog"></div><div id="stage"></div><div class="zoomctl"><button onclick="zoomBy(1.55)" aria-label="확대" title="확대">+</button><button onclick="zoomBy(1/1.55)" aria-label="축소" title="축소">−</button><button onclick="zoomReset()" aria-label="전체 보기" title="부산 전체" style="font-size:14px">전체</button><button id="tiltBtn" class="on" onclick="toggleTilt()" aria-label="지도 기울여 보기 전환" title="누르면 기울기 40도→55도→위에서 보기로 바뀌어요">🏙기울여 보기 40°</button><button onclick="rotateMap(-15)" aria-label="지도 왼쪽으로 돌리기" title="지도 왼쪽으로 돌리기">⟲</button><button onclick="rotateMap(15)" aria-label="지도 오른쪽으로 돌리기" title="지도 오른쪽으로 돌리기">⟳</button><button id="backBtn" onclick="goBack()" aria-label="한 단계 뒤로" style="font-size:12px;display:none">←뒤로</button><button id="mapFullBtn" type="button" aria-label="지도 전체화면" aria-pressed="false" title="지도만 전체화면으로 보기">⛶</button></div><button id="compass" onclick="resetNorth()" aria-label="북쪽으로 되돌리기" title="나침반 · 누르면 북쪽 위로"><i id="needle">▲</i>N</button><div class="layers" id="layers"></div><svg id="map" viewBox="0 0 800 620"></svg><div id="attrib" title="도로·건물 © OpenStreetMap contributors (ODbL) · 통계: 통계청 SGIS / 행정안전부 / 부산광역시">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL)</div><div id="scalebar" style="position:absolute;left:14px;bottom:44px;z-index:3;color:#fff;font-size:12px;font-weight:700;text-shadow:0 1px 3px #000;pointer-events:none"><div id="scaleLabel">·</div><div style="display:flex;height:6px;border:2px solid #fff;border-top:0"><div id="scaleA" style="background:#fff;height:100%"></div><div id="scaleB" style="background:rgba(0,0,0,.55);height:100%"></div></div></div><div id="agemix" aria-label="이 화면 유동인구 연령 구성 추정"></div><div class="legend"><span id="legL"></span><span id="legR"></span></div></div>
-<div class="time"><b id="clock"></b> <button id="vitalToggle" onclick="toggleVital(this)">📊 시간대</button><span id="clockDesc" style="color:#9fb0bd"></span>
+<div class="time"><b id="clock"></b> <button id="vitalToggle" aria-expanded="false" onclick="toggleVital(this)">📊 시간대</button><span id="clockDesc" style="color:#9fb0bd"></span>
 <div class="hourpresets"><button data-hour="8" onclick="setHour(8)">출근 8시</button><button data-hour="12" onclick="setHour(12)">점심 12시</button><button data-hour="18" onclick="setHour(18)">퇴근 18시</button><button data-hour="22" onclick="setHour(22)">밤 22시</button></div>
 <input id="hour" type="range" min="0" max="23" value="12"><div class="ticks"><span>새벽</span><span>출근</span><span>점심</span><span>퇴근</span><span>밤</span></div>
 <div id="vitalBox"><div id="vitalHead"></div><div id="vitalStrip" aria-label="선택한 구 24시간 역·정류장 이용"></div><div id="vitalTicks"><span>0시</span><span>6시</span><span>12시 점심</span><span>18시</span><span>23시</span></div>
-<div id="ghostRow"><span>🌫 사람 적은 곳 표시 · 시간당</span><input id="ghostN" type="number" min="0" step="100" value="500" onchange="setGhostThreshold(this.value)" aria-label="사람 적은 곳 표시 기준 시간당 명수"><span>명 이하인 곳에 🌫 표시해요</span></div></div></div>
+<div id="ghostRow"><span>🌫 시간당</span><input id="ghostN" type="number" min="0" step="100" value="500" onchange="setGhostThreshold(this.value)" aria-label="사람 적은 곳 표시 기준 시간당 명수"><span>명 이하인 곳에 🌫 표시</span></div></div></div>
 <section id="sheet" aria-label="정보 시트">
 <div id="sheetHandle"><i></i><span id="sheetHint">위로 밀거나 탭하면 자세히</span><button id="miniDetailBtn" type="button">자세히 ›</button><button id="sheetFullBtn" type="button" aria-label="정보 시트 전체화면" aria-pressed="false" style="display:none">⛶ 전체화면</button></div>
 <nav class="tabs">
@@ -9505,7 +9505,7 @@ document.addEventListener('pointerup',function(e){
 })();
 
 
-/* ---- KRI v19.9 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
+/* ---- KRI v20.0 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
 /* ===== KRI Domain · util.js (순수 유틸 · I/O 없음) =====
    v97~v103 여러 파일에 흩어져 있던 문자열 정규화 · 숫자 포맷 · pad2 · UTF-8 base64url · 키드 메모이제이션을
    한 곳에 모은 순수 함수 모음. DOM · fetch · 저장소 · 브리지 접근 없음. */
@@ -15015,7 +15015,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
 });
 
 
-/* ---- KRI v19.9 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
+/* ---- KRI v20.0 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
 /* ===== KRI Services · storage_service.js =====
    브라우저 저장소 어댑터 · localStorage(kri-*) + IndexedDB(kri-v93-sync) 읽기/쓰기 추상화.
    도메인 규칙은 담지 않고 저장/읽기만 한다. window.KRIServices.storage 로 노출. */
@@ -16766,7 +16766,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
     var g = guAt(+st.lon, +st.lat); var gname = g && R ? ((R.find(function(x){ return x.code === g; }) || {}).name || g) : '부산 밖';
     var nr = nearestSpot(+st.lon, +st.lat);
     var txt = gname;
-    if(nr){ txt += (nr.inside ? ' · ' + nr.spot.name + ' 반경 안 (약 ' + fmtDist(nr.dist) + ')' : ' · 가장 가까운 장소 ' + nr.spot.name + ' (약 ' + fmtDist(nr.dist) + ')'); }
+    if(nr){ var spotName = String(nr.spot.name).replace(/([\uAC00-\uD7A3])거리$/, '$1 거리'); /* v20.0: 의료·병원거리 표기 정합(v128과 동일) */ txt += (nr.inside ? ' · ' + spotName + ' 반경 안 (약 ' + fmtDist(nr.dist) + ')' : ' · 가장 가까운 장소 ' + spotName + ' (약 ' + fmtDist(nr.dist) + ')'); }
     var here = spotsHere(+st.lon, +st.lat);
     if(here.length){ txt += ' · 지금 있는 장소: ' + here.map(function(s){ return s.name; }).join(', '); }
     return txt;
@@ -20038,7 +20038,7 @@ const KRI_DONGS_V97={"version":"9.7.0","generated":"2026-12-21","source":"data/v
         var day = r.pop * .58 + r.workers, night = r.pop * .98 + r.workers * .01;
         var pres = (typeof presence === 'function') ? presence(r) : null;
         out.flow.main = hour + '시 약 ' + fmtN(pres != null ? pres : day) + '명 머무는 것으로 추정';
-        out.flow.sub = '사는 사람 대비 약 ' + ((pres != null ? pres : day) / r.pop).toFixed(1) + '배 · 낮 약 ' + fmtN(day) + '명 · 밤 약 ' + fmtN(night) + '명 (추정)'; /* v19.8: 지도 배수와 같은 뜻으로 연결 */
+        out.flow.sub = '사는 사람 대비 약 ' + ((pres != null ? pres : day) / r.pop).toFixed(1) + '배 · 밤에는 약 ' + fmtN(night) + '명 (추정)'; /* v19.8 배수 연결 + v20.0 낮 값은 위 줄과 중복이라 제거 */
         out.feat.main = (typeof character === 'function') ? character(r) : '';
         out.feat.sub = '평균 나이 약 ' + Math.round(r.avg_age) + '세 · 사람 1,000명당 사업체 약 ' + Math.round(r.business_per_1000) + '곳 · 사는 사람 ' + fmtN(r.pop) + '명';
         return out;
@@ -30016,8 +30016,12 @@ var qrcode = function() {
     /* v18.7: 글자 수로 자르면 말 중간에서 끊긴다. 마지막 띄어쓰기에서 어절 단위로 자른다 */
     var cut = t.slice(0, lim - 1), sp = cut.lastIndexOf(' ');
     if (sp >= 8) cut = cut.slice(0, sp);
-    /* v19.8: '못…'처럼 부사로 끝나면 마지막 어절을 빼 문장 중간 느낌을 줄인다 */
-    cut = cut.replace(/\s+(못|안|더|좀|막|꼭)$/, '');
+    /* v19.8+v20.0: '못…'·'한 발짝도…'처럼 부사·조사 붙은 어절로 끝나면
+       끝 어절을 거슬러 빼 문장 중간 느낌을 줄인다 */
+    var guard = 0;
+    while (guard++ < 4 && /\s+(못|안|더|좀|막|꼭|한|두|세|네|이|그|저)$/.test(cut) || guard <= 4 && /[가-힣]+(도|만|까지|부터|조차|마저|는|은|을|를)$/.test(cut.split(' ').pop() || '') && cut.split(' ').length > 3) {
+      var prev = cut.lastIndexOf(' '); if (prev < 8) break; cut = cut.slice(0, prev);
+    }
     return cut + '…';
   }
   function hitRect(x, y, w, h, r, pad){
@@ -47516,7 +47520,7 @@ refreshDlMsg();
 </script><script>
 function toggleTop(b){var p=document.getElementById('topPanel');p.classList.toggle('collapsed');b.classList.toggle('on',!p.classList.contains('collapsed'))}
 function toggleLayers(b){var l=document.getElementById('layers');l.classList.toggle('show');b.classList.toggle('on',l.classList.contains('show'))}
-function toggleVital(b){var t=document.querySelector('.time');t.classList.toggle('expanded');b.classList.toggle('on',t.classList.contains('expanded'))}
+function toggleVital(b){var t=document.querySelector('.time');t.classList.toggle('expanded');var on=t.classList.contains('expanded');b.classList.toggle('on',on);b.setAttribute('aria-expanded',on?'true':'false');b.textContent=on?'📊 시간대 닫기':'📊 시간대'} /* v20.0 #18: 빠져나갈 길 표시 */
 </script><script>
 /* KRI v18.0 PWA: http/https 웹에서만 서비스워커 등록 · file://와 APK 가상 오리진(appassets.androidplatform.net)은 건너뛴다 */
 (function(){try{
