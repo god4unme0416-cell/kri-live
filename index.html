@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1419"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v19.5</title>
+<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v19.7</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:#0f1419;color:#eef2f5}
 header{padding:10px 14px 4px}h1{font-size:20px;margin:0}.sub{display:none}
@@ -492,7 +492,7 @@ body.layers-modal #layers.show button{min-height:44px;padding:0 12px;font-size:v
 /* 7) 하단 시트: 접힌 상태 = 1줄 얇은 미니바(56px + safe-bottom) · 접힐 땐 본문/탭 절대 안 보임 */
 #sheet{flex:none;margin:0!important;border-radius:16px 16px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.32);display:flex;flex-direction:column;overflow:hidden;transition:height .24s ease;background:var(--c-surface);color:var(--c-bg);padding-bottom:var(--kri-sb);height:calc(56px + var(--kri-sb))}
 #sheet:not(.open){height:calc(56px + var(--kri-sb))}
-#sheet.open{height:min(52dvh, max(120px, calc(100dvh - 400px)))}
+#sheet.open{height:min(50dvh, max(120px, calc(100dvh - 400px)))}
 #sheet:not(.open) .tabs,#sheet:not(.open) .panel{display:none!important}
 #sheetHandle{position:relative;flex:none;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;min-height:56px;padding:7px 8px 5px 12px;text-align:left;cursor:grab;touch-action:none}
 #sheetHandle i{position:absolute;top:3px;left:50%;transform:translateX(-50%);width:40px;height:4px;border-radius:99px;background:var(--c-line-strong);margin:0}
@@ -527,6 +527,9 @@ body.map-full .layers{left:calc(8px + var(--kri-sl));right:calc(108px + var(--kr
 #sheet.full #sheetHandle{padding-top:9px}
 #sheet.full .panel{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #sheet.full .tabs{padding-bottom:6px}
+
+/* v19.7 UX기본 #7: 지도 출처 링크 터치 높이 44px */
+#mapwrap a[href*="openstreetmap"]{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 
 /* ===== KRI v6.0 (2026-12-20): 4층 유동 근거 분해 · 실측/보정 추정/실시간 링크 배지 · 현장 확인 링크 · 좁은 화면 시간바 오버레이 ===== */
 #map{user-select:none;-webkit-user-select:none}
@@ -824,7 +827,7 @@ body.layers-modal #layers.show{right:0!important;max-width:none!important}
 .v93btns button:focus-visible{outline:2px solid var(--c-accent-deep);outline-offset:2px}
 .v93pad button{width:44px;min-width:44px;padding:0;font-size:16px}
 #v93PlaceHint{position:absolute;left:calc(8px + var(--kri-sl));bottom:calc(60px + var(--kri-sb));z-index:5;display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 12px;border:1px solid #ffd23f;border-radius:12px;background:rgba(10,18,25,.94);color:#ffd23f;font-size:12px;font-weight:800;line-height:1.2;box-shadow:0 2px 10px rgba(0,0,0,.45)}
-#v93MeBtn{display:inline-flex;align-items:center;justify-content:center;gap:3px;flex:none;min-width:44px;min-height:44px;height:44px;margin:0;padding:0 9px;border-radius:12px;border:1px solid rgba(255,210,63,.75);background:rgba(10,18,25,.86);color:#ffd23f;font-size:12px;font-weight:800;line-height:1;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:auto}
+#v93MeBtn{display:inline-flex;align-items:center;justify-content:center;gap:3px;flex:none;min-width:44px;min-height:44px;height:44px;margin:0;padding:0 9px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(10,18,25,.86);color:#e8f0f6;font-size:12px;font-weight:800;line-height:1;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:auto}
 #v93MeBtn.on{background:#ffd23f;border-color:#ffd23f;color:var(--c-panel)}
 #v93MeBtn:focus-visible{outline:2px solid var(--c-surface);outline-offset:2px}
 #v93Avatar text{font-family:inherit}
@@ -837,7 +840,7 @@ body.layers-modal #layers.show{right:0!important;max-width:none!important}
 body.sheet-open #v94Dock{display:none!important}
 #stage.open ~ #v94Dock{display:none!important}
 
-#v94ExplorePill{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid rgba(245,197,66,.65);background:rgba(10,18,25,.9);color:var(--c-accent-soft);font-size:12px;font-weight:800;box-shadow:0 2px 10px rgba(0,0,0,.35);white-space:nowrap}
+#v94ExplorePill{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(10,18,25,.9);color:#e8f0f6;font-size:12px;font-weight:800;box-shadow:0 2px 10px rgba(0,0,0,.35);white-space:nowrap}
 #v94ExplorePill #v94PillTxt{color:var(--c-surface)}
 
 #v94QuickBar{display:flex;gap:6px;width:100%}
@@ -881,8 +884,6 @@ body.sheet-open #v94Dock{display:none!important}
 .v94prog b{font-size:14px}
 .v94pbar{flex:1 1 120px;height:10px;border-radius:999px;background:#e1eaf0;overflow:hidden}
 .v94pbar i{display:block;height:100%;background:var(--c-accent-deep);border-radius:999px}
-.v94cnts{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
-.v94cnts span{font-size:12px;padding:4px 8px;border-radius:9px;background:#eef4f8;color:#33485a}
 .v94here{background:#f2f8fc;border:1px solid #cfe3ef;border-radius:9px;padding:6px 8px;font-size:12px}
 .v94expbtns{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
 .v94sbtn2{flex:1 1 140px;min-height:44px;font-size:var(--fs-body-xs)}
@@ -1383,7 +1384,7 @@ body.v95-nation #v95Nation{display:flex}
 /* ===== KRI v10.0 (2026-12-21): 🔍 통합 초성·키워드 2탭 즉시 검색 모달 + 상단 검색 버튼 ===== */
 
 /* 상단 바 전용 🔍 검색 버튼 (1탭으로 통합 검색 모달) */
-#topbar #v100SearchBtn{flex:0 0 auto;white-space:nowrap;border-color:var(--c-accent);background:#2a2410;color:var(--c-accent-soft)}
+#v100SearchBtn{flex:0 0 auto;white-space:nowrap;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(10,18,25,.86);color:#e8f0f6;font-size:12px;font-weight:800}
 #topbar button{flex:0 0 auto;white-space:nowrap}
 
 /* 통합 검색 모달 */
@@ -1400,7 +1401,7 @@ body.v95-nation #v95Nation{display:flex}
 .v100s-hint{margin:0;font-size:12px;line-height:1.5;color:#9fb6c6}
 .v100s-hint b{color:#dbe9f5}
 .v100s-chips{display:flex;flex-wrap:wrap;gap:6px}
-.v100chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(245,197,66,.55);background:#182a3a;color:var(--c-accent-soft);font-size:var(--fs-body-xs);font-weight:800;line-height:1.2}
+.v100chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:#182a3a;color:#e8f0f6;font-size:var(--fs-body-xs);font-weight:800;line-height:1.2}
 .v100chip:active{background:#2a3d22}
 .v100row{display:flex;align-items:center;gap:8px;width:100%;min-height:54px;text-align:left;padding:6px 10px;border-radius:12px;border:1px solid #29435a;background:#12263a;color:var(--c-surface-sky);line-height:1.25}
 .v100row:active{background:#1a3550}
@@ -1435,7 +1436,7 @@ body.v95-nation #v101ModeLine,#layers.show ~ #v101ModeLine{display:none!importan
 body:not(.v101-quick-open) #v94QuickBar{display:none!important}
 #v101QuickBtn{flex:0 0 auto;margin-left:6px;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:44px;min-width:44px;padding:0 10px;border-radius:12px;border:1px solid rgba(159,216,255,.5);background:rgba(10,24,38,.92);color:var(--c-surface-sky);font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 #v101QuickBtn[aria-expanded="true"]{background:var(--c-primary-soft);border-color:var(--c-info);color:var(--c-surface)}
-#v101QuickBtn.v101-reco{border-color:var(--c-accent)}
+#v101QuickBtn.v101-reco{border-color:rgba(159,216,255,.5)}
 #v101QuickBtn:active{background:var(--c-primary-soft)}
 body.v95-nation #v101QuickBtn{display:none!important}
 #v94QuickBar .v94qbtn.v101-reco{border-color:var(--c-accent);box-shadow:inset 0 0 0 1px var(--c-accent),0 2px 8px rgba(0,0,0,.3)}
@@ -1929,7 +1930,7 @@ button.v107-bdg{cursor:pointer}
 
 /* 2) 피드 카드: 액션 1줄 끝 작은 공유·신고(P1-11) */
 .v108-act{flex:none;min-height:44px;min-width:44px;padding:0 8px;border-radius:10px;border:1px solid var(--c-primary);background:#e8f1ff;color:var(--c-primary);font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap}
-.v108-act.danger{margin-left:auto;border-color:#c2410c;background:#fff7ed;color:#9a3412}
+.v108-act.danger{margin-left:auto;border-color:transparent;background:transparent;color:#9a3412;font-weight:700}
 .v108-act:active{background:#dbeafe}
 
 /* 3) 자동 블라인드(접힌 글): 접힌 동안에는 안내 막대만 보이고 눌러서 펼침 */
@@ -2094,7 +2095,8 @@ body.v110-ui #v107Bubbles .v107-bubble{pointer-events:auto}
 #v109FilterBar{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 30px 0 0;margin:0 0 2px;border:0;background:transparent;border-radius:0;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent)}
 #v109FilterBar::-webkit-scrollbar{display:none}
 #v109FilterBar .v109f-row,#v109FilterBar .v109s-row{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;margin:0;padding:0;flex:none}
-#v109FilterBar .v109s-lb{display:none}
+#v109FilterBar .v109s-row{border-left:1px solid #c9d6e2;padding-left:8px;margin-left:2px}
+#v109FilterBar .v109s-lb{display:inline;font-size:12px}
 #v109FilterBar .v109-fchip,#v109FilterBar .v109-schip{flex:none;padding:0 7px;white-space:nowrap;scroll-snap-align:start}
 #v107Composer{margin:0 0 4px;padding:2px 8px 4px}
 #v107Composer .v107types{gap:4px}
@@ -2943,7 +2945,7 @@ body.sheet-open #v174Legend{display:none!important}
 #v174LegendDetail{overflow-wrap:anywhere}
 
 /* KRI v18.0 Phase 1 대개선 · 첫 화면 말풍선 접힘 토글 · 시설 검색 강조 */
-#v180BubbleToggle{position:absolute;right:8px;top:200px;z-index:7;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+#v180BubbleToggle{position:absolute;left:calc(8px + var(--kri-sl,0px));top:112px;z-index:7;display:inline-flex;align-items:center;justify-content:center;gap:4px;
   min-width:44px;min-height:44px;padding:0 10px;border:1px solid rgba(255,255,255,.35);border-radius:12px;
   background:rgba(10,18,25,.86);color:var(--c-surface);font-size:12px;font-weight:800;line-height:1.1;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 #v180BubbleToggle[aria-expanded="true"]{background:var(--c-accent);color:var(--c-text);border-color:var(--c-accent)}
@@ -2963,6 +2965,9 @@ body.map-short #zcMoreBtn,body.v101-zcc:not(.map-short) #zcMoreBtn{font-size:13p
 .v100row .v101pv{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;line-height:1.3!important}
 /* v18.6: 시트 열림(map-short) 좁은 칸에서 '지도 도구'가 두 줄로 깨지지 않게 */
 body.map-short #zcMoreBtn{white-space:nowrap!important;font-size:12px!important;letter-spacing:-1.5px!important}
+
+/* v19.7 검수 보정(로컬): 범례 펼침 패널(좌 8~278 · 56~216)이 왼쪽으로 옮긴 말풍선 토글(112~156)을 덮지 않게 아래로 내림 */
+body:has(#v174LegendBtn[aria-expanded="true"]) #v180BubbleToggle{top:172px}
 
 /* P1-8 디자인 토큰 (D02·D03·D16·C13)
    타입 5단 12/14/16/20/24 · 컬러 토큰 20개(실사용 팔레트 기준).
@@ -3007,7 +3012,7 @@ body{font-size:var(--fs-body-sm)}
 <div id="catbar" role="group" aria-label="정보 대분류"><button id="catAll" class="on" data-cat="all" onclick="setBigCat('all')" aria-pressed="true">🌐 전체</button><button id="catBiz" data-cat="biz" onclick="setBigCat('biz')" aria-pressed="false">🏪 장사·창업</button><button id="catLiving" data-cat="living" onclick="setBigCat('living')" aria-pressed="false">🏡 살기·거주</button></div>
 <div id="opModeNote">💬 의견 모드: 지도를 탭하면 그 지점에 의견을 남겨. 길게 누르기는 언제나 돼.</div>
 <div id="mapwrap"><div id="fog"></div><div id="stage"></div><div class="zoomctl"><button onclick="zoomBy(1.55)" aria-label="확대" title="확대">+</button><button onclick="zoomBy(1/1.55)" aria-label="축소" title="축소">−</button><button onclick="zoomReset()" aria-label="전체 보기" title="부산 전체" style="font-size:14px">전체</button><button id="tiltBtn" class="on" onclick="toggleTilt()" aria-label="지도 기울여 보기 전환" title="누르면 기울기 40도→55도→위에서 보기로 바뀌어요">🏙기울여 보기 40°</button><button onclick="rotateMap(-15)" aria-label="지도 왼쪽으로 돌리기" title="지도 왼쪽으로 돌리기">⟲</button><button onclick="rotateMap(15)" aria-label="지도 오른쪽으로 돌리기" title="지도 오른쪽으로 돌리기">⟳</button><button id="backBtn" onclick="goBack()" aria-label="한 단계 뒤로" style="font-size:12px;display:none">←뒤로</button><button id="mapFullBtn" type="button" aria-label="지도 전체화면" aria-pressed="false" title="지도만 전체화면으로 보기">⛶</button></div><button id="compass" onclick="resetNorth()" aria-label="북쪽으로 되돌리기" title="나침반 · 누르면 북쪽 위로"><i id="needle">▲</i>N</button><div class="layers" id="layers"></div><svg id="map" viewBox="0 0 800 620"></svg><div id="attrib" title="도로·건물 © OpenStreetMap contributors (ODbL) · 통계: 통계청 SGIS / 행정안전부 / 부산광역시">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL)</div><div id="scalebar" style="position:absolute;left:14px;bottom:44px;z-index:3;color:#fff;font-size:12px;font-weight:700;text-shadow:0 1px 3px #000;pointer-events:none"><div id="scaleLabel">·</div><div style="display:flex;height:6px;border:2px solid #fff;border-top:0"><div id="scaleA" style="background:#fff;height:100%"></div><div id="scaleB" style="background:rgba(0,0,0,.55);height:100%"></div></div></div><div id="agemix" aria-label="이 화면 유동인구 연령 구성 추정"></div><div class="legend"><span id="legL"></span><span id="legR"></span></div></div>
-<div class="time"><b id="clock"></b> <button id="playBtn" onclick="togglePlay()" aria-label="하루 시간 재생">▶ 하루 재생</button> <button id="vitalToggle" onclick="toggleVital(this)">📊 시간대</button><span id="clockDesc" style="color:#9fb0bd"></span>
+<div class="time"><b id="clock"></b> <button id="vitalToggle" onclick="toggleVital(this)">📊 시간대</button><span id="clockDesc" style="color:#9fb0bd"></span>
 <div class="hourpresets"><button data-hour="8" onclick="setHour(8)">출근 8시</button><button data-hour="12" onclick="setHour(12)">점심 12시</button><button data-hour="18" onclick="setHour(18)">퇴근 18시</button><button data-hour="22" onclick="setHour(22)">밤 22시</button></div>
 <input id="hour" type="range" min="0" max="23" value="12"><div class="ticks"><span>새벽</span><span>출근</span><span>점심</span><span>퇴근</span><span>밤</span></div>
 <div id="vitalBox"><div id="vitalHead"></div><div id="vitalStrip" aria-label="선택한 구 24시간 역·정류장 이용"></div><div id="vitalTicks"><span>0시</span><span>6시</span><span>12시 점심</span><span>18시</span><span>23시</span></div>
@@ -3558,10 +3563,10 @@ function vitalHTML(r){
  const v=regionVital(r);if(!v.has)return '';
  const cur=v.idx[hour],[ic,lab]=vitalGrade(cur),lunch=v.idx[12],wp=r.workers/r.pop;
  const indoor=wp>=.8&&lunch<70
-  ?`<br><span class="warn">종사자가 상주보다 많은데 점심 거리 활기는 최고 대비 ${Math.round(lunch)}%야. 구내식당·건물 안에 몰려 거리로 안 나올 가능성이 있어 · 승하차 실측만으론 확정 못 해(미확인).</span>`:'';
- return `<h3>🌡️ 시간대 거리 활기 <span style="color:#7a8b97;font-weight:400">(승하차 실측 리듬, 최고 ${v.peakH}시=100)</span></h3>
+  ?`<br><span class="warn">일하는 사람이 사는 사람보다 많은데 점심 거리 활기는 가장 붐비는 시간 대비 ${Math.round(lunch)}%야. 구내식당·건물 안에 몰려 거리로 안 나올 수 있어요 · 역·정류장 이용만으로는 확정 못 해요(미확인).</span>`:'';
+ return `<h3>🌡️ 시간대 거리 활기 <span style="color:#7a8b97;font-weight:400">(역·정류장 이용 흐름, 가장 붐비는 ${v.peakH}시=100)</span></h3>
  <p class="sig">${hour}시 ${ic} <b>${lab}</b> · 최고 대비 ${Math.round(cur)}% · 점심 12시 ${Math.round(lunch)}% · 🌫 사람 적은 시간 ${ghostText(v.ghost)}${indoor}<br>
- <small style="color:#7a8b97">버스(2023-07-31 시간대 구간)·지하철(2026-10 시간별)을 각자 최고=100으로 맞춰 평균낸 지수야. 건물 안 체류·실제 보행량은 미확인.</small></p>`;
+ <small style="color:#7a8b97">버스(2023-07-31 시간대 구간)·지하철(2026-10 시간별)을 각자 최고=100으로 맞춰 평균낸 지수야. 건물 안에 머무는 사람·실제 걷는 사람 수는 미확인.</small></p>`;
 }
 function pickEvidence(kind,i){evSel={kind,i};const p=flowPts()[kind][i];
  if(p.gu&&R.some(r=>r.name==p.gu))sel=p.gu;
@@ -9498,7 +9503,7 @@ document.addEventListener('pointerup',function(e){
 })();
 
 
-/* ---- KRI v19.5 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
+/* ---- KRI v19.7 Domain 계층 (순수 규칙·문구: KRIDomain · 22모듈) ---- */
 /* ===== KRI Domain · util.js (순수 유틸 · I/O 없음) =====
    v97~v103 여러 파일에 흩어져 있던 문자열 정규화 · 숫자 포맷 · pad2 · UTF-8 base64url · 키드 메모이제이션을
    한 곳에 모은 순수 함수 모음. DOM · fetch · 저장소 · 브리지 접근 없음. */
@@ -9623,7 +9628,7 @@ document.addEventListener('pointerup',function(e){
   U = U || {createMemo: function(){ var m = {}; return {get:function(k,f){ return k in m ? m[k] : (m[k]=f()); }, has:function(k){ return k in m; }, clear:function(){ m={}; }, stats:function(){ return {size:0,hits:0,misses:0}; }}; }};
 
   var SIG_LEVEL = {
-    green:  {k:'green',  icon:'🟢', label:'여유', line:'산책/방문 추천',  hint:'여유로워 · 지금 산책·방문 추천'},
+    green:  {k:'green',  icon:'🟢', label:'여유', line:'지금 한산해요',  hint:'여유로워요 · 지금 한산해요'},
     yellow: {k:'yellow', icon:'🟡', label:'보통', line:'무난한 흐름',     hint:'무난하게 다녀오기 좋은 흐름이야'},
     red:    {k:'red',    icon:'🔴', label:'북적', line:'피크 시간대',     hint:'붐비는 시간대야 · 한산한 때를 골라봐'}
   };
@@ -9891,7 +9896,7 @@ document.addEventListener('pointerup',function(e){
   'use strict';
   U = U || {fmtN: function(n){ return (Math.round(+n || 0)).toLocaleString(); }};
   TL = TL || {classifyScore: function(t){ t = Math.max(0, +t || 0); return t >= 3 ? 'red' : (t >= 2 ? 'yellow' : 'green'); }};
-  var SL = (TL && TL.SIG_LEVEL) || {green:{icon:'🟢',label:'여유',line:'산책/방문 추천'}, yellow:{icon:'🟡',label:'보통',line:'무난한 흐름'}, red:{icon:'🔴',label:'북적',line:'피크 시간대'}};
+  var SL = (TL && TL.SIG_LEVEL) || {green:{icon:'🟢',label:'여유',line:'지금 한산해요'}, yellow:{icon:'🟡',label:'보통',line:'무난한 흐름'}, red:{icon:'🔴',label:'북적',line:'피크 시간대'}};
   var SIG_ICON = {green:SL.green.icon, yellow:SL.yellow.icon, red:SL.red.icon};
   var SIG_LABEL = {green:SL.green.label, yellow:SL.yellow.label, red:SL.red.label};
   var SIG_LINE = {green:SL.green.line, yellow:SL.yellow.line, red:SL.red.line};
@@ -15001,7 +15006,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
 });
 
 
-/* ---- KRI v19.5 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
+/* ---- KRI v19.7 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
 /* ===== KRI Services · storage_service.js =====
    브라우저 저장소 어댑터 · localStorage(kri-*) + IndexedDB(kri-v93-sync) 읽기/쓰기 추상화.
    도메인 규칙은 담지 않고 저장/읽기만 한다. window.KRIServices.storage 로 노출. */
@@ -16790,7 +16795,6 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
       + '<h3>🎖 동네 탐험 <span class="v94lvlb">' + lv.icon + ' ' + escq(lv.title) + '</span></h3>'
       + '<div class="v94prog" data-v94="progress" data-pct="' + s.pct + '" data-visited="' + s.visited + '"><div class="v94pbar"><i style="width:' + Math.min(100, s.pct) + '%"></i></div><b>스탬프 모으기</b><span>' + s.pct + '%</span></div>'
       + '<p class="sig" style="margin:4px 0 6px">' + escq(nx) + '</p>'
-      + '<div class="v94cnts" data-v94="counts"><span>🎯 인기 장소 <b>' + s.byKind.hotspot.n + '/' + s.byKind.hotspot.total + '</b></span><span>🛍 특화거리 <b>' + s.byKind.street.n + '/' + s.byKind.street.total + '</b></span><span>🏙 구·군 <b>' + s.byKind.gu.n + '/' + s.byKind.gu.total + '</b></span></div>'
       + '<p class="sig v94here" data-v94="hereline">📍 지금 자리: ' + escq(hereText()) + '</p>'
       + '<div class="oprow v94expbtns">' + stampBtn
       + '<button id="v94FootBtn" class="opbtn v94sbtn2" type="button" data-v94="footbtn" onclick="kriExploreV94.openFootprint()">👣 내 발자국 한 줄 남기기</button></div>'
@@ -20221,8 +20225,8 @@ const KRI_DONGS_V97={"version":"9.7.0","generated":"2026-12-21","source":"data/v
       h += '<section class="v97auth" data-v97="authsec">' + authSectionHTML() + dangolSectionHTML(t) + '</section>';
       return h;
     }
+    h += coreHTML(t); // v19.6: 구 카드도 핵심 지표 먼저, 인증·단골은 뒤로
     h += '<section class="v97auth" data-v97="authsec">' + authSectionHTML() + dangolSectionHTML(t) + '</section>';
-    h += coreHTML(t);
     return h;
   }
   // v11.0 P2/P3: 도로·스팟 첫 화면 유동 블록(층별 비율 + 배경 추정 비율 1줄)
@@ -21379,7 +21383,7 @@ const KRI_DONGS_V97={"version":"9.7.0","generated":"2026-12-21","source":"data/v
       카드 내용: 동네명 · 🏠 동네 인증 / ⭐ 단골 N명 배지 · 1초 신호등 · 지금 체감 · 핵심 지표 3개 ·
       단골 한 줄 팁 · KRI #spot= 딥링크 안내.
    2) ⚡ '지금 가도 될까?' 1초 신호등 배지: 현재 시각(시간 슬라이더) 유동 · 실시간 ITS 교통 · 단골 체감
-      (한산/보통/북적)을 종합해 🟢 여유 · 산책/방문 추천 / 🟡 보통 · 무난한 흐름 / 🔴 북적 · 피크 시간대
+      (한산/보통/북적)을 종합해 🟢 여유 · 지금 한산해요 / 🟡 보통 · 무난한 흐름 / 🔴 북적 · 피크 시간대
       로 판정하고 시트 미니바 · 카드 상단 · ⭐ 단골·체감 랭킹에 표시한다.
       추정·실측 구분은 기존처럼 투명하게: 유동은 4층 모델 보정 추정, ITS 교통은 실시간/스냅샷,
       단골 체감은 이 기기 저장+공유 의견 기준이라고 배지 아래에 그대로 적는다.
@@ -21391,7 +21395,7 @@ const KRI_DONGS_V97={"version":"9.7.0","generated":"2026-12-21","source":"data/v
   function TL99(){ try{ return (window.KRIDomain && window.KRIDomain.trafficLight) || null; }catch(e){ return null; } }
   function SH99(){ try{ return (window.KRIServices && window.KRIServices.share) || null; }catch(e){ return null; } }
   var SIG_LEVEL = (TL99() && TL99().SIG_LEVEL) || {
-    green:  {k:'green',  icon:'🟢', label:'여유', line:'산책/방문 추천',  hint:'여유로워 · 지금 산책·방문 추천'},
+    green:  {k:'green',  icon:'🟢', label:'여유', line:'지금 한산해요',  hint:'여유로워요 · 지금 한산해요'},
     yellow: {k:'yellow', icon:'🟡', label:'보통', line:'무난한 흐름',     hint:'무난하게 다녀오기 좋은 흐름이야'},
     red:    {k:'red',    icon:'🔴', label:'북적', line:'피크 시간대',     hint:'붐비는 시간대야 · 한산한 때를 골라봐'}
   };
@@ -22364,7 +22368,7 @@ const KRI_DONGS_V97={"version":"9.7.0","generated":"2026-12-21","source":"data/v
         + '다크/네이비 인사이트 카드 <b>PNG(1080×1350)</b>를 미리보기로 그려서 <b>💾 PNG 저장</b>(브라우저 다운로드 / Android 앱 Downloads 폴더)·<b>📤 카드 공유</b>·<b>🔗 링크 복사</b>를 지원해. '
         + '카드에는 동네명 · <b>🏠 동네 인증 / ⭐ 단골 N명</b> 배지 · <b>⚡ 1초 신호등</b> · 지금 체감 · 핵심 지표 3개 · 단골 한 줄 팁 · <b>KRI #spot= 딥링크</b>가 들어가. '
         + '<b>⚡ 지금 가도 될까? 1초 신호등</b>은 지금 시각 유동(4층 모델 보정 추정) · 실시간 ITS 교통(실시간/스냅샷) · 단골 체감(한산/보통/북적)을 종합해 '
-        + '<b>🟢 여유 · 산책/방문 추천</b> / <b>🟡 보통 · 무난한 흐름</b> / <b>🔴 북적 · 피크 시간대</b> 로 판정하고, 지도 위 1줄 미니바 · 카드 상단 · <b>⭐ 단골·체감 랭킹</b>에 표시해. '
+        + '<b>🟢 여유 · 지금 한산해요</b> / <b>🟡 보통 · 무난한 흐름</b> / <b>🔴 북적 · 피크 시간대</b> 로 판정하고, 지도 위 1줄 미니바 · 카드 상단 · <b>⭐ 단골·체감 랭킹</b>에 표시해. '
         + '유동은 추정, ITS 교통은 실시간 또는 스냅샷, 단골 체감은 이 기기 저장+공유 의견 기준이라고 배지 아래에 그대로 적어.';
       if(pn.firstChild) pn.insertBefore(el, pn.firstChild); else pn.appendChild(el);
     }catch(e){}
@@ -25155,7 +25159,7 @@ var qrcode = function() {
     var m = document.createElement('div'); m.id = 'v100SearchModal'; m.className = 'v100modal'; m.setAttribute('data-v100', 'searchmodal');
     m.innerHTML = '<div class="v100s-card" role="dialog" aria-modal="true" aria-label="KRI 통합 검색">'
       + '<div class="v100s-head"><span class="v100s-ic" aria-hidden="true">🔍</span>'
-      + '<input id="v100SearchInput" data-v100="searchinput" type="search" enterkeyhint="search" autocomplete="off" placeholder="동·장소·도로·전국 시군구 · 초성 ㅅㅁ" aria-label="통합 검색 입력">'
+      + '<input id="v100SearchInput" data-v100="searchinput" type="search" enterkeyhint="search" autocomplete="off" placeholder="동·장소·도로 · 초성 ㅅㅁ" aria-label="통합 검색 입력">'
       + '<button type="button" id="v100SearchClose" data-v100="searchclose" aria-label="검색 닫기">✕</button></div>'
       + '<div class="v100s-body" id="v100SearchBody" data-v100="searchbody"></div>'
       + '</div>';
@@ -25190,16 +25194,16 @@ var qrcode = function() {
     return true;
   }
 
-  // 상단 바 1탭 [🔍 검색] 버튼
+  // 하단 시간대 행 1탭 [🔍 검색] 버튼 (v19.7 UX기본 #6 엄지존: 자주 쓰는 검색은 아래 절반)
   function ensureSearchBtn(){
-    var tb = $('topbar'); if(!tb || $('v100SearchBtn')) return;
+    var tb = document.querySelector('.time') || $('topbar'); if(!tb || $('v100SearchBtn')) return;
     var b = document.createElement('button');
     b.id = 'v100SearchBtn'; b.type = 'button'; b.setAttribute('data-v100', 'searchbtn');
     b.textContent = '🔍 검색'; b.setAttribute('aria-label', '통합 검색 열기(초성·키워드)');
     b.addEventListener('click', function(ev){ try{ ev.preventDefault(); ev.stopPropagation(); }catch(e){} openSearch(''); });
-    var tt = $('topToggle');
-    if(tt && tt.parentNode === tb) tb.insertBefore(b, tt); else tb.appendChild(b);
-    var ttl = tb.querySelector('.ttl');
+    var vt = $('vitalToggle');
+    if(vt && vt.parentNode === tb) tb.insertBefore(b, vt.nextSibling); else tb.appendChild(b);
+    var ttl = document.querySelector('#topbar .ttl');
     if(ttl && ttl.textContent.trim() === '🗺 어디가 살아있나') ttl.textContent = '🗺 KRI';
   }
 
@@ -25879,7 +25883,7 @@ var qrcode = function() {
   var ROW_DEFS = (CMP102() && CMP102().ROW_DEFS) || [];
   var SIG_ICON = (CMP102() && CMP102().SIG_ICON) || { green:'🟢', yellow:'🟡', red:'🔴' };
   var SIG_LABEL = (CMP102() && CMP102().SIG_LABEL) || { green:'여유', yellow:'보통', red:'북적' };
-  var SIG_LINE = (CMP102() && CMP102().SIG_LINE) || { green:'산책/방문 추천', yellow:'무난한 흐름', red:'피크 시간대' };
+  var SIG_LINE = (CMP102() && CMP102().SIG_LINE) || { green:'지금 한산해요', yellow:'무난한 흐름', red:'피크 시간대' };
   var CONG_ICON = (CMP102() && CMP102().CONG_ICON) || { '한산':'😌', '보통':'🙂', '북적':'🔥' };
   var MIXKO_FB = { food:'음식점', cafe:'카페·주점', beauty:'미용', retail:'소매·시장', medical:'의료', edu:'교육', tourism:'숙박·관광', culture:'문화·여가', public:'공공·금융' };
   var KIND_ICON = { gu:'🏙', dong:'🏘', spot:'📍', sgg:'🇰🇷', sido:'🗺', road:'🛣' };
@@ -29858,12 +29862,12 @@ var qrcode = function() {
     else if (isRep) h += '<span class="v107-bdg crown plain">📌 동네 대표 글</span>';
     if (p.seed && !isAi) h += '<span class="v107-bdg seed">🌱 안내 예시 글</span>';
     if (isAi) h += '<span class="v107-bdg ai" data-v107="aibadge">' + escq(pt.AI_BADGE || '🤖 AI 동네지기') + '</span>';
-    if (p.verified) h += '<span class="v107-bdg auth">🏠 동네 인증</span>';
+    if (p.verified && !p.seed) h += '<span class="v107-bdg auth">🏠 동네 인증</span>'; // v19.6: 안내 예시 글에 인증 배지 겹치지 않음
     if (p.field) h += '<span class="v107-bdg field">📍 현장</span>';
     if (p.road) h += '<button type="button" class="v107-bdg road" data-v111="roadbadge" data-road="' + escq(p.road) + '" data-gu="' + escq(p.gu || '') + '" aria-label="' + escq(p.road) + ' 길 보기">🛣 ' + escq(p.road) + '</button>';
     h += '<span class="v107-bdg dong">📍 ' + escq(((p.gu || '') + ' ' + (p.dong || '')).trim()) + '</span>';
     if (st.resolved) h += '<span class="v107-bdg resolved">✅ 질문 해결</span>';
-    h += '<span class="v107-sig" data-v107="sig" data-level="' + escq(sig.level) + '">방문 신호 ' + escq(sig.icon + ' ' + (sig.label || '신호 없음')) + '</span>'
+    h += '<span class="v107-sig" data-v107="sig" data-level="' + escq(sig.level) + '" title="방문 신호">' + escq(sig.icon + ' ' + (sig.label || '신호 없음')) + '</span>'
       + '<span class="v107c-time">' + escq(pt.timeAgo(p.createdAt)) + '</span></div>';
     h += '<p class="v107c-text">' + escq(p.text) + '</p>';
     if (p.type === 'poll') h += pollHTML(p, st);
@@ -46873,17 +46877,19 @@ window.kriLocalV131={version:'13.1.0',placeName:placeName,run:run};
    leg.id='v174Legend';
    leg.setAttribute('role','note');
    /* v18.6: 범례 3줄이 첫 화면 지도를 크게 가려 기본은 한 줄 단추로 접고, 누르면 펼친다 */
-   leg.innerHTML='<button type="button" id="v174LegendBtn" aria-expanded="false" style="all:unset;cursor:pointer;font:inherit;color:inherit;padding:4px 2px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">범례 · 주황 숫자=의견 수 ▾</button>'+
-     '<div id="v174LegendDetail" hidden><span style="color:#ff8f00">●</span> 주황 점 = 개발사업 (구 가운데 표시, 실제 위치 아님)<br>'+
-     '등급 = 면적당 붐빔(추정) · 밤에는 사람 많음처럼 표시해요 · 배수 = 사는 사람 대비(배수가 없으면 사는 사람만큼)<br>'+
-     '💬 말풍선 = 주민·AI 글 · <span style="color:#ffb35c">●</span> 주황 원 숫자 = 의견 수</div>';
+   leg.innerHTML='<button type="button" id="v174LegendBtn" aria-expanded="false" aria-label="범례 자세히" style="all:unset;cursor:pointer;font:inherit;color:inherit;padding:4px 2px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">범례 ▾</button>'+
+     '<div id="v174LegendDetail" hidden style="display:none;grid-template-columns:1fr 1fr;gap:4px 10px;max-width:270px">'+
+     '<span>🟠 개발사업</span><span>💬 주민·AI 글</span>'+
+     '<span><span style="color:#ffb35c">●</span> 의견 수</span><span>🟢 여유</span>'+
+     '<span>🟡 보통</span><span>🔴 붐빔</span>'+
+     '<span style="grid-column:1/-1;font-weight:400">등급은 면적당 붐빔 추정 · 배수는 사는 사람 대비</span></div>';
    leg.style.cssText='position:fixed;left:8px;top:56px;z-index:60;'+
     'padding:7px 10px;border-radius:10px;background:rgba(10,18,25,.88);'+
     'color:#e8f0f6;font-size:12px;font-weight:700;line-height:1.5';
    leg.addEventListener('click',function(){
     var d=$('v174LegendDetail'),b=$('v174LegendBtn');if(!d||!b)return;
-    var open=d.hidden;d.hidden=!open;
-    b.textContent=open?'범례 · 주황 숫자=의견 수 ▴':'범례 · 주황 숫자=의견 수 ▾';b.setAttribute('aria-expanded',open?'true':'false');
+    var open=d.hidden;d.hidden=!open;d.style.display=open?'grid':'none';
+    b.textContent=open?'범례 ▴':'범례 ▾';b.setAttribute('aria-expanded',open?'true':'false');
    });
    document.body.appendChild(leg);
   }
@@ -47084,7 +47090,7 @@ const KRI_FACILITY_V180={"version":"18.0","generated":"2026-12-29","source":"OSM
       if (sm){ var want = da ? '🚶 유동' : '🏠 머무는 사람(추정)'; if (sm.textContent !== want) sm.textContent = want; }
       if (bb && !da){
         var t = bb.textContent;
-        if (/^\d+시 추정 체류 /.test(t)) bb.textContent = t.replace(/^(\d+시) 추정 체류 /, '$1 체류 인원 ');
+        if (/^\d+시 추정 체류 /.test(t)) bb.textContent = t.replace(/^(\d+시) 추정 체류 /, '$1 머무는 사람 ');
       }
     }
     var live = top.querySelector('[data-v97k="live"]');
@@ -47139,7 +47145,7 @@ const KRI_FACILITY_V180={"version":"18.0","generated":"2026-12-29","source":"OSM
     try{
       var tw = document.createTreeWalker(cardEl, NodeFilter.SHOW_TEXT); var tn; var tod = [];
       while ((tn = tw.nextNode())){ if (/^\d+시 추정 체류$/.test((tn.nodeValue || '').trim())) tod.push(tn); }
-      tod.forEach(function(x){ x.nodeValue = x.nodeValue.replace(/^\s*(\d+시) 추정 체류\s*$/, '$1 체류 인원'); });
+      tod.forEach(function(x){ x.nodeValue = x.nodeValue.replace(/^\s*(\d+시) 추정 체류\s*$/, '$1 머무는 사람'); });
     }catch(et){}
     // 3-2) v3LivBlock: 구 살기 점수·구 전체 토지이용·동 주변 토지이용 이름 구분
     var liv = $('v3LivBlock');
