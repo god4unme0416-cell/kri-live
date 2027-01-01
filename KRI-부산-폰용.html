@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1419"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v21.31</title>
+<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v21.32</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:#0f1419;color:#eef2f5}
 header{padding:10px 14px 4px}h1{font-size:20px;margin:0}.sub{display:none}
@@ -9907,7 +9907,7 @@ document.addEventListener('pointerup',function(e){
 })();
 
 
-/* ---- KRI v21.31 Domain 계층 (순수 규칙·문구: KRIDomain · 24모듈) ---- */
+/* ---- KRI v21.32 Domain 계층 (순수 규칙·문구: KRIDomain · 24모듈) ---- */
 /* ===== KRI Domain · traffic_light.js =====
    ⚡ '지금 가도 될까?' 1초 신호등 판정 순수 규칙.
    유동 보정(시리즈 배율 · 도로 실측/추정) + ITS 도로 소통 + 단골 체감(한산/보통/북적) → 상태/라벨/추천문구.
@@ -15797,7 +15797,7 @@ return{weightedScore:weightedScore,tally:tally,withScore:withScore,sortCurated:s
 });
 
 
-/* ---- KRI v21.31 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
+/* ---- KRI v21.32 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
 /* ===== KRI Services · storage_service.js =====
    브라우저 저장소 어댑터 · localStorage(kri-*) + IndexedDB(kri-v93-sync) 읽기/쓰기 추상화.
    도메인 규칙은 담지 않고 저장/읽기만 한다. window.KRIServices.storage 로 노출. */
@@ -30873,7 +30873,7 @@ var qrcode = function() {
       h += '<button type="button" class="v107opt' + (mine ? ' on' : '') + '" data-v107="vote" data-post="' + escq(p.id) + '" data-opt="' + o.idx + '" aria-pressed="' + (mine ? 'true' : 'false') + '">'
         + '<span class="v107opt-bar" style="width:' + o.pct + '%"></span>'
         + '<span class="v107opt-lb">' + escq(o.label) + '</span>'
-        + '<span class="v107opt-pct">' + o.pct + '% (' + o.count + '표)</span></button>';
+        + (poll.total ? ('<span class="v107opt-pct">' + o.pct + '% (' + o.count + '표)</span>') : '') + '</button>'; /* v21.32: 총 0표면 옵션마다 0%(0표) 반복 대신 아래 총 0표 한 곳만 */
     });
     h += '</div><div class="v107poll-meta" data-v107="pollmeta">총 ' + poll.total + '표 · 눌러서 투표해요(다시 누르면 바뀌어요)' + (poll.total ? (' · 1위 ' + escq(poll.options[poll.leader] ? poll.options[poll.leader].label : '')) : '') + (poll.myVote >= 0 && poll.options[poll.myVote] ? (' · 내 선택 ' + escq(poll.options[poll.myVote].label) + ' ' + poll.options[poll.myVote].pct + '%') : '') + '</div></div>';
     return h;
@@ -40460,6 +40460,10 @@ const KRI_WALKS_V130=KRIDomain.util.lazyJson("KRI_WALKS_V130",'{"version":"13.0.
     }
   }
   function applyMore(){
+    if(UI.moreOpen){ /* v21.32: 범례 펼침(270px)과 더보기 패널(214px)이 겹쳐 범례 오른쪽이 가려짐 - 더보기 열면 범례 접음 */
+      var ld=$('v174LegendDetail'), lb=$('v174LegendBtn');
+      if(ld&&!ld.hidden){ ld.hidden=true; ld.style.display='none'; if(lb){ lb.textContent='🟠 의견 수 · 범례 ▾'; lb.setAttribute('aria-expanded','false'); } }
+    }
     try{ document.body.classList.toggle('v126-moreopen', !!UI.moreOpen); }catch(e){}
     var b = $('v126MoreBtn'); if(b) b.setAttribute('aria-expanded', UI.moreOpen ? 'true' : 'false');
   }
@@ -41563,13 +41567,13 @@ items:function(){return DATA?DATA.items.slice():[];},decorate:decorate,openOpini
     h += '</div>';
     var spots = nearestSpots();
     if (spots.length){
-      h += '<p class="v128ex-s" data-v128="spothead">' + (spots[0].d<=NEAR_LIMIT_M?'가까운 스탬프 ':'가장 가까운 스탬프(2km 밖) ') /* v21.30: 제목 메달은 행 아이콘과 중복·왼쪽 잘림이라 제거 */ + spots.length + (spots[0].d<=NEAR_LIMIT_M ? '곳 · 도보는 직선거리 추정</p>' : '곳 · 직선거리</p>') /* v21.31: 멀어 '도보로는 멀어요'인 행과 제목의 도보 추정 문구 모순 제거 */ /* v21.29: 제목 단어 쪼개짐 제거 */
+      h += '<p class="v128ex-s" data-v128="spothead">' + (spots[0].d<=NEAR_LIMIT_M?'가까운 스탬프 ':'가장 가까운 스탬프(2km 밖) ') /* v21.30: 제목 메달은 행 아이콘과 중복·왼쪽 잘림이라 제거 */ + spots.length + (spots[0].d<=NEAR_LIMIT_M ? '곳 · 도보는 직선거리 추정</p>' : '곳 · 직선거리 · 도보로는 멀어요</p>') /* v21.32: 먼 행마다 반복하던 문구를 제목 한 곳으로 */ /* v21.31: 멀어 '도보로는 멀어요'인 행과 제목의 도보 추정 문구 모순 제거 */ /* v21.29: 제목 단어 쪼개짐 제거 */
         + '<div class="v128ex-list" role="group" aria-label="가장 가까운 스탬프 장소">';
       spots.forEach(function(x){
         h += '<button type="button" class="v128ex-row v128ex-spot" data-v128="spot" data-spot="' + escq(x.sp.id) + '" data-dist="' + Math.round(x.d) + '" aria-label="' + escq(x.sp.name + ' 지도에서 보기') + '">'
           + '<span class="v128ex-ic" aria-hidden="true">' + (x.done ? '✅' : '🎖') + '</span>'
           + '<span class="v128ex-main"><b class="v128ex-name">' + escq(String(x.sp.name).replace(/([\uAC00-\uD7A3])거리$/, '$1 거리')) + '</b><span class="v128ex-meta">' /* v21.29 띄어쓰기 정합 */ + escq((x.sp.kind==='hotspot'?'핫스팟':'특화거리') + (x.done?' · 스탬프 완료':' · 아직 안 감')) + '</span></span>'
-          + '<span class="v128ex-d">' + escq(fmtDist(x.d) + walkTxt(x.d)) + '</span></button>';
+          + '<span class="v128ex-d">' + escq(fmtDist(x.d) + (x.d>NEAR_LIMIT_M ? '' : walkTxt(x.d))) + '</span></button>'; /* v21.32: 2km 밖 행은 거리만, '도보로는 멀어요'는 제목에 1회 */
       });
       h += '</div>';
     }
@@ -45152,8 +45156,9 @@ window.kriLocalV131={version:'13.1.0',placeName:placeName,run:run};
    leg.innerHTML='<button type="button" id="v174LegendBtn" aria-expanded="false" aria-label="범례 자세히" style="all:unset;cursor:pointer;font:inherit;color:inherit;padding:4px 2px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">🟠 의견 수 · 범례 ▾</button>'+ /* v21.11: 주황 원 숫자 뜻을 펼치지 않아도 보이게 */
      '<div id="v174LegendDetail" hidden style="display:none;grid-template-columns:1fr 1fr;gap:4px 10px;max-width:270px">'+
      '<span>🟠 개발사업</span><span>💬 주민·AI 글</span>'+
-     '<span><span style="color:#ffb35c">●</span> 의견 수</span><span>🟢 여유</span>'+
-     '<span>🟡 보통</span><span>🔴 밀집</span>'+
+     '<span><span style="color:#ffb35c">●</span> 의견 수</span><span><span style="color:#9fd8c9">●</span> 한산</span>'+ /* v21.32: 지도 등급은 밀집도 5단계, 방문 신호 '여유'와 섞지 않음 */
+     '<span><span style="color:#ffe9a8">●</span> 보통</span><span><span style="color:#ffb35c">●</span> 밀집</span>'+
+     '<span><span style="color:#ff7a45">●</span> 많이 밀집</span><span><span style="color:#ff4d3d">●</span> 아주 밀집</span>'+
      '<span style="grid-column:1/-1;font-weight:400">등급은 면적당 밀집도 추정 · 구를 누르면 사는 사람 대비 배수</span></div>';
    leg.style.cssText='position:fixed;left:8px;top:56px;z-index:60;'+
     'padding:7px 10px;border-radius:10px;background:rgba(10,18,25,.88);'+
@@ -45359,7 +45364,7 @@ const KRI_FACILITY_V180=KRIDomain.util.lazyJson("KRI_FACILITY_V180",'{"version":
     var flow = top.querySelector('[data-v97k="flow"]');
     if (flow){
       var sm = flow.querySelector('small'), bb = flow.querySelector('b');
-      if (sm){ var want = da ? '🚶 유동' : '🏠 머무는 사람(추정)'; if (sm.textContent !== want) sm.textContent = want; }
+      if (sm){ var _he=$('hour'); var want = da ? '🚶 유동' : ('🏠 ' + (_he?parseInt(_he.value,10):12) + '시 머무는 사람(추정)'); /* v21.32: presence()는 선택 시간 coef(hour) 값이라 시간 기준 표시 */ if (sm.textContent !== want) sm.textContent = want; }
       if (bb && !da){
         var t = bb.textContent;
         if (/^\d+시 추정 체류 /.test(t)) bb.textContent = t.replace(/^(\d+시) 추정 체류 /, '$1 머무는 사람 ');
