@@ -4,7 +4,7 @@ window.KriData = (() => {
   let raw = null;
 
   async function load() {
-    const res = await fetch("data/clean.json", { cache: "no-cache" });
+    const res = await fetch("data/clean.json?v=20270102b", { cache: "no-cache" });
     if (!res.ok) throw new Error("clean.json 로드 실패: HTTP " + res.status);
     raw = await res.json();
     if (!raw.meta || raw.meta.schema !== "kri-web-v2/clean@1") {
