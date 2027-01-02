@@ -195,6 +195,23 @@
 <body>
 <div id="app"></div>
 <div id="fatal"></div>
+<!-- 캐시 무력화 v=20270102b: 배포마다 아래 ?v= 값을 새 빌드 버전으로 올린다.
+     루트 sw.js(kri-v2139)가 같은 출처 GET을 캐시 우선으로 돌려 /v2/ 내비게이션까지 캐시하므로,
+     새 HTML이 한 번 뜬 뒤 옛 /v2/ 캐시 항목을 지워 다음 방문부터 최신 HTML·자산을 받게 한다. -->
+<script>
+(function () {
+  if (!window.caches) return;
+  var base = location.origin + new URL("./", location.href).pathname;
+  var stale = [base, base + "index.html", base + "data.js", base + "state.js", base + "map.js", base + "community.js", base + "ui.js"];
+  caches.keys().then(function (keys) {
+    keys.forEach(function (k) {
+      caches.open(k).then(function (c) {
+        stale.forEach(function (u) { c.delete(u); });
+      });
+    });
+  }).catch(function () {});
+})();
+</script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="data.js?v=20270102b"></script>
 <script src="state.js?v=20270102b"></script>
