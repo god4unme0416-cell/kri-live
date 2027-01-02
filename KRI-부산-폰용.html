@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1419"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v21.39</title>
+<title>KRI 우리동네 인사이트 · 지도만 봐도, 어디가 살아있나 v21.40</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:#0f1419;color:#eef2f5}
 header{padding:10px 14px 4px}h1{font-size:20px;margin:0}.sub{display:none}
@@ -418,10 +418,12 @@ body{width:100vw;max-width:none!important;height:100%;height:100vh;height:100dvh
 #opModeNote{padding-left:calc(10px + var(--kri-sl));padding-right:calc(10px + var(--kri-sr))}
 #mapwrap{flex:1 1 auto;min-height:0;width:100%;max-width:none!important;margin:0!important;padding:0!important;border-radius:0!important;display:flex;flex-direction:column;overflow:hidden;background:#0e161e;position:relative}
 #map{flex:1 1 auto;min-height:0;width:100%;height:100%;max-width:none!important;display:block}
-.time{flex:none;margin:0;padding:4px calc(10px + var(--kri-sr)) 4px calc(10px + var(--kri-sl));gap:4px 8px;background:#111a22;border-top:1px solid #22303c;border-radius:0}
+.time{flex:none;display:flex;align-items:center;margin:0;padding:4px calc(10px + var(--kri-sr)) 4px calc(10px + var(--kri-sl));gap:4px 8px;background:#111a22;border-top:1px solid #22303c;border-radius:0}
 .time b{font-size:16px}
 #vitalToggle{min-height:44px}
-#hour{height:44px}
+#hour{height:44px;flex:1 1 auto;min-width:0}
+.time #clock{flex:none;min-width:44px;text-align:center}
+.time button{flex:none}
 
 /* 3) 접이식 #stage 칩: 기본 1줄(44px) · 탭하면 상세 펼침 · 오른쪽 zoomctl(92px+여백)과 절대 안 겹침 */
 #stage{position:absolute;left:8px;top:8px;z-index:3;pointer-events:auto;display:flex;flex-direction:column;max-width:min(calc(100% - 116px),420px);max-height:calc(100% - 76px);overflow:hidden;padding:0;background:rgba(10,18,25,.94)!important;color:var(--c-surface);border-radius:12px;border:1px solid rgba(255,255,255,.16);box-shadow:0 2px 10px rgba(0,0,0,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);font-size:12px;line-height:1.35}
@@ -458,16 +460,17 @@ body.map-short.zc-open #mapFullBtn{display:flex!important;grid-area:3/1}
 body.map-short.zc-open #zcCloseBtn{display:flex!important;grid-area:3/2;font-size:16px!important}
 
 /* 5) 하단 HUD 한 줄: [나침반][연령][축척바] … [출처] (flex 라 절대 안 겹침) */
-#hudfoot{position:absolute;left:8px;right:8px;bottom:8px;z-index:4;display:flex;align-items:center;gap:6px;min-height:44px;pointer-events:none}
+#hudfoot{position:absolute;left:8px;right:8px;bottom:8px;z-index:4;display:flex;align-items:center;gap:8px;min-height:44px;pointer-events:none}
 #hudfoot #compass{position:static!important;left:auto!important;bottom:auto!important;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:44px;height:44px;min-width:44px;margin:0;padding:0;line-height:1.05;pointer-events:auto}
 #hudfoot #compass i{font-size:var(--fs-body-xs)}
 #ageToggle{flex:none;width:44px;height:44px;min-width:44px;min-height:44px;margin:0;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,18,25,.84);color:var(--c-surface);font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;pointer-events:auto;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 #ageToggle.on{background:var(--c-selected-bg);border-color:var(--c-primary);color:var(--c-selected-ink)} /* v21.24 A07 */
-#hudfoot #scalebar{position:static!important;left:auto!important;bottom:auto!important;flex:0 1 auto;min-width:0;margin:0;padding:0;width:auto;color:var(--c-surface);font-size:12px!important;font-weight:700;line-height:1.25;text-shadow:0 1px 3px #000;pointer-events:none}
+#hudfoot #scalebar{position:static!important;left:auto!important;bottom:auto!important;flex:none;min-width:0;margin:0;padding:2px 7px;width:auto;background:rgba(10,18,25,.72);border-radius:8px;color:var(--c-surface);font-size:12px!important;font-weight:700;line-height:1.25;text-shadow:0 1px 3px #000;pointer-events:none}
 #hudfoot #scalebar>div:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #hudfoot #attrib{position:static!important;right:auto!important;bottom:auto!important;flex:0 1 auto;min-width:0;margin:0 0 0 auto;max-width:100%;padding:3px 8px;border-radius:6px;background:rgba(10,18,25,.72);color:#cfe0ea;font-size:12px!important;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 #hudfoot #attrib a{color:var(--c-surface)}
 #attrib span[hidden]{display:none!important}
+@media (max-width:480px){#hudfoot{gap:6px}#hudfoot #attrib{font-size:12px!important;padding:3px 6px}}
 
 /* 6) #agemix(연령 추정 바): 기본 숨김 · 👥 버튼으로 켤 때만, 시트 열림/좁은 지도(<360px)에선 자동 숨김 */
 #agemix{display:none!important;left:8px!important;right:8px!important;transform:none!important;bottom:60px!important;max-width:none!important;width:auto!important;align-items:center;justify-content:center;gap:5px;background:rgba(10,18,25,.9);color:#eef2f5;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;pointer-events:none;border:1px solid rgba(255,255,255,.14);z-index:3}
@@ -836,7 +839,7 @@ body.layers-modal #layers.show{right:0!important;max-width:none!important}
 body.sheet-open #v94Dock{display:none!important}
 #stage.open ~ #v94Dock{display:none!important}
 
-#v94ExplorePill{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(10,18,25,.9);color:#e8f0f6;font-size:12px;font-weight:800;box-shadow:0 2px 10px rgba(0,0,0,.35);white-space:nowrap}
+#v94ExplorePill{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 10px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(10,18,25,.9);color:#e8f0f6;font-size:12px;font-weight:800;box-shadow:0 2px 10px rgba(0,0,0,.35);white-space:nowrap}
 #v94ExplorePill #v94PillTxt{color:var(--c-surface)}
 
 #v94QuickBar{display:flex;gap:6px;width:100%}
@@ -950,6 +953,7 @@ body:has(#v174LegendBtn[aria-expanded="true"]) .v94toast[data-kind="stamp"]{disp
 /* 도크 첫 줄에 탐험 pill + 🇰🇷 전국 보기 버튼 (v94 도크 높이 유지) */
 .v95dockrow{display:flex;align-items:center;gap:6px;width:100%;pointer-events:none}
 .v95dockrow > *{pointer-events:auto}
+.v95dockrow > button{flex:1 1 0!important;width:0;min-width:0;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
 #v95NationBtn{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:44px;min-width:44px;padding:0 11px;border-radius:12px;border:1px solid rgba(159,216,255,.6);background:rgba(10,24,38,.92);color:var(--c-surface-sky);font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 #v95NationBtn:active{background:var(--c-primary-soft);border-color:var(--c-info)}
 #v95PresetNation{white-space:nowrap}
@@ -1449,7 +1453,7 @@ body.v95-nation #v101ModeLine,#layers.show ~ #v101ModeLine{display:none!importan
 
 /* 2) HUD 다이어트: 하단 퀵 4칩 줄은 [✦ 퀵 추천 ▾] 토글 안으로 접는다(기본 접힘) */
 body:not(.v101-quick-open) #v94QuickBar{display:none!important}
-#v101QuickBtn{flex:0 0 auto;margin-left:6px;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:44px;min-width:44px;padding:0 10px;border-radius:12px;border:1px solid rgba(159,216,255,.5);background:rgba(10,24,38,.92);color:var(--c-surface-sky);font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#v101QuickBtn{flex:1 1 0;min-width:0;margin-left:0;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:44px;min-width:44px;padding:0 10px;border-radius:12px;border:1px solid rgba(159,216,255,.5);background:rgba(10,24,38,.92);color:var(--c-surface-sky);font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 #v101QuickBtn[aria-expanded="true"]{background:var(--c-primary-soft);border-color:var(--c-info);color:var(--c-surface)}
 #v101QuickBtn.v101-reco{border-color:rgba(159,216,255,.5)}
 #v101QuickBtn:active{background:var(--c-primary-soft)}
@@ -8055,6 +8059,44 @@ return syncing;
 function opinionLayerSVG_V8(tier, xa, ya, xb, yb){
 var out = '';
 var P = opinionPins(); var fs = P.fs, Rpx = P.Rpx;
+// 중앙 겹침 제거: 클러스터·핀이 서로, 그리고 내 아바타와 겹치면
+// 가장 가까운 빈 자리로 비켜 그리고 원래 위치까지 안내선을 긋는다.
+// 클릭·확대 기준(data-opcluster)은 원래 좌표 그대로 둔다.
+var cps = cssPerSvg() || 0.4875, placedOp = [];
+// 기울기(tilt)가 화면 y를 눌러 버리므로 겹침 판정은 화면 단위로 한다
+var yScale = cps * Math.max(.4, (typeof tiltK === 'function') ? tiltK() : 1) * ((typeof tilt !== 'undefined' && tilt) ? 1.16 : 1);
+var avEl = document.getElementById('v93Avatar'), avRect = null;
+if(avEl && avEl.getAttribute('data-mx') != null){
+var amx = +avEl.getAttribute('data-mx'), amy = +avEl.getAttribute('data-my');
+if(isFinite(amx) && isFinite(amy)) avRect = [(amx) * cps - 46, (amy) * yScale - 94, (amx) * cps + 46, (amy) * yScale + 20];
+}
+function opSpot(cx, cy, r){
+var rs = r * cps, best = [cx, cy], bestScore = Infinity;
+for(var ring = 0; ring <= 7; ring++){
+for(var ai = 0; ai < (ring ? 12 : 1); ai++){
+var ang = ai * Math.PI / 6 + ring * 0.35;
+var x = cx + Math.cos(ang) * ring * 16 / cps, y = cy + Math.sin(ang) * ring * 15 / yScale;
+var sx = x * cps, sy = y * yScale, score = ring * ring;
+placedOp.forEach(function(q){
+var dx = sx - q[0], dy = sy - q[1], need = rs + q[2] + 3, d = Math.sqrt(dx * dx + dy * dy);
+if(d < need) score += (need - d) * 100;
+});
+if(avRect){
+var nx = Math.max(avRect[0], Math.min(sx, avRect[2])), ny = Math.max(avRect[1], Math.min(sy, avRect[3]));
+var adx = sx - nx, ady = sy - ny, ad = Math.sqrt(adx * adx + ady * ady);
+if(ad < rs + 8) score += (rs + 8 - ad) * 100;
+}
+if(score < bestScore){ bestScore = score; best = [x, y]; }
+}
+if(bestScore < 100) break;
+}
+placedOp.push([best[0] * cps, best[1] * yScale, rs]);
+return best;
+}
+function opLeader(cx, cy, x, y){
+if(Math.abs(x - cx) < 1 && Math.abs(y - cy) < 1) return '';
+return '<line x1="' + cx.toFixed(2) + '" y1="' + cy.toFixed(2) + '" x2="' + x.toFixed(2) + '" y2="' + y.toFixed(2) + '" stroke="#ffffff" stroke-opacity="0.55" stroke-width="' + (1.4 / zoom).toFixed(3) + '" pointer-events="none"/>';
+}
 P.groups.forEach(function(g){
 if(!g.length) return;
 var cx = g.reduce(function(a, p){ return a + p.x; }, 0) / g.length, cy = g.reduce(function(a, p){ return a + p.y; }, 0) / g.length;
@@ -8062,17 +8104,21 @@ if(cx < xa || cx > xb || cy < ya || cy > yb) return;
 if(g.length >= 2){
 var r = Math.max(Rpx * 1.15, Math.min(22 / cssPerSvg(), Rpx * (1 + Math.log2(g.length) * 0.35)));
 var nfs = Math.max(12 / cssPerSvg(), r * 0.9);
-out += '<g class="opcluster" data-opcluster="' + cx.toFixed(2) + ',' + cy.toFixed(2) + '" style="cursor:pointer"><title>💬 의견 ' + g.length + '건 · 누르면 이 위치로 확대</title>'
-+ '<circle cx="' + cx.toFixed(2) + '" cy="' + cy.toFixed(2) + '" r="' + r.toFixed(2) + '" fill="#b45309" fill-opacity="0.92" stroke="#fff" stroke-width="' + (2 / zoom).toFixed(3) + '"/>'
-+ '<text x="' + cx.toFixed(2) + '" y="' + (cy + nfs * 0.34).toFixed(2) + '" text-anchor="middle" style="font-size:' + nfs.toFixed(2) + 'px;font-weight:800;fill:#fff">' + g.length + '</text></g>';
+var sp = opSpot(cx, cy, r);
+out += opLeader(cx, cy, sp[0], sp[1])
++ '<g class="opcluster" data-opcluster="' + cx.toFixed(2) + ',' + cy.toFixed(2) + '" style="cursor:pointer"><title>💬 의견 ' + g.length + '건 · 누르면 이 위치로 확대</title>'
++ '<circle cx="' + sp[0].toFixed(2) + '" cy="' + sp[1].toFixed(2) + '" r="' + r.toFixed(2) + '" fill="#b45309" fill-opacity="0.92" stroke="#fff" stroke-width="' + (2 / zoom).toFixed(3) + '"/>'
++ '<text x="' + sp[0].toFixed(2) + '" y="' + (sp[1] + nfs * 0.34).toFixed(2) + '" text-anchor="middle" style="font-size:' + nfs.toFixed(2) + 'px;font-weight:800;fill:#fff">' + g.length + '</text></g>';
 } else {
 var p = g[0], o = p.o, col = OPCAT_COL_LOCAL[o.cat] || '#b45309';
 var seedAttr = o.seed ? '1' : '0';
 var srcAttr = o.source || (o.seed ? 'seed' : 'user');
-out += '<g class="oppin" data-opid="' + escq(o.id) + '" data-opsrc="' + escq(srcAttr) + '" data-opseed="' + seedAttr + '" style="cursor:pointer">'
+var sp2 = opSpot(p.x, p.y, Rpx);
+out += opLeader(p.x, p.y, sp2[0], sp2[1])
++ '<g class="oppin" data-opid="' + escq(o.id) + '" data-opsrc="' + escq(srcAttr) + '" data-opseed="' + seedAttr + '" style="cursor:pointer">'
 + '<title>' + escq(OPCAT_ICO_LOCAL[o.cat] || '💬') + ' ' + escq(String(o.text).slice(0, 60)) + ' · ' + escq(o.gu || '') + (o.dong ? ' ' + escq(o.dong) : '') + (o.seed ? ' [시드]' : ' [사용자]') + '</title>'
-+ '<circle cx="' + p.x.toFixed(2) + '" cy="' + p.y.toFixed(2) + '" r="' + Rpx.toFixed(2) + '" fill="' + col + '" fill-opacity="' + (o.seed ? '0.55' : '1') + '" stroke="#ffffff" stroke-width="' + (2 / zoom).toFixed(3) + '"' + (o.seed ? (' stroke-dasharray="' + (4 / zoom).toFixed(2) + ' ' + (3 / zoom).toFixed(2) + '"') : '') + '/>'
-+ '<text x="' + p.x.toFixed(2) + '" y="' + (p.y + fs * 0.34).toFixed(2) + '" text-anchor="middle" style="font-size:' + fs.toFixed(2) + 'px;font-weight:700;fill:#fff">' + (OPCAT_ICO_LOCAL[o.cat] || '💬') + '</text></g>';
++ '<circle cx="' + sp2[0].toFixed(2) + '" cy="' + sp2[1].toFixed(2) + '" r="' + Rpx.toFixed(2) + '" fill="' + col + '" fill-opacity="' + (o.seed ? '0.55' : '1') + '" stroke="#ffffff" stroke-width="' + (2 / zoom).toFixed(3) + '"' + (o.seed ? (' stroke-dasharray="' + (4 / zoom).toFixed(2) + ' ' + (3 / zoom).toFixed(2) + '"') : '') + '/>'
++ '<text x="' + sp2[0].toFixed(2) + '" y="' + (sp2[1] + fs * 0.34).toFixed(2) + '" text-anchor="middle" style="font-size:' + fs.toFixed(2) + 'px;font-weight:700;fill:#fff">' + (OPCAT_ICO_LOCAL[o.cat] || '💬') + '</text></g>';
 }
 });
 if(pendingOp && pendingOp.px){ var q = px([pendingOp.lon, pendingOp.lat]); out += '<circle cx="' + q[0].toFixed(2) + '" cy="' + q[1].toFixed(2) + '" r="' + (Rpx * 1.5).toFixed(2) + '" fill="none" stroke="#fff" stroke-width="' + (2.4 / zoom).toFixed(3) + '" stroke-dasharray="' + (5 / zoom).toFixed(2) + ' ' + (4 / zoom).toFixed(2) + '" pointer-events="none"/>'; }
@@ -10073,7 +10119,7 @@ try{ decorateNote(); }catch(e){}
 V91.ready = true;
 })();
 
-/* ---- KRI v21.39 Domain 계층 (순수 규칙·문구: KRIDomain · 24모듈) ---- */
+/* ---- KRI v21.40 Domain 계층 (순수 규칙·문구: KRIDomain · 24모듈) ---- */
 /* ===== KRI Domain · traffic_light.js =====
 ⚡ '지금 가도 될까?' 1초 신호등 판정 순수 규칙.
 유동 보정(시리즈 배율 · 도로 실측/추정) + ITS 도로 소통 + 단골 체감(한산/보통/북적) → 상태/라벨/추천문구.
@@ -15961,7 +16007,7 @@ SIGNATURES: SIGNATURES, sentences: sentences, sentenceKey: sentenceKey,
 hasRegion: hasRegion, hasVoice: hasVoice, judge: judge};
 });
 
-/* ---- KRI v21.39 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
+/* ---- KRI v21.40 Services 계층 (저장·통신·공유 어댑터: KRIServices · 4모듈) ---- */
 /* ===== KRI Services · storage_service.js =====
 브라우저 저장소 어댑터 · localStorage(kri-*) + IndexedDB(kri-v93-sync) 읽기/쓰기 추상화.
 도메인 규칙은 담지 않고 저장/읽기만 한다. window.KRIServices.storage 로 노출. */
@@ -17084,7 +17130,7 @@ return ''
 + '<path d="M-8.4 -25 Q0 -35 8.4 -25 L8.4 -22.5 Q4 -28 0 -28 Q-4 -28 -8.4 -22.5 Z" fill="#24150d"/>'
 + '<circle cx="-3" cy="-23" r="1.1" fill="#10202a"/><circle cx="3" cy="-23" r="1.1" fill="#10202a"/>'
 + '<path d="M-2.2 -19.8 Q0 -18.3 2.2 -19.8" stroke="#7a3b1e" stroke-width="1.1" fill="none" stroke-linecap="round"/>'
-+ '<g><rect x="-34" y="-68" width="68" height="22" rx="9" fill="rgba(8,20,30,.94)" stroke="#ffd23f" stroke-width="1.8"/>'
++ '<g><rect x="-43" y="-68" width="86" height="22" rx="9" fill="rgba(8,20,30,.94)" stroke="#ffd23f" stroke-width="1.8"/>'
 + '<path d="M-5 -46.5 L0 -41 L5 -46.5 Z" fill="rgba(8,20,30,.94)" stroke="#ffd23f" stroke-width="1.8"/>'
 + '<text id="v93AvatarBubbleTxt" x="0" y="-52.2" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">나 · ' + escq(ml) + '</text></g>';
 }
@@ -35631,21 +35677,53 @@ var inMap = !geo.nation && cx >= geo.r.left - 2 && cx <= geo.r.right + 2 && cy >
 && x >= -4 && y >= -4 && x <= geo.wr.width + 4 && y <= geo.wr.height + 4;
 return {x: x, y: y, inMap: inMap};
 }
+// 중앙 겹침 제거: 봇 칩이 의견 클러스터·핀·내 아바타·말풍선·다른 봇과
+// 겹치면 실제 위치에서 가장 가까운 빈 자리로 비켜 앉는다(캐릭터·이동 유지).
+function botObstacles(geo){
+var now = nowMs();
+if (UI._botObs && (now - UI._botObsAt) < 250) return UI._botObs;
+var out = [];
+try{
+document.querySelectorAll('.opcluster,.oppin,#v93Avatar,.v107-bubble').forEach(function(e){
+var r = e.getBoundingClientRect();
+if (r.width > 0 && r.height > 0) out.push([r.left - geo.wr.left, r.top - geo.wr.top, r.right - geo.wr.left, r.bottom - geo.wr.top]);
+});
+}catch(e){}
+UI._botObs = out; UI._botObsAt = now;
+return out;
+}
+function overlapArea(a, b){
+var ox = Math.min(a[2], b[2]) - Math.max(a[0], b[0]);
+var oy = Math.min(a[3], b[3]) - Math.max(a[1], b[1]);
+return (ox > 0 && oy > 0) ? ox * oy : 0;
+}
 function renderBots(){
 var geo = refreshGeo(false); if (!geo){ hideAllBots(); return; }
 var compact = geo.z < 12;
-var placed = [];
+var placed = botObstacles(geo).slice();
+var mw = geo.wr.width, mh = geo.wr.height;
 for (var i = 0; i < UI.bots.length; i++){
 var b = UI.bots[i]; if (!b.el) continue;
 var p = botXY(b, geo);
 if (!p || !p.inMap){ b.visible = false; if (b.el.style.display !== 'none') b.el.style.display = 'none'; continue; }
-var px = p.x, py = p.y;
-// 저배율(압축)에서는 🤖 칩들이 서로 겹치지 않게 살짝 위로 비켜 배치한다
-if (compact){
-var guard = 0;
-while (guard < 6 && placed.some(function(q){ return Math.abs(q[0] - px) < 26 && Math.abs(q[1] - py) < 24; })){ py -= 24; guard++; }
+var bw = b.el.offsetWidth || 32, bh = b.el.offsetHeight || 24;
+var best = null, bestScore = Infinity;
+for (var ring = 0; ring <= 9; ring++){
+for (var ai = 0; ai < (ring ? 12 : 1); ai++){
+var ang = ai * Math.PI / 6 + ring * 0.35;
+var cx = p.x + Math.cos(ang) * ring * 19, cy = p.y + Math.sin(ang) * ring * 17;
+if (cx < bw / 2 + 2 || cx > mw - bw / 2 - 2 || cy < bh + 2 || cy > mh - 2) continue;
+var rect = [cx - bw / 2 - 5, cy - bh - 5, cx + bw / 2 + 5, cy + 5];
+var area = 0;
+for (var j = 0; j < placed.length; j++) area += overlapArea(rect, placed[j]);
+var score = area * 1000 + ring * ring;
+if (score < bestScore){ bestScore = score; best = [cx, cy, rect]; }
+if (area === 0 && ring === 0) break;
 }
-placed.push([px, py]);
+if (best && bestScore < 1000) break;
+}
+var px = best ? best[0] : p.x, py = best ? best[1] : p.y;
+if (best) placed.push(best[2]);
 b.visible = true; b.x = Math.round(px * 10) / 10; b.y = Math.round(py * 10) / 10;
 if (b.el.style.display !== '') b.el.style.display = '';
 var _tf = 'translate(' + b.x.toFixed(1) + 'px,' + b.y.toFixed(1) + 'px) translate(-50%,-100%)';
@@ -42113,6 +42191,8 @@ if(r.width<4||r.height<4)return;
 texts.push({el:tx,r:r,s:s});
 });
 var kept=[];
+// 내 아바타 이름표는 빈 상자만 남지 않게 가장 먼저 지키고, 겹치는 쪽을 숨긴다
+texts.sort(function(a,b){ return (b.el.id==='v93AvatarBubbleTxt')-(a.el.id==='v93AvatarBubbleTxt'); });
 texts.forEach(function(a){
 var clash=kept.some(function(b){
 var ox=Math.min(a.r.right,b.r.right)-Math.max(a.r.left,b.r.left);
