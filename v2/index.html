@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KRI 우리동네 광장</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    color: #16232e; background: #eef3f6; overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #app { display: flex; flex-direction: column; height: 100dvh; }
+
+  /* 상단 1줄 48px: 동네 선택 + 검색만 */
+  #topbar {
+    height: 48px; flex: 0 0 48px; display: flex; align-items: center; gap: 8px;
+    padding: 0 10px; background: #ffffff; border-bottom: 1px solid #d9e2e9;
+    position: relative; z-index: 30;
+  }
+  #guSelect {
+    height: 36px; max-width: 38%; border: 1px solid #c3d2dd; border-radius: 10px;
+    background: #f4f8fa; font-size: 15px; font-weight: 700; color: #0d4d66;
+    padding: 0 6px;
+  }
+  #searchWrap { flex: 1; position: relative; min-width: 0; }
+  #searchInput {
+    width: 100%; height: 36px; border: 1px solid #c3d2dd; border-radius: 10px;
+    background: #f4f8fa; font-size: 15px; padding: 0 12px; color: #16232e;
+  }
+  #searchResults {
+    position: absolute; top: 42px; left: 0; right: 0; background: #fff;
+    border: 1px solid #d9e2e9; border-radius: 12px; box-shadow: 0 10px 28px rgba(13,60,80,.18);
+    max-height: 50dvh; overflow-y: auto; display: none;
+  }
+  #searchResults.open { display: block; }
+  .searchItem {
+    display: flex; justify-content: space-between; gap: 8px; width: 100%;
+    padding: 12px 14px; border: 0; border-bottom: 1px solid #edf2f5;
+    background: #fff; font-size: 15px; text-align: left; cursor: pointer;
+  }
+  .searchItem:last-child { border-bottom: 0; }
+  .searchItem small { color: #6b7f8d; white-space: nowrap; }
+
+  #views { flex: 1; position: relative; min-height: 0; }
+  .view { position: absolute; inset: 0; display: none; }
+  .view.active { display: block; }
+
+  /* 지도 */
+  #mapView { background: #dcebf2; }
+  #tileMap { position: absolute; inset: 0; z-index: 0; }
+  #tileMap .maplibregl-canvas { outline: none; }
+  #mapCanvas { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  #mapAttrib {
+    position: absolute; left: 8px; top: 8px; z-index: 5; display: none;
+    background: rgba(255,255,255,.78); border-radius: 6px; padding: 2px 6px;
+    font-size: 10px; color: #4a6172; pointer-events: none; white-space: nowrap;
+  }
+  #mapAttrib.open { display: block; }
+  #mapCanvas:active { cursor: grabbing; }
+  #scaleBar {
+    position: absolute; left: 10px; bottom: 12px; z-index: 5;
+    background: rgba(255,255,255,.88); border-radius: 6px; padding: 3px 7px;
+    font-size: 11px; color: #33505f; pointer-events: none; white-space: nowrap;
+  }
+  #scaleLine { height: 4px; border-left: 2px solid #33505f; border-right: 2px solid #33505f;
+    border-bottom: 2px solid #33505f; margin-top: 1px; }
+  #mapControls {
+    position: absolute; right: 10px; bottom: 12px; z-index: 6;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .mapBtn {
+    width: 44px; height: 44px; border-radius: 12px; border: 1px solid #c3d2dd;
+    background: #fff; font-size: 20px; color: #0d4d66; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(13,60,80,.15); line-height: 1;
+  }
+  #pinCard {
+    position: absolute; left: 10px; bottom: 12px; z-index: 7;
+    width: min(340px, calc(100% - 84px)); background: #fff; border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(13,60,80,.25); padding: 14px 16px; display: none;
+  }
+  #pinCard.open { display: block; }
+  .cardHead { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 2px; }
+  #pinCard h2 { flex: 1 1 auto; min-width: 0; font-size: 18px; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+  .cardBtns { flex: 0 0 auto; display: flex; gap: 6px; }
+  #pinCard .sub { font-size: 13px; color: #5d7484; margin-bottom: 8px; }
+  #pinCard .body { font-size: 14px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+  #pinCard .anchors { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 12px; background: #e8f2f6; color: #0d4d66; border-radius: 999px; padding: 3px 9px; }
+  #cardClose, #cardBookmark {
+    height: 32px; border: 0; border-radius: 9px; white-space: nowrap;
+    background: #eef3f6; color: #33505f; font-size: 13px; cursor: pointer; padding: 0 9px;
+  }
+  #cardClose { width: 32px; padding: 0; }
+  #cardBookmark.on { background: #ffe9a8; color: #7a5b00; }
+  #mapNotice {
+    position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 8;
+    background: rgba(22,35,46,.88); color: #fff; font-size: 13px; border-radius: 999px;
+    padding: 8px 14px; display: none; max-width: calc(100% - 24px); text-align: center;
+  }
+  #mapNotice.open { display: block; }
+
+  /* 수다 · 내 동네 */
+  .scrollView { overflow-y: auto; background: #eef3f6; }
+  .inner { max-width: 720px; margin: 0 auto; padding: 14px 14px 28px; }
+  .inner h1 { font-size: 20px; margin: 2px 0 4px; }
+  .inner .lead { font-size: 13px; color: #5d7484; margin-bottom: 14px; line-height: 1.5; }
+  .card { background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(13,60,80,.06); }
+  .card h2 { font-size: 16px; margin-bottom: 10px; }
+  .empty { color: #6b7f8d; font-size: 14px; line-height: 1.6; }
+  #writeBtn {
+    display: block; width: 100%; height: 50px; border: 0; border-radius: 14px;
+    background: #0d7ea8; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer;
+    margin-bottom: 12px;
+  }
+  .post { border-bottom: 1px solid #edf2f5; padding: 12px 0; }
+  .post:last-child { border-bottom: 0; padding-bottom: 0; }
+  .post .meta { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #6b7f8d; margin-bottom: 5px; flex-wrap: wrap; }
+  .post .text { font-size: 15px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+  .badge { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+  .badge.ai { background: #e6e2f5; color: #4b3a8f; }
+  .badge.me { background: #d9f0e3; color: #14663c; }
+  .badge.trust { background: #ffe9a8; color: #7a5b00; }
+  .profile { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #edf2f5; }
+  .profile:last-child { border-bottom: 0; padding-bottom: 0; }
+  .avatar { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%;
+    background: #cfe6ef; color: #0d4d66; font-weight: 800; font-size: 17px;
+    display: flex; align-items: center; justify-content: center; }
+  .profile .name { font-size: 15px; font-weight: 700; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .profile .desc { font-size: 13px; color: #5d7484; line-height: 1.5; margin-top: 2px; }
+  .statGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 640px) { .statGrid { grid-template-columns: repeat(3, 1fr); } }
+  .stat { background: #f4f8fa; border-radius: 12px; padding: 12px; }
+  .stat .v { font-size: 19px; font-weight: 800; color: #0d4d66; }
+  .stat .k { font-size: 12px; color: #6b7f8d; margin-top: 2px; }
+  .sourceNote { font-size: 12px; color: #8496a3; margin-top: 10px; line-height: 1.5; }
+  .bookmarkItem { display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    width: 100%; padding: 12px 0; border: 0; border-bottom: 1px solid #edf2f5;
+    background: #fff; font-size: 15px; text-align: left; cursor: pointer; }
+  .bookmarkItem:last-child { border-bottom: 0; }
+  .bookmarkItem small { color: #6b7f8d; }
+
+  /* 글쓰기 */
+  #composer {
+    position: fixed; inset: 0; z-index: 50; background: rgba(22,35,46,.45);
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  #composer.open { display: flex; }
+  #composerSheet { background: #fff; width: min(720px, 100%); border-radius: 20px 20px 0 0; padding: 18px; }
+  #composerSheet h2 { font-size: 17px; margin-bottom: 12px; }
+  #composerDong { width: 100%; height: 44px; border: 1px solid #c3d2dd; border-radius: 10px;
+    font-size: 15px; padding: 0 10px; margin-bottom: 10px; background: #f4f8fa; }
+  #composerText { width: 100%; min-height: 110px; border: 1px solid #c3d2dd; border-radius: 12px;
+    font-size: 15px; padding: 12px; font-family: inherit; resize: vertical; }
+  .composerBtns { display: flex; gap: 8px; margin-top: 12px; }
+  .composerBtns button { flex: 1; height: 48px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  #composerCancel { border: 1px solid #c3d2dd; background: #fff; color: #33505f; }
+  #composerSave { border: 0; background: #0d7ea8; color: #fff; }
+  #composerSave:disabled { background: #a9c6d4; }
+
+  /* 하단 3탭 */
+  #tabbar {
+    flex: 0 0 60px; height: 60px; display: flex; background: #fff;
+    border-top: 1px solid #d9e2e9; z-index: 30; padding-bottom: env(safe-area-inset-bottom);
+  }
+  .tabBtn {
+    flex: 1; border: 0; background: #fff; font-size: 14px; font-weight: 700;
+    color: #7d93a3; cursor: pointer; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 2px; white-space: nowrap;
+  }
+  .tabBtn .ico { font-size: 19px; line-height: 1; }
+  .tabBtn.active { color: #0d7ea8; }
+
+  #fatal { position: fixed; inset: 0; z-index: 99; background: #fff; display: none;
+    align-items: center; justify-content: center; padding: 24px; text-align: center;
+    font-size: 15px; line-height: 1.7; color: #33505f; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="fatal"></div>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="data.js"></script>
+<script src="state.js"></script>
+<script src="map.js"></script>
+<script src="community.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
