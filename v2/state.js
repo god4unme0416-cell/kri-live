@@ -2,7 +2,7 @@
 "use strict";
 window.KriState = (() => {
   const KEY = "kri-v2-state";
-  const defaults = { guCode: "21070", tab: "map", bookmarks: [], posts: [] };
+  const defaults = { guCode: "21070", tab: "map", mapMode: "sat", bookmarks: [], posts: [] };
   let s = { ...defaults };
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || "null");
@@ -21,6 +21,7 @@ window.KriState = (() => {
     onChange,
     setGu(code) { if (s.guCode !== code) { s.guCode = code; save(); emit(); } },
     setTab(tab) { if (s.tab !== tab) { s.tab = tab; save(); emit(); } },
+    setMapMode(mode) { if (mode !== "sat" && mode !== "gen") return; if (s.mapMode !== mode) { s.mapMode = mode; save(); emit(); } },
     toggleBookmark(id) {
       const i = s.bookmarks.indexOf(id);
       if (i >= 0) s.bookmarks.splice(i, 1); else s.bookmarks.push(id);

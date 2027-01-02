@@ -24,6 +24,7 @@ window.KriData = (() => {
   const hotspotsOf = (guCode) => raw.hotspots.filter((h) => h.guCode === guCode);
   const aiProfiles = () => raw.aiProfiles;
   const aiProfilesOf = (guCode) => raw.aiProfiles.filter((p) => p.guCode === guCode);
+  const boundaries = () => raw.boundaries || { type: "FeatureCollection", features: [] };
   const meta = () => raw.meta;
   const sources = () => raw.sources || [];
   const pipeline = () => raw.pipeline || null;
@@ -45,5 +46,5 @@ window.KriData = (() => {
   }
 
   return { load, neighborhoods, neighborhood, dongs, dongsOf, hotspots, hotspotsOf,
-           aiProfiles, aiProfilesOf, meta, sources, pipeline, search };
+           aiProfiles, aiProfilesOf, boundaries, meta, sources, pipeline, search };
 })();
